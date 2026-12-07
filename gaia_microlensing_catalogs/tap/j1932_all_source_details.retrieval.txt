@@ -1,0 +1,4 @@
+2026-12-06T16:41:48Z
+https://gaia.ari.uni-heidelberg.de/tap/sync
+HTTP 200
+2026-12-06T16:41:48Z

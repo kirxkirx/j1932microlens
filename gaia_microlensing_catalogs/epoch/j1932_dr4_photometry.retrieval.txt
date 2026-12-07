@@ -1,0 +1,2 @@
+retrieved_utc: 2026-12-06T11:31:21Z
+https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&ID=6771631226280730240&RELEASE=Gaia+DR4&FORMAT=CSV

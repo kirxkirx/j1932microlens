@@ -1,0 +1,11 @@
+{
+  "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "params": {
+    "REQUEST": "doQuery",
+    "LANG": "ADQL",
+    "FORMAT": "csv",
+    "QUERY": "SELECT source_id, ra, dec, ref_epoch, phot_g_mean_mag, DISTANCE(POINT(ra,dec), POINT(293.18203794792,-22.65921630953))*3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT(ra,dec), CIRCLE(293.18203794792,-22.65921630953,0.016666666666666666)) ORDER BY sep_arcsec",
+    "MAXREC": 100000
+  },
+  "method": "POST"
+}

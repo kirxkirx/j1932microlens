@@ -1,0 +1,3 @@
+SELECT parent_source_id, source_id, ra, dec, ref_epoch, phot_g_mean_mag, matched_to_parent, parent_env_flag, distance_to_parent_source
+FROM gaiadr4.gaia_source_environment
+WHERE parent_source_id = 6771631226280730240

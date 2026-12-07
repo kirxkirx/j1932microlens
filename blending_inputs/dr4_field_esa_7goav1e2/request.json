@@ -1,0 +1,10 @@
+{
+  "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "params": {
+    "REQUEST": "doQuery",
+    "LANG": "ADQL",
+    "FORMAT": "csv",
+    "QUERY": "SELECT source_id,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',293.18203794792,-22.65921630953,1.0)) AND phot_g_mean_mag <= 17.1"
+  },
+  "method": "POST"
+}

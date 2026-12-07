@@ -1,0 +1,1 @@
+SELECT schema_name, table_name, description FROM TAP_SCHEMA.tables WHERE schema_name = 'gaiadr4' ORDER BY table_name

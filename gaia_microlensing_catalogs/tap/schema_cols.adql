@@ -1,0 +1,9 @@
+SELECT table_name, column_name, datatype, unit, ucd, description
+FROM TAP_SCHEMA.columns
+WHERE table_name IN ('gaiadr4.vari_microlensing', 'gaiadr4.gaia_source', 'gaiadr4.all_source_astrometry',
+ 'gaiadr4.all_source_photometry', 'gaiadr4.all_source_flags', 'gaiadr4.all_source_rvs', 'gaiadr4.dr3_neighbourhood',
+ 'gaiadr4.vari_summary', 'gaiadr4.gaia_source_environment', 'gaiadr4.all_source_match', 'gaiadr4.science_alerts',
+ 'gaiadr4.spurious_signal', 'gaiadr4.vari_classifier_result', 'gaiadr3.vari_microlensing', 'gaiadr3.vari_summary',
+ 'gaiadr4.nss_resolved_pair', 'gaiadr4.nss_acceleration_astro', 'gaiadr4.nss_two_body_orbit', 'gaiadr4.optical_pair',
+ 'gaiadr4.nss_multiplicity', 'gaiadr4.alerts_mixedin_sourceids')
+ORDER BY table_name, column_name

@@ -1,0 +1,11 @@
+{
+  "url": "https://archive.eso.org/tap_cat/sync",
+  "params": {
+    "REQUEST": "doQuery",
+    "LANG": "ADQL",
+    "FORMAT": "csv",
+    "QUERY": "SELECT SOURCENAME, RA2000 AS ra, DEC2000 AS dec, JAPERMAG3, KSAPERMAG3 FROM safcat.VHS_CAT_V3 WHERE 1=CONTAINS(POINT('ICRS', RA2000, DEC2000), CIRCLE('ICRS',293.18203794792,-22.65921630953,0.008333333333333333))",
+    "MAXREC": 100000
+  },
+  "method": "POST"
+}

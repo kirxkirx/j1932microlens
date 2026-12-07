@@ -1,0 +1,7 @@
+{
+  "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php",
+  "params": {
+    "ID": "Misc/Atlas.orange"
+  },
+  "method": "GET"
+}

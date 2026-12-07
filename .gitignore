@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+# libraries fetched by classify_soar_spectrum.py and atlas_colors/
+model/spectral_classification/downloads/

@@ -1,0 +1,41 @@
+# Gaia DR3 and DR4 comparison for J1932
+
+Verified on 2026 December 6. The ESA TAP refresh returned every field of all 1,360 DR4 microlensing rows unchanged from the saved snapshot, after keying on source ID. The Heidelberg ARI TAP independently reproduced the target magnitude, parallax, proper motion, RUWE, and variability flag. ESA lists the catalog in the release documentation as `gaiadr4.vari_microlensing`. [DR4 microlensing catalog](https://gaia.aip.de/metadata/gaiadr4/vari_microlensing/) · [Gaia@AIP DR4 release coverage](https://gaia.aip.de/cms/data/gdr4/)
+
+## Baseline comparison
+
+| Catalogue | Entries | Brighter than G=15.486368 | At least as far from the Galactic plane | Both |
+| --- | ---: | ---: | ---: | ---: |
+| Gaia DR3 | 363 | 12 | 4 | 0 |
+| Gaia DR4 | 1,360 | 48 | 9 | 0 |
+| Deduplicated union | 1,477 | 49 | 12 | 0 |
+
+The 246 matches comprise 240 identical IDs and six changed IDs confirmed by the DR4 `dr3_neighbourhood` table. A 1 arcsec match using positions propagated to J2016.0 recovers all 246, whether using the Table D.1 coordinates or precise Gaia DR3 coordinates. No ambiguous one-to-many matches occur. The nearest unmatched DR3 event is 72.33 arcsec from any DR4 event. Wyrzykowski et al. independently report the same 246 recoveries. Shared entries use the DR4 fit and coordinates. There are 117 DR3-only and 1,114 DR4-only entries. [DR3 Table D.1](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/A+A/674/A23/tabled1) · [DR4 catalog paper, Section 4.1](https://arxiv.org/html/2612.04044v1#S4.SS1)
+
+Baseline G is the published Level-0 PSPL baseline magnitude (`paczynski0_g0`). In DR3 it rounds exactly to Table D.1 Gmag for all 363 events. In DR4 it agrees with the arXiv ancillary baseline G within 0.000001 mag. J1932's baseline is its pre-event integrated DR4 G, including any unresolved blend. At the J1932 DR3 baseline G=15.465633, the brighter counts are 12, 47 and 48, respectively. Either threshold gives zero objects with both properties.
+
+J1932 has |b|=18.83443 deg. In the union, 49 events (3.31754%) have a brighter baseline and 12 (0.81246%) lie at least as far from the plane. GaiaDR3-ULENS-032, the brightest of the 12, is 0.847242 mag fainter (G=16.33361). GaiaDR4-ULENS-0220 and -1106 lie 0.8670 and 3.0962 deg from the adopted LMC center, respectively. These are the two LMC sightlines discussed in the DR4 catalog paper. All other high-latitude comparison events are at least 11.19 deg from the LMC center, and all 12 are more than 18 deg from the SMC center. The full list and separations are in `gaia_dr4_microlensing/high_latitude_events.csv`. [DR4 catalog paper, Section 6.3](https://arxiv.org/html/2612.04044v1#S6.SS3)
+
+## Peak comparison
+
+The c/o-interpolated blend analysis yields a nominal G peak of 13.399961 and 16th–84th night-bootstrap bounds of 13.37268–13.43009, using the DR4 baseline and the model magnification. Independently, interpolation using the two ATLAS 02a fits gives 13.40728. At all four thresholds, 12 union events have a brighter selected Gaia epoch. Their largest |b| is 12.98945 deg. The two neighboring selected magnitudes are 13.355047 and 13.4927845. Taking the brightest selected epoch from either release for shared events gives the same count.
+
+The selected-epoch value comes from each release's `vari_summary.min_mag_g_fov`. It is descriptive because Gaia cadence can miss a true maximum. Three additional screened Level-1 model peaks are brighter than the nominal threshold, and two are brighter than the bright end of the bootstrap interval. Those peaks require extrapolation and the manuscript can report the observed tally alone. The model audit screens positive timescales, physical source fractions, finite impact parameters with |u0| at least 0.01 and larger than their standard errors, peak dates within the release windows, and predicted peaks within 1 mag of the selected extrema. The script checks the selected DataLink measurements for the model-only cases. [DR4 variability-summary definition](https://gaia.aip.de/metadata/gaiadr4/vari_summary/) · [DR4 microlensing fitting methods](https://arxiv.org/html/2612.04044v1#S3)
+
+## Target astrometry and epoch data
+
+Gaia DR4 6771631226280730240 has reference epoch J2017.5, G=15.486368, BP-RP=1.1047297 and approximate Galactic coordinates (l,b)=(16.52,-18.83) deg. The tabulated parallax is 0.0619930 +/- 0.2092366 mas, and the tentative zero point is -0.0510811 mas. The proper motion is (-4.2347571 +/- 0.1318966,-13.0929645 +/- 0.0959733) mas/yr, RUWE is 7.0618434, and the radial velocity is -27.912064 +/- 9.177585 km/s. Propagating in the tangent direction to J2026.3104 gives a 0.0298532 arcsec offset from the SOAR acquisition coordinate. Annual parallax and perspective acceleration are omitted from this position check. The DR3–DR4 vector proper motion difference is 4.69132 mas/yr. Combining the catalog errors as independent gives component differences of 6.66 and 6.29 standard deviations. The releases share transits, and the RUWE flags a poor single-source fit, so those formal significances lack a covariance model between releases. [Gaia DR4 astrometric reference epoch and solution types](https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_results/ssec_cu3ast_results_overviewData.html)
+
+The nearest other main-catalog source is 13.8229 arcsec away at G=20.76098. The comprehensive astrometry table contains an additional low-quality source at 5.7390 arcsec with raw G*=22.16, plus two at 13.21 and 13.28 arcsec (raw G*=21.91 and 20.59). At their listed raw magnitudes they total approximately 1.4% of the target's G flux, even before allowing for their angular separation. The source-environment child table returned no entries for J1932. These checks support the absence of a comparably bright resolved neighbor and leave subarcsecond blending open. 
+
+The target has both public DR4 epoch astrometry and photometry flags. The release covers 2014 July 25–2020 January 20 and predates the 2026 event. The source's astrometry download returned temporary service failures through the ESA and ARI query routes; target-specific astrometric observation dates were unavailable in the resumed check. The saved ESA epoch-photometry download has 82 G measurements from 2014 September 16 to 2019 November 29. They range from G=15.461505 to 16.675297 without a brightening comparable to 2026. Gaia flags the object as photometrically variable (score 0.987519 without a best class) and reports no non-single-star solution. A pre-event photocenter or companion check can use the astrometric time series. [Gaia DR4 epoch astrometry data model](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html) · [ESA target epoch-astrometry request](https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=6771631226280730240&RELEASE=Gaia+DR4)
+
+## Citations and files
+
+- Gaia mission, ADS 2016A&A...595A...1G. [Mission paper](https://doi.org/10.1051/0004-6361/201629272)
+- Wyrzykowski et al. DR3 microlensing, ADS 2023A&A...674A..23W. [DR3 catalog paper](https://doi.org/10.1051/0004-6361/202243756)
+- Wyrzykowski et al. DR4 microlensing, ADS 2026arXiv261204044W. [DR4 catalog paper](https://arxiv.org/abs/2612.04044)
+- Gaia Collaboration DR4 Content and Properties, arXiv:2612.06191. No record appeared in ADS exact-identifier and title searches through 2026 December 6 19:09 UTC. ESA asks authors to cite this paper and the Gaia mission paper. The manuscript already has the standard DPAC acknowledgment. [Release paper](https://arxiv.org/abs/2612.06191) · [ESA credit and citation instructions](https://gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/)
+- Fabricius et al. DR4 validation, ADS 2026arXiv261202792F. [Validation paper](https://arxiv.org/abs/2612.02792)
+
+The JSON report retains full precision. Data, saved queries, retrieval times and rebuild instructions are in `gaia_dr4_microlensing/`. The main Figure 3 is `../Gaia_comparison_dr3dr4.pdf`. Filled markers represent all DR4 events, including matches to DR3. Open markers represent the 117 DR3-only events. The two dashed reference lines intersect at J1932.

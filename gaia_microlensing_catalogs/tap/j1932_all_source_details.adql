@@ -1,0 +1,6 @@
+SELECT source_id, ra, dec, ref_epoch, raw_g_mean_mag, in_gaia_source,
+       astrometric_params, astrometric_n_good_obs_al, visibility_periods_used, duplicated_source, unreliable_astrometry, ruwe,
+       astro_pipeline, ipd_frac_multi_peak
+FROM gaiadr4.all_source_astrometry
+WHERE source_id IN (6771631226280730240, 6771631226283156608, 6771631226278690304, 6771631226283072512)
+ORDER BY source_id

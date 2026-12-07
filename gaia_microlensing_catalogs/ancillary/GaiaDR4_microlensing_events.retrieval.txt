@@ -1,0 +1,4 @@
+url: https://arxiv.org/src/2612.04044v1/anc/GaiaDR4_microlensing_events.csv
+retrieved_utc: 2026-12-06T16:23:57Z
+http_status: 200
+curl_exit: 0

@@ -1,0 +1,10 @@
+{
+  "url": "https://datalab.noirlab.edu/tap/sync",
+  "params": {
+    "REQUEST": "doQuery",
+    "LANG": "ADQL",
+    "FORMAT": "csv",
+    "QUERY": "SELECT id,ra,dec,ndet,gmag,rmag,imag,zmag FROM nsc_dr2.object WHERE 't'=Q3C_RADIAL_QUERY(ra,dec,293.18203794792,-22.65921630953,0.008333333333333333)"
+  },
+  "method": "GET"
+}

@@ -1,0 +1,4265 @@
+{
+  "reference_reproduction": {
+    "saved_chi2": 1378.102305773499,
+    "delta_chi2": 0.0,
+    "geometry_minus_saved": {
+      "t0_HJD_TDB": 0.0,
+      "u0": 0.0,
+      "tE_days": 0.0
+    },
+    "max_absolute_source_or_blend_flux_difference": 0.0,
+    "per_series_error_scales_match": true,
+    "historical_summary_matches": true,
+    "clipped_rows_match": true,
+    "retained_rows_match": true,
+    "retained_rows_max_abs_difference_mjd_hjd_flux_error": 0.0,
+    "n_clipped": 8,
+    "n_series": 17,
+    "n_retained": 1218
+  },
+  "fit_tests": {
+    "reference": {
+      "t0_HJD_TDB": 2461134.722024131,
+      "u0": 0.0987160419199822,
+      "tE_days": 29.83378901839577,
+      "chi2": 1378.102305773499,
+      "Amax_PSPL": 10.167046800907798,
+      "n": 1218,
+      "free_parameters_nominal": 37,
+      "dof_nominal": 1181,
+      "delta_chi2_from_reference": 0.0,
+      "datasets": {
+        "ASAS-SN g bA": {
+          "n": 81,
+          "band": "ASAS-SN g",
+          "source_flux": 0.5034014363263402,
+          "blend_flux": 0.5475838183017439,
+          "source_fraction": 0.4789804938837897,
+          "flux_unit": "mJy",
+          "chi2": 80.51534165082188
+        },
+        "ASAS-SN g bE": {
+          "n": 118,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8412197382229905,
+          "blend_flux": 0.22497123514398631,
+          "source_fraction": 0.7889953669054817,
+          "flux_unit": "mJy",
+          "chi2": 86.41141225040685
+        },
+        "ASAS-SN g bF": {
+          "n": 111,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8625827723807274,
+          "blend_flux": 0.0862654245732305,
+          "source_fraction": 0.9090840612332254,
+          "flux_unit": "mJy",
+          "chi2": 125.76625000672952
+        },
+        "ASAS-SN g bi": {
+          "n": 121,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8430949041332113,
+          "blend_flux": 0.2517691416482192,
+          "source_fraction": 0.7700452922732287,
+          "flux_unit": "mJy",
+          "chi2": 96.12559265595333
+        },
+        "ASAS-SN g bj": {
+          "n": 129,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8280946605326893,
+          "blend_flux": 0.2688606446888553,
+          "source_fraction": 0.7549028265699893,
+          "flux_unit": "mJy",
+          "chi2": 172.36981416777866
+        },
+        "ASAS-SN g bm": {
+          "n": 41,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8650943038654013,
+          "blend_flux": 0.14905265733170703,
+          "source_fraction": 0.8530265700783998,
+          "flux_unit": "mJy",
+          "chi2": 30.763518118470028
+        },
+        "ASAS-SN g bn": {
+          "n": 65,
+          "band": "ASAS-SN g",
+          "source_flux": 0.7949804306828737,
+          "blend_flux": 0.2924690746668731,
+          "source_fraction": 0.7310504320172467,
+          "flux_unit": "mJy",
+          "chi2": 94.51944255364981
+        },
+        "ASAS-SN g bq": {
+          "n": 52,
+          "band": "ASAS-SN g",
+          "source_flux": 0.6755799832912521,
+          "blend_flux": 0.38156887859288857,
+          "source_fraction": 0.6390585164015369,
+          "flux_unit": "mJy",
+          "chi2": 34.3468694820812
+        },
+        "ASAS-SN g br": {
+          "n": 46,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0628858111957784,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 59.30795501121376
+        },
+        "ATLAS c 01a": {
+          "n": 13,
+          "band": "ATLAS c",
+          "source_flux": 1.737305480462543,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 12.302404883162934
+        },
+        "ATLAS c 02a": {
+          "n": 67,
+          "band": "ATLAS c",
+          "source_flux": 1.1532167763188275,
+          "blend_flux": 0.6757560805520602,
+          "source_fraction": 0.6305270042617348,
+          "flux_unit": "mJy",
+          "chi2": 119.17329102911228
+        },
+        "ATLAS c 04a": {
+          "n": 31,
+          "band": "ATLAS c",
+          "source_flux": 1.1650398960386292,
+          "blend_flux": 0.6840564030312843,
+          "source_fraction": 0.6300590708145588,
+          "flux_unit": "mJy",
+          "chi2": 18.588973798569832
+        },
+        "ATLAS o 01a": {
+          "n": 58,
+          "band": "ATLAS o",
+          "source_flux": 1.6420731354119624,
+          "blend_flux": 0.9687809608200206,
+          "source_fraction": 0.6289409805710027,
+          "flux_unit": "mJy",
+          "chi2": 71.89195009040283
+        },
+        "ATLAS o 02a": {
+          "n": 93,
+          "band": "ATLAS o",
+          "source_flux": 1.6887481378432183,
+          "blend_flux": 0.9863661561516233,
+          "source_fraction": 0.6312807425216034,
+          "flux_unit": "mJy",
+          "chi2": 90.9513277864427
+        },
+        "ATLAS o 03a": {
+          "n": 87,
+          "band": "ATLAS o",
+          "source_flux": 1.7001496812147838,
+          "blend_flux": 0.9786036462299537,
+          "source_fraction": 0.6346794472623414,
+          "flux_unit": "mJy",
+          "chi2": 140.5643228026108
+        },
+        "ATLAS o 04a": {
+          "n": 89,
+          "band": "ATLAS o",
+          "source_flux": 1.9369170150930068,
+          "blend_flux": 0.9432767451041684,
+          "source_fraction": 0.6724953861994366,
+          "flux_unit": "mJy",
+          "chi2": 131.72639143543623
+        },
+        "NMW": {
+          "n": 16,
+          "band": "NMW",
+          "source_flux": 0.4159622815631984,
+          "blend_flux": 2.7170980261899187,
+          "source_fraction": 0.1327654882779792,
+          "flux_unit": "relative (mag 16 = 1)",
+          "chi2": 12.777448050656199
+        }
+      }
+    },
+    "zero_atlas": {
+      "t0_HJD_TDB": 2461134.9342941428,
+      "u0": 0.15465407575574222,
+      "tE_days": 22.781564052410545,
+      "chi2": 1636.551406606517,
+      "Amax_PSPL": 6.523895009180544,
+      "n": 1218,
+      "free_parameters_nominal": 30,
+      "dof_nominal": 1188,
+      "delta_chi2_from_reference": 258.44910083301806,
+      "datasets": {
+        "ASAS-SN g bA": {
+          "n": 81,
+          "band": "ASAS-SN g",
+          "source_flux": 0.9902609715457125,
+          "blend_flux": 0.0622032330226594,
+          "source_fraction": 0.9408975310013801,
+          "flux_unit": "mJy",
+          "chi2": 80.45211257596043
+        },
+        "ASAS-SN g bE": {
+          "n": 118,
+          "band": "ASAS-SN g",
+          "source_flux": 1.1396481268083294,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 95.61390473176172
+        },
+        "ASAS-SN g bF": {
+          "n": 111,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0468368081718444,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 146.11401852984542
+        },
+        "ASAS-SN g bi": {
+          "n": 121,
+          "band": "ASAS-SN g",
+          "source_flux": 1.2152940402932026,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 126.47952446765103
+        },
+        "ASAS-SN g bj": {
+          "n": 129,
+          "band": "ASAS-SN g",
+          "source_flux": 1.2055766896617945,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 210.86968132363288
+        },
+        "ASAS-SN g bm": {
+          "n": 41,
+          "band": "ASAS-SN g",
+          "source_flux": 1.093627462382605,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 35.85020645701637
+        },
+        "ASAS-SN g bn": {
+          "n": 65,
+          "band": "ASAS-SN g",
+          "source_flux": 1.1289256561094636,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 104.84309025638221
+        },
+        "ASAS-SN g bq": {
+          "n": 52,
+          "band": "ASAS-SN g",
+          "source_flux": 0.9790995144592103,
+          "blend_flux": 0.0935696074035246,
+          "source_fraction": 0.9127693661573505,
+          "flux_unit": "mJy",
+          "chi2": 34.17306536982847
+        },
+        "ASAS-SN g br": {
+          "n": 46,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0998698952000199,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 61.056165686939195
+        },
+        "ATLAS c 01a": {
+          "n": 13,
+          "band": "ATLAS c",
+          "source_flux": 1.7585748311578624,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 14.848628694068424
+        },
+        "ATLAS c 02a": {
+          "n": 67,
+          "band": "ATLAS c",
+          "source_flux": 1.8326627498999828,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 152.31007421023483
+        },
+        "ATLAS c 04a": {
+          "n": 31,
+          "band": "ATLAS c",
+          "source_flux": 1.8616248922462446,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 22.139257597713986
+        },
+        "ATLAS o 01a": {
+          "n": 58,
+          "band": "ATLAS o",
+          "source_flux": 2.6270551344579465,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 88.6373923497497
+        },
+        "ATLAS o 02a": {
+          "n": 93,
+          "band": "ATLAS o",
+          "source_flux": 2.699115451268983,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 120.94072389015982
+        },
+        "ATLAS o 03a": {
+          "n": 87,
+          "band": "ATLAS o",
+          "source_flux": 2.6947398408471854,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 176.97880459953885
+        },
+        "ATLAS o 04a": {
+          "n": 89,
+          "band": "ATLAS o",
+          "source_flux": 2.9646185782674563,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 152.5771144733522
+        },
+        "NMW": {
+          "n": 16,
+          "band": "NMW",
+          "source_flux": 0.6391456939231703,
+          "blend_flux": 2.491975951657156,
+          "source_fraction": 0.20412675273263303,
+          "flux_unit": "relative (mag 16 = 1)",
+          "chi2": 12.66764139268162
+        }
+      }
+    },
+    "zero_all": {
+      "t0_HJD_TDB": 2461134.9329936546,
+      "u0": 0.15467595963668934,
+      "tE_days": 22.779303120827294,
+      "chi2": 1651.143164845609,
+      "Amax_PSPL": 6.522988325227584,
+      "n": 1218,
+      "free_parameters_nominal": 20,
+      "dof_nominal": 1198,
+      "delta_chi2_from_reference": 273.0408590721099,
+      "datasets": {
+        "ASAS-SN g bA": {
+          "n": 81,
+          "band": "ASAS-SN g",
+          "source_flux": 1.051509341939146,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 80.46551221342703
+        },
+        "ASAS-SN g bE": {
+          "n": 118,
+          "band": "ASAS-SN g",
+          "source_flux": 1.1397665907432482,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 95.6723811438087
+        },
+        "ASAS-SN g bF": {
+          "n": 111,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0468693278635686,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 146.1144302869993
+        },
+        "ASAS-SN g bi": {
+          "n": 121,
+          "band": "ASAS-SN g",
+          "source_flux": 1.2153898467475304,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 126.54809697215691
+        },
+        "ASAS-SN g bj": {
+          "n": 129,
+          "band": "ASAS-SN g",
+          "source_flux": 1.2056876915657824,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 210.8788818227411
+        },
+        "ASAS-SN g bm": {
+          "n": 41,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0937404668140962,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 35.870455496641064
+        },
+        "ASAS-SN g bn": {
+          "n": 65,
+          "band": "ASAS-SN g",
+          "source_flux": 1.1289192508409678,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 104.83999207561298
+        },
+        "ASAS-SN g bq": {
+          "n": 52,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0567359513610841,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 34.51873346455454
+        },
+        "ASAS-SN g br": {
+          "n": 46,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0998825458300887,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 61.05713434226771
+        },
+        "ATLAS c 01a": {
+          "n": 13,
+          "band": "ATLAS c",
+          "source_flux": 1.7585807775976214,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 14.850067903808695
+        },
+        "ATLAS c 02a": {
+          "n": 67,
+          "band": "ATLAS c",
+          "source_flux": 1.8326650530271265,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 152.38214834001707
+        },
+        "ATLAS c 04a": {
+          "n": 31,
+          "band": "ATLAS c",
+          "source_flux": 1.861641773339055,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 22.146352663055918
+        },
+        "ATLAS o 01a": {
+          "n": 58,
+          "band": "ATLAS o",
+          "source_flux": 2.6272375164640835,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 88.32370439096574
+        },
+        "ATLAS o 02a": {
+          "n": 93,
+          "band": "ATLAS o",
+          "source_flux": 2.6991700535114505,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 120.93018011365227
+        },
+        "ATLAS o 03a": {
+          "n": 87,
+          "band": "ATLAS o",
+          "source_flux": 2.694744722430916,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 177.07561262844527
+        },
+        "ATLAS o 04a": {
+          "n": 89,
+          "band": "ATLAS o",
+          "source_flux": 2.9647851511774066,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 152.57308708791643
+        },
+        "NMW": {
+          "n": 16,
+          "band": "NMW",
+          "source_flux": 1.137970564394761,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "relative (mag 16 = 1)",
+          "chi2": 26.896393899537998
+        }
+      }
+    },
+    "signed_blends": {
+      "t0_HJD_TDB": 2461134.723330167,
+      "u0": 0.09906879060082137,
+      "tE_days": 29.766704373040955,
+      "chi2": 1377.5218846624634,
+      "Amax_PSPL": 10.131109121968816,
+      "n": 1218,
+      "free_parameters_nominal": 37,
+      "dof_nominal": 1181,
+      "delta_chi2_from_reference": -0.5804211110355482,
+      "datasets": {
+        "ASAS-SN g bA": {
+          "n": 81,
+          "band": "ASAS-SN g",
+          "source_flux": 0.506126164397028,
+          "blend_flux": 0.5448719006180601,
+          "source_fraction": 0.48156717052543957,
+          "flux_unit": "mJy",
+          "chi2": 80.51446658115024
+        },
+        "ASAS-SN g bE": {
+          "n": 118,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8437942296561667,
+          "blend_flux": 0.22260478704717634,
+          "source_fraction": 0.7912556336226426,
+          "flux_unit": "mJy",
+          "chi2": 86.39254770905612
+        },
+        "ASAS-SN g bF": {
+          "n": 111,
+          "band": "ASAS-SN g",
+          "source_flux": 0.865585207447743,
+          "blend_flux": 0.08342613400261467,
+          "source_fraction": 0.9120915310926464,
+          "flux_unit": "mJy",
+          "chi2": 125.75276957354713
+        },
+        "ASAS-SN g bi": {
+          "n": 121,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8460074999202811,
+          "blend_flux": 0.24894791570800123,
+          "source_fraction": 0.7726410480693814,
+          "flux_unit": "mJy",
+          "chi2": 96.11011800687508
+        },
+        "ASAS-SN g bj": {
+          "n": 129,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8308819764879362,
+          "blend_flux": 0.2661759286874784,
+          "source_fraction": 0.7573729450088433,
+          "flux_unit": "mJy",
+          "chi2": 172.35914877324478
+        },
+        "ASAS-SN g bm": {
+          "n": 41,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8676516487427229,
+          "blend_flux": 0.14655294266356134,
+          "source_fraction": 0.855499626105663,
+          "flux_unit": "mJy",
+          "chi2": 30.75596459165326
+        },
+        "ASAS-SN g bn": {
+          "n": 65,
+          "band": "ASAS-SN g",
+          "source_flux": 0.797673846116194,
+          "blend_flux": 0.28984698292218847,
+          "source_fraction": 0.7334791434031847,
+          "flux_unit": "mJy",
+          "chi2": 94.53625498249752
+        },
+        "ASAS-SN g bq": {
+          "n": 52,
+          "band": "ASAS-SN g",
+          "source_flux": 0.6775941952946578,
+          "blend_flux": 0.37969987757892487,
+          "source_fraction": 0.6408758099371996,
+          "flux_unit": "mJy",
+          "chi2": 34.344875747497206
+        },
+        "ASAS-SN g br": {
+          "n": 46,
+          "band": "ASAS-SN g",
+          "source_flux": 1.5460858275485814,
+          "blend_flux": -0.5175921786794242,
+          "source_fraction": 1.5032526737024812,
+          "flux_unit": "mJy",
+          "chi2": 58.73823739861778
+        },
+        "ATLAS c 01a": {
+          "n": 13,
+          "band": "ATLAS c",
+          "source_flux": 1.7938166356965335,
+          "blend_flux": -0.05742357510408724,
+          "source_fraction": 1.0330706084971883,
+          "flux_unit": "mJy",
+          "chi2": 12.297717707040556
+        },
+        "ATLAS c 02a": {
+          "n": 67,
+          "band": "ATLAS c",
+          "source_flux": 1.157031918295655,
+          "blend_flux": 0.6720931407516286,
+          "source_fraction": 0.6325603121408798,
+          "flux_unit": "mJy",
+          "chi2": 119.23688484668291
+        },
+        "ATLAS c 04a": {
+          "n": 31,
+          "band": "ATLAS c",
+          "source_flux": 1.1690494001427019,
+          "blend_flux": 0.6802336128131097,
+          "source_fraction": 0.6321635963519426,
+          "flux_unit": "mJy",
+          "chi2": 18.589112372996468
+        },
+        "ATLAS o 01a": {
+          "n": 58,
+          "band": "ATLAS o",
+          "source_flux": 1.6478578868697196,
+          "blend_flux": 0.963246328358335,
+          "source_fraction": 0.631096176575164,
+          "flux_unit": "mJy",
+          "chi2": 71.77165055562978
+        },
+        "ATLAS o 02a": {
+          "n": 93,
+          "band": "ATLAS o",
+          "source_flux": 1.6950355489920557,
+          "blend_flux": 0.9802462958073264,
+          "source_fraction": 0.6335913923563316,
+          "flux_unit": "mJy",
+          "chi2": 91.00379306899654
+        },
+        "ATLAS o 03a": {
+          "n": 87,
+          "band": "ATLAS o",
+          "source_flux": 1.706074953489105,
+          "blend_flux": 0.9728721910188813,
+          "source_fraction": 0.6368453207397795,
+          "flux_unit": "mJy",
+          "chi2": 140.61554382442964
+        },
+        "ATLAS o 04a": {
+          "n": 89,
+          "band": "ATLAS o",
+          "source_flux": 1.9440767543713535,
+          "blend_flux": 0.9363743613158733,
+          "source_fraction": 0.6749209329690463,
+          "flux_unit": "mJy",
+          "chi2": 131.72633768808862
+        },
+        "NMW": {
+          "n": 16,
+          "band": "NMW",
+          "source_flux": 0.41734465620059197,
+          "blend_flux": 2.7157029117819897,
+          "source_fraction": 0.13320725177157994,
+          "flux_unit": "relative (mag 16 = 1)",
+          "chi2": 12.776461234459779
+        }
+      }
+    },
+    "zero_atlas_other_blends_signed": {
+      "t0_HJD_TDB": 2461134.9116796777,
+      "u0": 0.15550429861916198,
+      "tE_days": 22.650092569969956,
+      "chi2": 1532.644046307409,
+      "Amax_PSPL": 6.488858240409459,
+      "n": 1218,
+      "free_parameters_nominal": 30,
+      "dof_nominal": 1188,
+      "delta_chi2_from_reference": 154.54174053391012,
+      "datasets": {
+        "ASAS-SN g bA": {
+          "n": 81,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0073244862598931,
+          "blend_flux": 0.04516593984827355,
+          "source_fraction": 0.95708660266366,
+          "flux_unit": "mJy",
+          "chi2": 80.45181003644784
+        },
+        "ASAS-SN g bE": {
+          "n": 118,
+          "band": "ASAS-SN g",
+          "source_flux": 1.2549277336831226,
+          "blend_flux": -0.16560136132072323,
+          "source_fraction": 1.152021804963362,
+          "flux_unit": "mJy",
+          "chi2": 85.21574362595317
+        },
+        "ASAS-SN g bF": {
+          "n": 111,
+          "band": "ASAS-SN g",
+          "source_flux": 1.3591425337155927,
+          "blend_flux": -0.39171289706020096,
+          "source_fraction": 1.4049006586302597,
+          "flux_unit": "mJy",
+          "chi2": 124.84040084006517
+        },
+        "ASAS-SN g bi": {
+          "n": 121,
+          "band": "ASAS-SN g",
+          "source_flux": 1.3251110637643375,
+          "blend_flux": -0.22126666688405505,
+          "source_fraction": 1.2004509580420986,
+          "flux_unit": "mJy",
+          "chi2": 100.0031574536448
+        },
+        "ASAS-SN g bj": {
+          "n": 129,
+          "band": "ASAS-SN g",
+          "source_flux": 1.2854421810869008,
+          "blend_flux": -0.17638790014605,
+          "source_fraction": 1.1590435230964653,
+          "flux_unit": "mJy",
+          "chi2": 184.6391551267598
+        },
+        "ASAS-SN g bm": {
+          "n": 41,
+          "band": "ASAS-SN g",
+          "source_flux": 1.2739764165002643,
+          "blend_flux": -0.2542181109139927,
+          "source_fraction": 1.2492925132566972,
+          "flux_unit": "mJy",
+          "chi2": 29.96975813744299
+        },
+        "ASAS-SN g bn": {
+          "n": 65,
+          "band": "ASAS-SN g",
+          "source_flux": 1.23953186510424,
+          "blend_flux": -0.1445625818320735,
+          "source_fraction": 1.1320243261985103,
+          "flux_unit": "mJy",
+          "chi2": 96.77143309069638
+        },
+        "ASAS-SN g bq": {
+          "n": 52,
+          "band": "ASAS-SN g",
+          "source_flux": 0.990397979865945,
+          "blend_flux": 0.0825115770853595,
+          "source_fraction": 0.9230954962132895,
+          "flux_unit": "mJy",
+          "chi2": 34.17113436347562
+        },
+        "ASAS-SN g br": {
+          "n": 46,
+          "band": "ASAS-SN g",
+          "source_flux": 3.0725365618007126,
+          "blend_flux": -2.0374372014920428,
+          "source_fraction": 2.968349396800393,
+          "flux_unit": "mJy",
+          "chi2": 58.59538534624017
+        },
+        "ATLAS c 01a": {
+          "n": 13,
+          "band": "ATLAS c",
+          "source_flux": 1.7588835708509662,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 14.922929128779694
+        },
+        "ATLAS c 02a": {
+          "n": 67,
+          "band": "ATLAS c",
+          "source_flux": 1.8345674459547396,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 149.74047437162204
+        },
+        "ATLAS c 04a": {
+          "n": 31,
+          "band": "ATLAS c",
+          "source_flux": 1.8638096791929764,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 21.79527766848548
+        },
+        "ATLAS o 01a": {
+          "n": 58,
+          "band": "ATLAS o",
+          "source_flux": 2.6331980234890997,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 82.48431097835584
+        },
+        "ATLAS o 02a": {
+          "n": 93,
+          "band": "ATLAS o",
+          "source_flux": 2.703048901048105,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 124.52185559881629
+        },
+        "ATLAS o 03a": {
+          "n": 87,
+          "band": "ATLAS o",
+          "source_flux": 2.697806057271187,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 178.1915005840416
+        },
+        "ATLAS o 04a": {
+          "n": 89,
+          "band": "ATLAS o",
+          "source_flux": 2.972311826128222,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 153.6560327039139
+        },
+        "NMW": {
+          "n": 16,
+          "band": "NMW",
+          "source_flux": 0.6450961736502155,
+          "blend_flux": 2.485650206929401,
+          "source_fraction": 0.20605187876342268,
+          "flux_unit": "relative (mag 16 = 1)",
+          "chi2": 12.673687252668497
+        }
+      },
+      "delta_chi2_from_signed_blends": 155.12216164494566
+    }
+  },
+  "u0_profile": {
+    "method": "For fixed u0, globally refit t0, tE and all nonnegative fluxes.",
+    "rows": [
+      {
+        "t0_HJD_TDB": 2461134.609346207,
+        "u0": 0.07,
+        "tE_days": 36.58899023619292,
+        "chi2": 1442.9825200125977,
+        "delta_chi2": 64.88021423909868,
+        "o_source_fraction": 0.4580843962416011,
+        "c_source_fraction": 0.4762366407026695
+      },
+      {
+        "t0_HJD_TDB": 2461134.630964995,
+        "u0": 0.075,
+        "tE_days": 35.09083332782829,
+        "chi2": 1419.635595135728,
+        "delta_chi2": 41.53328936222897,
+        "o_source_fraction": 0.4885291635440751,
+        "c_source_fraction": 0.5048088784347571
+      },
+      {
+        "t0_HJD_TDB": 2461134.6516787945,
+        "u0": 0.08,
+        "tE_days": 33.75934513824164,
+        "chi2": 1402.4533085500677,
+        "delta_chi2": 24.35100277656875,
+        "o_source_fraction": 0.5190899922218609,
+        "c_source_fraction": 0.5332013850590613
+      },
+      {
+        "t0_HJD_TDB": 2461134.671543938,
+        "u0": 0.085,
+        "tE_days": 32.56524992757306,
+        "chi2": 1390.456123185127,
+        "delta_chi2": 12.353817411627915,
+        "o_source_fraction": 0.5497999032055277,
+        "c_source_fraction": 0.5614752211820937
+      },
+      {
+        "t0_HJD_TDB": 2461134.690606646,
+        "u0": 0.09,
+        "tE_days": 31.486664343745336,
+        "chi2": 1382.8357295111055,
+        "delta_chi2": 4.733423737606472,
+        "o_source_fraction": 0.580679767093609,
+        "c_source_fraction": 0.5896668586957157
+      },
+      {
+        "t0_HJD_TDB": 2461134.7089095954,
+        "u0": 0.095,
+        "tE_days": 30.506272365846517,
+        "chi2": 1378.927442533039,
+        "delta_chi2": 0.8251367595401007,
+        "o_source_fraction": 0.6117470365230585,
+        "c_source_fraction": 0.6178072092591563
+      },
+      {
+        "t0_HJD_TDB": 2461134.722024154,
+        "u0": 0.0987160419199822,
+        "tE_days": 29.833789041787075,
+        "chi2": 1378.1023057734983,
+        "delta_chi2": -6.821210263296962e-13,
+        "o_source_fraction": 0.6349572930141791,
+        "c_source_fraction": 0.6386801077359265
+      },
+      {
+        "t0_HJD_TDB": 2461134.7264557406,
+        "u0": 0.1,
+        "tE_days": 29.611774542685254,
+        "chi2": 1378.1970030711261,
+        "delta_chi2": 0.09469729762713541,
+        "o_source_fraction": 0.642999061708438,
+        "c_source_fraction": 0.6458785870877487
+      },
+      {
+        "t0_HJD_TDB": 2461134.743297826,
+        "u0": 0.105,
+        "tE_days": 28.79084375771829,
+        "chi2": 1380.2529515271322,
+        "delta_chi2": 2.150645753633171,
+        "o_source_fraction": 0.6744566688759642,
+        "c_source_fraction": 0.673923479252107
+      },
+      {
+        "t0_HJD_TDB": 2461134.7595022474,
+        "u0": 0.11,
+        "tE_days": 28.032843875111812,
+        "chi2": 1384.6907422588647,
+        "delta_chi2": 6.588436485365719,
+        "o_source_fraction": 0.7061460318364987,
+        "c_source_fraction": 0.702000386933204
+      },
+      {
+        "t0_HJD_TDB": 2461134.7736712764,
+        "u0": 0.115,
+        "tE_days": 27.345716909378304,
+        "chi2": 1391.453026023035,
+        "delta_chi2": 13.350720249535925,
+        "o_source_fraction": 0.7378660904380774,
+        "c_source_fraction": 0.7294894931324793
+      },
+      {
+        "t0_HJD_TDB": 2461134.7872591983,
+        "u0": 0.12,
+        "tE_days": 26.706312903855967,
+        "chi2": 1400.538557555055,
+        "delta_chi2": 22.43625178155594,
+        "o_source_fraction": 0.769825201932333,
+        "c_source_fraction": 0.7570078101970805
+      },
+      {
+        "t0_HJD_TDB": 2461134.801284184,
+        "u0": 0.125,
+        "tE_days": 26.111003059735463,
+        "chi2": 1411.7446953142048,
+        "delta_chi2": 33.642389540705835,
+        "o_source_fraction": 0.8020133686924926,
+        "c_source_fraction": 0.7846219722903645
+      },
+      {
+        "t0_HJD_TDB": 2461134.814944186,
+        "u0": 0.13,
+        "tE_days": 25.553247400440377,
+        "chi2": 1424.9603976432645,
+        "delta_chi2": 46.85809186976553,
+        "o_source_fraction": 0.8344629074070381,
+        "c_source_fraction": 0.8123291914757625
+      },
+      {
+        "t0_HJD_TDB": 2461134.831658851,
+        "u0": 0.135,
+        "tE_days": 25.036423281523206,
+        "chi2": 1441.4310802798248,
+        "delta_chi2": 63.32877450632577,
+        "o_source_fraction": 0.8670922863988781,
+        "c_source_fraction": 0.8402614786906183
+      },
+      {
+        "t0_HJD_TDB": 2461134.852837996,
+        "u0": 0.14,
+        "tE_days": 24.55541328418384,
+        "chi2": 1464.6854030110878,
+        "delta_chi2": 86.58309723758885,
+        "o_source_fraction": 0.8999482182390441,
+        "c_source_fraction": 0.8686744761598965
+      },
+      {
+        "t0_HJD_TDB": 2461134.8670281335,
+        "u0": 0.145,
+        "tE_days": 24.12722133072829,
+        "chi2": 1495.60556201964,
+        "delta_chi2": 117.50325624614106,
+        "o_source_fraction": 0.9325490329208983,
+        "c_source_fraction": 0.8952474305362684
+      },
+      {
+        "t0_HJD_TDB": 2461134.8774083084,
+        "u0": 0.15,
+        "tE_days": 23.740729957255937,
+        "chi2": 1535.9891097699658,
+        "delta_chi2": 157.88680399646682,
+        "o_source_fraction": 0.9643751357496423,
+        "c_source_fraction": 0.9205632038640721
+      },
+      {
+        "t0_HJD_TDB": 2461134.8855418586,
+        "u0": 0.15465407575574222,
+        "tE_days": 23.403617316990953,
+        "chi2": 1584.1601053377335,
+        "delta_chi2": 206.05779956423453,
+        "o_source_fraction": 0.9939803019651013,
+        "c_source_fraction": 0.9437584224021122
+      },
+      {
+        "t0_HJD_TDB": 2461134.8855777686,
+        "u0": 0.15467595963668934,
+        "tE_days": 23.40207345197197,
+        "chi2": 1584.4091466837485,
+        "delta_chi2": 206.30684091024955,
+        "o_source_fraction": 0.9941198830546503,
+        "c_source_fraction": 0.9438671399182101
+      },
+      {
+        "t0_HJD_TDB": 2461134.886107339,
+        "u0": 0.155,
+        "tE_days": 23.379256329235865,
+        "chi2": 1588.1205358151194,
+        "delta_chi2": 210.01823004162043,
+        "o_source_fraction": 0.996187126925797,
+        "c_source_fraction": 0.9454766480130435
+      },
+      {
+        "t0_HJD_TDB": 2461134.8761905287,
+        "u0": 0.157,
+        "tE_days": 23.330396627002884,
+        "chi2": 1614.2925162227782,
+        "delta_chi2": 236.19021044927922,
+        "o_source_fraction": 1.0037229086673825,
+        "c_source_fraction": 0.9491755492407357
+      },
+      {
+        "t0_HJD_TDB": 2461134.8977015275,
+        "u0": 0.16,
+        "tE_days": 23.28347381544599,
+        "chi2": 1684.9601468150342,
+        "delta_chi2": 306.85784104153527,
+        "o_source_fraction": 1.0089062446978427,
+        "c_source_fraction": 0.9584247540634613
+      },
+      {
+        "t0_HJD_TDB": 2461134.9289032514,
+        "u0": 0.165,
+        "tE_days": 23.191464633493915,
+        "chi2": 1892.742394499906,
+        "delta_chi2": 514.6400887264069,
+        "o_source_fraction": 1.0174472919951385,
+        "c_source_fraction": 0.9741305116778868
+      },
+      {
+        "t0_HJD_TDB": 2461134.9346719747,
+        "u0": 0.17,
+        "tE_days": 23.194798987504303,
+        "chi2": 2204.7270421227418,
+        "delta_chi2": 826.6247363492428,
+        "o_source_fraction": 1.0221197387471297,
+        "c_source_fraction": 0.9818155315300103
+      }
+    ]
+  },
+  "bootstrap": {
+    "seed": 19324367,
+    "n_requested": 300,
+    "n_successful": {
+      "joint": 300,
+      "ATLAS": 300,
+      "ASAS-SN": 300
+    },
+    "n_failures": {
+      "joint": 0,
+      "ATLAS": 0,
+      "ASAS-SN": 0
+    },
+    "geometry_percentiles": {
+      "joint": {
+        "t0_HJD_TDB": {
+          "best_fit": 2461134.722024131,
+          "p16": 2461134.621918012,
+          "median": 2461134.70763282,
+          "p84": 2461134.770891071,
+          "n_valid": 300
+        },
+        "u0": {
+          "best_fit": 0.0987160419199822,
+          "p16": 0.08668303147558157,
+          "median": 0.09526981322188367,
+          "p84": 0.10328775306765349,
+          "n_valid": 300
+        },
+        "tE_days": {
+          "best_fit": 29.83378901839577,
+          "p16": 29.029080062909916,
+          "median": 30.508042513807133,
+          "p84": 32.328709014704245,
+          "n_valid": 300
+        }
+      },
+      "ATLAS": {
+        "t0_HJD_TDB": {
+          "best_fit": 2461134.734616701,
+          "p16": 2461134.5471926243,
+          "median": 2461134.730158765,
+          "p84": 2461134.857388997,
+          "n_valid": 300
+        },
+        "u0": {
+          "best_fit": 0.0966261405777352,
+          "p16": 0.07999308793632579,
+          "median": 0.09167824342798397,
+          "p84": 0.10325984980164829,
+          "n_valid": 300
+        },
+        "tE_days": {
+          "best_fit": 30.08655779709323,
+          "p16": 28.95012035811043,
+          "median": 30.961945597172132,
+          "p84": 33.63996134054543,
+          "n_valid": 300
+        }
+      },
+      "ASAS-SN": {
+        "t0_HJD_TDB": {
+          "best_fit": 2461134.719674948,
+          "p16": 2461134.618995521,
+          "median": 2461134.695536595,
+          "p84": 2461134.7612212845,
+          "n_valid": 300
+        },
+        "u0": {
+          "best_fit": 0.10377375340516695,
+          "p16": 0.08870704507301265,
+          "median": 0.10019068607405596,
+          "p84": 0.11097809288510135,
+          "n_valid": 300
+        },
+        "tE_days": {
+          "best_fit": 29.082548396906628,
+          "p16": 27.668688797193983,
+          "median": 29.665874389106065,
+          "p84": 32.424827377946,
+          "n_valid": 300
+        }
+      }
+    },
+    "saved_joint_bootstrap_n_compared": 300,
+    "saved_joint_bootstrap_max_abs_difference_per_geometry_column": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "n_distinct_UTC_nights": 157,
+    "method": "Draw global UTC nights with replacement as in fit_microlensing.bootstrap, preserve all intra-night and cross-survey correlations, keep the errors and mask fixed, and refit the geometry and fluxes for every draw. Joint and survey-only fits use the same draws. Historical ATLAS medians, catalogue magnitudes and combination weights stay fixed.",
+    "n_valid_independent_ASAS_ATLAS_pairs": 300
+  },
+  "ATLAS": {
+    "historical_flux_definition": "Per-telescope medians of valid ATLAS measurements before MJD 61000.",
+    "historical_flux_summary": {
+      "ATLAS o 02a": {
+        "n": 577,
+        "median_mJy": 2.651,
+        "mad_mJy": 0.05782140000000021
+      },
+      "ATLAS c 02a": {
+        "n": 508,
+        "median_mJy": 1.808,
+        "mad_mJy": 0.03854760000000003
+      },
+      "ATLAS o 01a": {
+        "n": 876,
+        "median_mJy": 2.615,
+        "mad_mJy": 0.04744320000000004
+      },
+      "ATLAS c 01a": {
+        "n": 56,
+        "median_mJy": 1.782,
+        "mad_mJy": 0.02742809999999994
+      },
+      "ATLAS o 03a": {
+        "n": 676,
+        "median_mJy": 2.666,
+        "mad_mJy": 0.04744320000000004
+      },
+      "ATLAS c 04a": {
+        "n": 277,
+        "median_mJy": 1.811,
+        "mad_mJy": 0.04744320000000004
+      },
+      "ATLAS o 04a": {
+        "n": 934,
+        "median_mJy": 2.702,
+        "mad_mJy": 0.14974259999999995
+      },
+      "ATLAS c 03a": {
+        "n": 213,
+        "median_mJy": 1.828,
+        "mad_mJy": 0.03558240000000003
+      }
+    },
+    "combination": "Use the inverse conditional variance of each fitted Fs/F_history at the reference geometry. Apply the same weights to historical fluxes to set the band scale. The physical blend is historical total minus source, including the difference between fitted and historical total. ATLAS c 01a is kept in the fit, with no weight in the band average because it contributes only weakly magnified points.",
+    "measurements": {
+      "o_historical_total_flux_mJy": {
+        "best_fit": 2.6376463484463164,
+        "p16": 2.6376463484463164,
+        "median": 2.6376463484463164,
+        "p84": 2.6376463484463164,
+        "n_valid": 300
+      },
+      "o_source_fraction": {
+        "best_fit": 0.6349572932518647,
+        "p16": 0.5469239566992999,
+        "median": 0.6057723676851716,
+        "p84": 0.6616500522726646,
+        "n_valid": 300
+      },
+      "o_blend_fraction": {
+        "best_fit": 0.3650427067481353,
+        "p16": 0.3383499477273354,
+        "median": 0.3942276323148283,
+        "p84": 0.4530760433007,
+        "n_valid": 300
+      },
+      "o_source_flux_mJy": {
+        "best_fit": 1.6747927859651377,
+        "p16": 1.4425919772657199,
+        "median": 1.5978132736144723,
+        "p84": 1.7451988443263082,
+        "n_valid": 300
+      },
+      "o_blend_flux_mJy": {
+        "best_fit": 0.9628535624811786,
+        "p16": 0.8924475041200083,
+        "median": 1.039833074831844,
+        "p84": 1.1950543711805965,
+        "n_valid": 300
+      },
+      "o_total_AB": {
+        "best_fit": 15.346958586051372,
+        "p16": 15.346958586051372,
+        "median": 15.346958586051372,
+        "p84": 15.346958586051372,
+        "n_valid": 300
+      },
+      "o_source_AB": {
+        "best_fit": 15.840097296163087,
+        "p16": 15.795387805771677,
+        "median": 15.891184963707705,
+        "p84": 16.00214128968838,
+        "n_valid": 300
+      },
+      "o_blend_AB": {
+        "best_fit": 16.44109939600554,
+        "p16": 16.2065309417629,
+        "median": 16.357590991784004,
+        "p84": 16.52354367548134,
+        "n_valid": 300
+      },
+      "c_historical_total_flux_mJy": {
+        "best_fit": 1.80845997012108,
+        "p16": 1.80845997012108,
+        "median": 1.80845997012108,
+        "p84": 1.80845997012108,
+        "n_valid": 300
+      },
+      "c_source_fraction": {
+        "best_fit": 0.638680106277585,
+        "p16": 0.5541536330892508,
+        "median": 0.6182565570616206,
+        "p84": 0.6771418211557845,
+        "n_valid": 300
+      },
+      "c_blend_fraction": {
+        "best_fit": 0.361319893722415,
+        "p16": 0.3228581788442156,
+        "median": 0.38174344293837936,
+        "p84": 0.44584636691074925,
+        "n_valid": 300
+      },
+      "c_source_flux_mJy": {
+        "best_fit": 1.1550274059156895,
+        "p16": 1.0021646627390743,
+        "median": 1.1180922347108202,
+        "p84": 1.2245838776551237,
+        "n_valid": 300
+      },
+      "c_blend_flux_mJy": {
+        "best_fit": 0.6534325642053904,
+        "p16": 0.5838760924659564,
+        "median": 0.6903677354102598,
+        "p84": 0.8062953073820056,
+        "n_valid": 300
+      },
+      "c_total_AB": {
+        "best_fit": 15.75672774953117,
+        "p16": 15.75672774953117,
+        "median": 15.75672774953117,
+        "p84": 15.75672774953117,
+        "n_valid": 300
+      },
+      "c_source_AB": {
+        "best_fit": 16.243519277315414,
+        "p16": 16.180028726640717,
+        "median": 16.27880612771116,
+        "p84": 16.397652484409324,
+        "n_valid": 300
+      },
+      "c_blend_AB": {
+        "best_fit": 16.86199806498546,
+        "p16": 16.633764973314886,
+        "median": 16.802299324262798,
+        "p84": 16.984198576776688,
+        "n_valid": 300
+      },
+      "total_c_minus_o": {
+        "best_fit": 0.4097691634797975,
+        "p16": 0.4097691634797975,
+        "median": 0.4097691634797975,
+        "p84": 0.4097691634797975,
+        "n_valid": 300
+      },
+      "source_c_minus_o": {
+        "best_fit": 0.4034219811523272,
+        "p16": 0.3484924194584499,
+        "median": 0.38855809191891844,
+        "p84": 0.42169484353791714,
+        "n_valid": 300
+      },
+      "blend_c_minus_o": {
+        "best_fit": 0.4208986689799197,
+        "p16": 0.38827879646290286,
+        "median": 0.44148078103114763,
+        "p84": 0.5012722210446218,
+        "n_valid": 300
+      },
+      "blend_minus_source_c_minus_o": {
+        "best_fit": 0.017476687827592485,
+        "p16": -0.033664585777185105,
+        "median": 0.05225208214061183,
+        "p84": 0.15338068854792772,
+        "n_valid": 300
+      }
+    },
+    "per_series": {
+      "ATLAS c 01a": {
+        "n": 13,
+        "A_max_in_data": 1.0323956956759546,
+        "historical_total_flux_mJy": 1.782,
+        "combination_weight": 0,
+        "measurements": {
+          "source_fraction_from_historical": {
+            "best_fit": 0.9749189003717974,
+            "p16": 0.7240917829531683,
+            "median": 0.9712905318247442,
+            "p84": 0.9763448547996438,
+            "n_valid": 285
+          },
+          "source_fraction_from_fitted_baseline": {
+            "best_fit": 1.0,
+            "p16": 0.7431758789738889,
+            "median": 1.0,
+            "p84": 1.0,
+            "n_valid": 285
+          },
+          "source_flux_mJy": {
+            "best_fit": 1.737305480462543,
+            "p16": 1.290331557222546,
+            "median": 1.7308397277116943,
+            "p84": 1.7398465312529654,
+            "n_valid": 285
+          },
+          "historical_minus_source_flux_mJy": {
+            "best_fit": 0.04469451953745707,
+            "p16": 0.042153468747034684,
+            "median": 0.051160272288305775,
+            "p84": 0.491668442777454,
+            "n_valid": 285
+          },
+          "historical_minus_source_blend_AB": {
+            "best_fit": 19.774364317481194,
+            "p16": 17.17083322716177,
+            "median": 19.627667881896965,
+            "p84": 19.837916705978795,
+            "n_valid": 285
+          }
+        }
+      },
+      "ATLAS c 02a": {
+        "n": 67,
+        "A_max_in_data": 3.755852875935444,
+        "historical_total_flux_mJy": 1.808,
+        "combination_weight": 29715.450690320726,
+        "measurements": {
+          "source_fraction_from_historical": {
+            "best_fit": 0.6378411373444842,
+            "p16": 0.5639595577715477,
+            "median": 0.6214293959644948,
+            "p84": 0.6715172057494481,
+            "n_valid": 300
+          },
+          "source_fraction_from_fitted_baseline": {
+            "best_fit": 0.6305270042617348,
+            "p16": 0.5576499815219431,
+            "median": 0.6142765086612392,
+            "p84": 0.6636730175751079,
+            "n_valid": 300
+          },
+          "source_flux_mJy": {
+            "best_fit": 1.1532167763188275,
+            "p16": 1.0196388804509582,
+            "median": 1.1235443479038065,
+            "p84": 1.2141031079950022,
+            "n_valid": 300
+          },
+          "historical_minus_source_flux_mJy": {
+            "best_fit": 0.6547832236811726,
+            "p16": 0.593896892004998,
+            "median": 0.6844556520961935,
+            "p84": 0.7883611195490418,
+            "n_valid": 300
+          },
+          "historical_minus_source_blend_AB": {
+            "best_fit": 16.859756140636605,
+            "p16": 16.65818849379517,
+            "median": 16.8116367147096,
+            "p84": 16.96572713448741,
+            "n_valid": 300
+          }
+        }
+      },
+      "ATLAS c 04a": {
+        "n": 31,
+        "A_max_in_data": 2.601401756768682,
+        "historical_total_flux_mJy": 1.811,
+        "combination_weight": 5381.125460532664,
+        "measurements": {
+          "source_fraction_from_historical": {
+            "best_fit": 0.6433130292869295,
+            "p16": 0.5370428094887034,
+            "median": 0.6198817466099635,
+            "p84": 0.6931920226961246,
+            "n_valid": 300
+          },
+          "source_fraction_from_fitted_baseline": {
+            "best_fit": 0.6300590708145588,
+            "p16": 0.5283930470003044,
+            "median": 0.6087141012736612,
+            "p84": 0.6797750949256378,
+            "n_valid": 300
+          },
+          "source_flux_mJy": {
+            "best_fit": 1.1650398960386292,
+            "p16": 0.9725845279840418,
+            "median": 1.122605843110644,
+            "p84": 1.2553707531026816,
+            "n_valid": 300
+          },
+          "historical_minus_source_flux_mJy": {
+            "best_fit": 0.6459601039613707,
+            "p16": 0.5556292468973183,
+            "median": 0.688394156889356,
+            "p84": 0.8384154720159581,
+            "n_valid": 300
+          },
+          "historical_minus_source_blend_AB": {
+            "best_fit": 16.87448576060239,
+            "p16": 16.591352514077286,
+            "median": 16.805407176005485,
+            "p84": 17.038037451525632,
+            "n_valid": 300
+          }
+        }
+      },
+      "ATLAS o 01a": {
+        "n": 58,
+        "A_max_in_data": 9.223202381372126,
+        "historical_total_flux_mJy": 2.615,
+        "combination_weight": 131129.43637302803,
+        "measurements": {
+          "source_fraction_from_historical": {
+            "best_fit": 0.6279438376336376,
+            "p16": 0.532429718747285,
+            "median": 0.5961871398046644,
+            "p84": 0.6517985942153625,
+            "n_valid": 300
+          },
+          "source_fraction_from_fitted_baseline": {
+            "best_fit": 0.6289409805710027,
+            "p16": 0.5344139485851416,
+            "median": 0.5977413746983653,
+            "p84": 0.6519521482759296,
+            "n_valid": 300
+          },
+          "source_flux_mJy": {
+            "best_fit": 1.6420731354119624,
+            "p16": 1.3923037145241504,
+            "median": 1.5590293705891975,
+            "p84": 1.704453323873173,
+            "n_valid": 300
+          },
+          "historical_minus_source_flux_mJy": {
+            "best_fit": 0.9729268645880378,
+            "p16": 0.9105466761268272,
+            "median": 1.0559706294108027,
+            "p84": 1.2226962854758499,
+            "n_valid": 300
+          },
+          "historical_minus_source_blend_AB": {
+            "best_fit": 16.429799511609723,
+            "p16": 16.181703518334004,
+            "median": 16.34087040334783,
+            "p84": 16.501744466962034,
+            "n_valid": 300
+          }
+        }
+      },
+      "ATLAS o 02a": {
+        "n": 93,
+        "A_max_in_data": 8.96890533076939,
+        "historical_total_flux_mJy": 2.651,
+        "combination_weight": 67116.69609965397,
+        "measurements": {
+          "source_fraction_from_historical": {
+            "best_fit": 0.6370230621815234,
+            "p16": 0.5587984766042791,
+            "median": 0.6151904020666652,
+            "p84": 0.6694085807001544,
+            "n_valid": 300
+          },
+          "source_fraction_from_fitted_baseline": {
+            "best_fit": 0.6312807425216034,
+            "p16": 0.55417012615517,
+            "median": 0.6104687673886207,
+            "p84": 0.6637786610374253,
+            "n_valid": 300
+          },
+          "source_flux_mJy": {
+            "best_fit": 1.6887481378432183,
+            "p16": 1.4813747614779438,
+            "median": 1.6308697558787293,
+            "p84": 1.7746021474361093,
+            "n_valid": 300
+          },
+          "historical_minus_source_flux_mJy": {
+            "best_fit": 0.9622518621567815,
+            "p16": 0.8763978525638906,
+            "median": 1.0201302441212705,
+            "p84": 1.169625238522056,
+            "n_valid": 300
+          },
+          "historical_minus_source_blend_AB": {
+            "best_fit": 16.44177809945682,
+            "p16": 16.229883462464823,
+            "median": 16.378361645951546,
+            "p84": 16.54324705984246,
+            "n_valid": 300
+          }
+        }
+      },
+      "ATLAS o 03a": {
+        "n": 87,
+        "A_max_in_data": 5.999049947613716,
+        "historical_total_flux_mJy": 2.666,
+        "combination_weight": 55738.42999767597,
+        "measurements": {
+          "source_fraction_from_historical": {
+            "best_fit": 0.6377155593453803,
+            "p16": 0.5580194224455544,
+            "median": 0.6112552294110041,
+            "p84": 0.6661838769079048,
+            "n_valid": 300
+          },
+          "source_fraction_from_fitted_baseline": {
+            "best_fit": 0.6346794472623414,
+            "p16": 0.5552272032238721,
+            "median": 0.6094908802180738,
+            "p84": 0.6623031132247641,
+            "n_valid": 300
+          },
+          "source_flux_mJy": {
+            "best_fit": 1.7001496812147838,
+            "p16": 1.487679780239848,
+            "median": 1.6296064416097367,
+            "p84": 1.7760462158364743,
+            "n_valid": 300
+          },
+          "historical_minus_source_flux_mJy": {
+            "best_fit": 0.9658503187852161,
+            "p16": 0.8899537841635257,
+            "median": 1.0363935583902633,
+            "p84": 1.1783202197601519,
+            "n_valid": 300
+          },
+          "historical_minus_source_blend_AB": {
+            "best_fit": 16.43772543127609,
+            "p16": 16.22184167654103,
+            "median": 16.361188254953333,
+            "p84": 16.52658137466699,
+            "n_valid": 300
+          }
+        }
+      },
+      "ATLAS o 04a": {
+        "n": 89,
+        "A_max_in_data": 10.159169740252489,
+        "historical_total_flux_mJy": 2.702,
+        "combination_weight": 7660.201096882566,
+        "measurements": {
+          "source_fraction_from_historical": {
+            "best_fit": 0.7168456754600322,
+            "p16": 0.6346410370951807,
+            "median": 0.7049942298343022,
+            "p84": 0.7762508994696287,
+            "n_valid": 300
+          },
+          "source_fraction_from_fitted_baseline": {
+            "best_fit": 0.6724953861994366,
+            "p16": 0.5900940099276724,
+            "median": 0.6586106497641817,
+            "p84": 0.7327195847069287,
+            "n_valid": 300
+          },
+          "source_flux_mJy": {
+            "best_fit": 1.9369170150930068,
+            "p16": 1.7148000822311784,
+            "median": 1.9048944090122846,
+            "p84": 2.0974299303669364,
+            "n_valid": 300
+          },
+          "historical_minus_source_flux_mJy": {
+            "best_fit": 0.7650829849069931,
+            "p16": 0.6045700696330636,
+            "median": 0.7971055909877155,
+            "p84": 0.9871999177688217,
+            "n_valid": 300
+          },
+          "historical_minus_source_blend_AB": {
+            "best_fit": 16.690728641094452,
+            "p16": 16.414000344818934,
+            "median": 16.64621055902345,
+            "p84": 16.946383392959955,
+            "n_valid": 300
+          }
+        }
+      }
+    },
+    "02a_both_bands": {
+      "o_historical_total_flux_mJy": {
+        "best_fit": 2.651,
+        "p16": 2.651,
+        "median": 2.651,
+        "p84": 2.651,
+        "n_valid": 300
+      },
+      "o_source_fraction": {
+        "best_fit": 0.6370230621815234,
+        "p16": 0.5587984766042791,
+        "median": 0.6151904020666652,
+        "p84": 0.6694085807001544,
+        "n_valid": 300
+      },
+      "o_blend_fraction": {
+        "best_fit": 0.3629769378184766,
+        "p16": 0.3305914192998456,
+        "median": 0.3848095979333348,
+        "p84": 0.44120152339572094,
+        "n_valid": 300
+      },
+      "o_source_flux_mJy": {
+        "best_fit": 1.6887481378432183,
+        "p16": 1.4813747614779438,
+        "median": 1.6308697558787293,
+        "p84": 1.7746021474361093,
+        "n_valid": 300
+      },
+      "o_blend_flux_mJy": {
+        "best_fit": 0.9622518621567815,
+        "p16": 0.8763978525638906,
+        "median": 1.0201302441212705,
+        "p84": 1.169625238522056,
+        "n_valid": 300
+      },
+      "o_total_AB": {
+        "best_fit": 15.341475680667266,
+        "p16": 15.341475680667266,
+        "median": 15.341475680667266,
+        "p84": 15.341475680667266,
+        "n_valid": 300
+      },
+      "o_source_AB": {
+        "best_fit": 15.831087792148853,
+        "p16": 15.777247571545258,
+        "median": 15.868952078384773,
+        "p84": 15.973337828125157,
+        "n_valid": 300
+      },
+      "o_blend_AB": {
+        "best_fit": 16.44177809945682,
+        "p16": 16.229883462464823,
+        "median": 16.378361645951546,
+        "p84": 16.54324705984246,
+        "n_valid": 300
+      },
+      "c_historical_total_flux_mJy": {
+        "best_fit": 1.808,
+        "p16": 1.808,
+        "median": 1.808,
+        "p84": 1.808,
+        "n_valid": 300
+      },
+      "c_source_fraction": {
+        "best_fit": 0.6378411373444841,
+        "p16": 0.5639595577715477,
+        "median": 0.6214293959644948,
+        "p84": 0.6715172057494481,
+        "n_valid": 300
+      },
+      "c_blend_fraction": {
+        "best_fit": 0.3621588626555159,
+        "p16": 0.32848279425055193,
+        "median": 0.37857060403550524,
+        "p84": 0.43604044222845234,
+        "n_valid": 300
+      },
+      "c_source_flux_mJy": {
+        "best_fit": 1.1532167763188272,
+        "p16": 1.0196388804509582,
+        "median": 1.1235443479038065,
+        "p84": 1.2141031079950022,
+        "n_valid": 300
+      },
+      "c_blend_flux_mJy": {
+        "best_fit": 0.6547832236811727,
+        "p16": 0.593896892004998,
+        "median": 0.6844556520961935,
+        "p84": 0.7883611195490419,
+        "n_valid": 300
+      },
+      "c_total_AB": {
+        "best_fit": 15.757003934651637,
+        "p16": 15.757003934651637,
+        "median": 15.757003934651637,
+        "p84": 15.757003934651637,
+        "n_valid": 300
+      },
+      "c_source_AB": {
+        "best_fit": 16.24522262094349,
+        "p16": 16.18867759894229,
+        "median": 16.273515155954783,
+        "p84": 16.37812788418912,
+        "n_valid": 299
+      },
+      "c_blend_AB": {
+        "best_fit": 16.859756140636605,
+        "p16": 16.65818849379517,
+        "median": 16.8116367147096,
+        "p84": 16.96572713448741,
+        "n_valid": 300
+      },
+      "total_c_minus_o": {
+        "best_fit": 0.41552825398437143,
+        "p16": 0.41552825398437143,
+        "median": 0.41552825398437143,
+        "p84": 0.41552825398437143,
+        "n_valid": 300
+      },
+      "source_c_minus_o": {
+        "best_fit": 0.41413482879463714,
+        "p16": 0.37949799119564864,
+        "median": 0.4094381501640303,
+        "p84": 0.4358722344279043,
+        "n_valid": 299
+      },
+      "blend_c_minus_o": {
+        "best_fit": 0.41797804117978643,
+        "p16": 0.3819617894607421,
+        "median": 0.4239995020687122,
+        "p84": 0.47125474841441417,
+        "n_valid": 300
+      },
+      "blend_minus_source_c_minus_o": {
+        "best_fit": 0.003843212385149286,
+        "p16": -0.05565512706450896,
+        "median": 0.01483045577398201,
+        "p84": 0.09491788379402571,
+        "n_valid": 299
+      }
+    },
+    "aggregate_without_noisy_o04a": {
+      "o_historical_total_flux_mJy": {
+        "best_fit": 2.635705435552142,
+        "p16": 2.635705435552142,
+        "median": 2.635705435552142,
+        "p84": 2.635705435552142,
+        "n_valid": 300
+      },
+      "o_source_fraction": {
+        "best_fit": 0.63248753103832,
+        "p16": 0.5430750343491179,
+        "median": 0.6033285977687757,
+        "p84": 0.6590065774442482,
+        "n_valid": 300
+      },
+      "o_blend_fraction": {
+        "best_fit": 0.36751246896168,
+        "p16": 0.3409934225557518,
+        "median": 0.3966714022312244,
+        "p84": 0.45692496565088214,
+        "n_valid": 300
+      },
+      "o_source_flux_mJy": {
+        "best_fit": 1.6670508234766541,
+        "p16": 1.4313858199466363,
+        "median": 1.5901964645632138,
+        "p84": 1.7369472182344186,
+        "n_valid": 300
+      },
+      "o_blend_flux_mJy": {
+        "best_fit": 0.9686546120754879,
+        "p16": 0.8987582173177235,
+        "median": 1.0455089709889283,
+        "p84": 1.2043196156055058,
+        "n_valid": 300
+      },
+      "o_total_AB": {
+        "best_fit": 15.347757819472909,
+        "p16": 15.347757819472909,
+        "median": 15.347757819472909,
+        "p84": 15.347757819472909,
+        "n_valid": 300
+      },
+      "o_source_AB": {
+        "best_fit": 15.84512789902177,
+        "p16": 15.80053351387125,
+        "median": 15.89637304627379,
+        "p84": 16.010608411871562,
+        "n_valid": 300
+      },
+      "o_blend_AB": {
+        "best_fit": 16.434577623443545,
+        "p16": 16.19814586532671,
+        "median": 16.351680602936426,
+        "p84": 16.51589306707829,
+        "n_valid": 300
+      },
+      "c_historical_total_flux_mJy": {
+        "best_fit": 1.80845997012108,
+        "p16": 1.80845997012108,
+        "median": 1.80845997012108,
+        "p84": 1.80845997012108,
+        "n_valid": 300
+      },
+      "c_source_fraction": {
+        "best_fit": 0.638680106277585,
+        "p16": 0.5541536330892508,
+        "median": 0.6182565570616206,
+        "p84": 0.6771418211557845,
+        "n_valid": 300
+      },
+      "c_blend_fraction": {
+        "best_fit": 0.361319893722415,
+        "p16": 0.3228581788442156,
+        "median": 0.38174344293837936,
+        "p84": 0.44584636691074925,
+        "n_valid": 300
+      },
+      "c_source_flux_mJy": {
+        "best_fit": 1.1550274059156895,
+        "p16": 1.0021646627390743,
+        "median": 1.1180922347108202,
+        "p84": 1.2245838776551237,
+        "n_valid": 300
+      },
+      "c_blend_flux_mJy": {
+        "best_fit": 0.6534325642053904,
+        "p16": 0.5838760924659564,
+        "median": 0.6903677354102598,
+        "p84": 0.8062953073820056,
+        "n_valid": 300
+      },
+      "c_total_AB": {
+        "best_fit": 15.75672774953117,
+        "p16": 15.75672774953117,
+        "median": 15.75672774953117,
+        "p84": 15.75672774953117,
+        "n_valid": 300
+      },
+      "c_source_AB": {
+        "best_fit": 16.243519277315414,
+        "p16": 16.180028726640717,
+        "median": 16.27880612771116,
+        "p84": 16.397652484409324,
+        "n_valid": 300
+      },
+      "c_blend_AB": {
+        "best_fit": 16.86199806498546,
+        "p16": 16.633764973314886,
+        "median": 16.802299324262798,
+        "p84": 16.984198576776688,
+        "n_valid": 300
+      },
+      "total_c_minus_o": {
+        "best_fit": 0.40896993005826054,
+        "p16": 0.40896993005826054,
+        "median": 0.40896993005826054,
+        "p84": 0.40896993005826054,
+        "n_valid": 300
+      },
+      "source_c_minus_o": {
+        "best_fit": 0.3983913782936437,
+        "p16": 0.34023538583853374,
+        "median": 0.38311838157089184,
+        "p84": 0.4157176579223044,
+        "n_valid": 300
+      },
+      "blend_c_minus_o": {
+        "best_fit": 0.4274204415419156,
+        "p16": 0.3968713173755084,
+        "median": 0.4470261381796927,
+        "p84": 0.5114379198583272,
+        "n_valid": 300
+      },
+      "blend_minus_source_c_minus_o": {
+        "best_fit": 0.029029063248271925,
+        "p16": -0.019059977264979145,
+        "median": 0.0639016693064427,
+        "p84": 0.17135358904337772,
+        "n_valid": 300
+      }
+    },
+    "ATLAS_only_photometry": {
+      "o_historical_total_flux_mJy": {
+        "best_fit": 2.6376463484463164,
+        "p16": 2.6376463484463164,
+        "median": 2.6376463484463164,
+        "p84": 2.6376463484463164,
+        "n_valid": 300
+      },
+      "o_source_fraction": {
+        "best_fit": 0.6231460619659859,
+        "p16": 0.5091461244376705,
+        "median": 0.5922803776482983,
+        "p84": 0.6656925654562132,
+        "n_valid": 300
+      },
+      "o_blend_fraction": {
+        "best_fit": 0.3768539380340141,
+        "p16": 0.33430743454378675,
+        "median": 0.40771962235170167,
+        "p84": 0.49085387556232946,
+        "n_valid": 300
+      },
+      "o_source_flux_mJy": {
+        "best_fit": 1.6436389348932847,
+        "p16": 1.3429474159486154,
+        "median": 1.5622261753604394,
+        "p84": 1.7558615644634414,
+        "n_valid": 300
+      },
+      "o_blend_flux_mJy": {
+        "best_fit": 0.9940074135530318,
+        "p16": 0.8817847839828751,
+        "median": 1.075420173085877,
+        "p84": 1.294698932497701,
+        "n_valid": 300
+      },
+      "o_total_AB": {
+        "best_fit": 15.346958586051372,
+        "p16": 15.346958586051372,
+        "median": 15.346958586051372,
+        "p84": 15.346958586051372,
+        "n_valid": 300
+      },
+      "o_source_AB": {
+        "best_fit": 15.86048394905439,
+        "p16": 15.788774338589525,
+        "median": 15.915640224493906,
+        "p84": 16.07985253749241,
+        "n_valid": 300
+      },
+      "o_blend_AB": {
+        "best_fit": 16.406525941287484,
+        "p16": 16.11957808673014,
+        "median": 16.321054552883815,
+        "p84": 16.536593575730574,
+        "n_valid": 300
+      },
+      "c_historical_total_flux_mJy": {
+        "best_fit": 1.80845997012108,
+        "p16": 1.80845997012108,
+        "median": 1.80845997012108,
+        "p84": 1.80845997012108,
+        "n_valid": 300
+      },
+      "c_source_fraction": {
+        "best_fit": 0.6316205557338013,
+        "p16": 0.5231224888257593,
+        "median": 0.6039183662795169,
+        "p84": 0.6769750479315345,
+        "n_valid": 300
+      },
+      "c_blend_fraction": {
+        "best_fit": 0.36837944426619873,
+        "p16": 0.3230249520684655,
+        "median": 0.3960816337204831,
+        "p84": 0.47687751117424076,
+        "n_valid": 300
+      },
+      "c_source_flux_mJy": {
+        "best_fit": 1.1422604913502101,
+        "p16": 0.9460460805114975,
+        "median": 1.0921621906374266,
+        "p84": 1.2242822749549795,
+        "n_valid": 300
+      },
+      "c_blend_flux_mJy": {
+        "best_fit": 0.6661994787708698,
+        "p16": 0.5841776951661004,
+        "median": 0.7162977794836534,
+        "p84": 0.8624138896095824,
+        "n_valid": 300
+      },
+      "c_total_AB": {
+        "best_fit": 15.75672774953117,
+        "p16": 15.75672774953117,
+        "median": 15.75672774953117,
+        "p84": 15.75672774953117,
+        "n_valid": 300
+      },
+      "c_source_AB": {
+        "best_fit": 16.25558711094475,
+        "p16": 16.1803000815329,
+        "median": 16.304282554750507,
+        "p84": 16.460219667754313,
+        "n_valid": 300
+      },
+      "c_blend_AB": {
+        "best_fit": 16.840989278583073,
+        "p16": 16.560711117790124,
+        "median": 16.762266915462867,
+        "p84": 16.983655264054775,
+        "n_valid": 300
+      },
+      "total_c_minus_o": {
+        "best_fit": 0.4097691634797975,
+        "p16": 0.4097691634797975,
+        "median": 0.4097691634797975,
+        "p84": 0.4097691634797975,
+        "n_valid": 300
+      },
+      "source_c_minus_o": {
+        "best_fit": 0.39510316189035954,
+        "p16": 0.3327012721490428,
+        "median": 0.37849381736007803,
+        "p84": 0.42337656546468705,
+        "n_valid": 300
+      },
+      "blend_c_minus_o": {
+        "best_fit": 0.4344633372955897,
+        "p16": 0.3889688360948233,
+        "median": 0.45457716111709523,
+        "p84": 0.523908893310366,
+        "n_valid": 300
+      },
+      "blend_minus_source_c_minus_o": {
+        "best_fit": 0.03936017540523018,
+        "p16": -0.03536745561816054,
+        "median": 0.07621577409777736,
+        "p84": 0.19428989478773118,
+        "n_valid": 300
+      }
+    },
+    "ATLAS_only_fit": {
+      "kind": "pspl",
+      "t0_HJD_TDB": 2461134.734616701,
+      "u0": 0.0966261405777352,
+      "tE_days": 30.08655779709323,
+      "chi2": 584.7857513409908,
+      "n": 438,
+      "n_parameters_nominal": 17,
+      "datasets": {
+        "ATLAS c 01a": {
+          "n": 13,
+          "band": "ATLAS c",
+          "source_flux": 1.7345981645661577,
+          "blend_flux": 0.001741945722747662,
+          "source_fraction": 0.998996771593062,
+          "flux_unit": "mJy",
+          "chi2": 12.298120909934083
+        },
+        "ATLAS c 02a": {
+          "n": 67,
+          "band": "ATLAS c",
+          "source_flux": 1.1405400613127474,
+          "blend_flux": 0.687728815974219,
+          "source_fraction": 0.6238360645318405,
+          "flux_unit": "mJy",
+          "chi2": 118.86149083408536
+        },
+        "ATLAS c 04a": {
+          "n": 31,
+          "band": "ATLAS c",
+          "source_flux": 1.151774088089914,
+          "blend_flux": 0.696444855669516,
+          "source_fraction": 0.6231805446962417,
+          "flux_unit": "mJy",
+          "chi2": 18.5867553172275
+        },
+        "ATLAS o 01a": {
+          "n": 58,
+          "band": "ATLAS o",
+          "source_flux": 1.6052775528230816,
+          "blend_flux": 1.0059232952946373,
+          "source_fraction": 0.6147660200019635,
+          "flux_unit": "mJy",
+          "chi2": 71.048857197076
+        },
+        "ATLAS o 02a": {
+          "n": 93,
+          "band": "ATLAS o",
+          "source_flux": 1.6611847765909853,
+          "blend_flux": 1.0135735563218833,
+          "source_fraction": 0.6210597631008854,
+          "flux_unit": "mJy",
+          "chi2": 91.06579345329686
+        },
+        "ATLAS o 03a": {
+          "n": 87,
+          "band": "ATLAS o",
+          "source_flux": 1.679255834537928,
+          "blend_flux": 0.9987413643876839,
+          "source_fraction": 0.6270566060381356,
+          "flux_unit": "mJy",
+          "chi2": 139.84307479621262
+        },
+        "ATLAS o 04a": {
+          "n": 89,
+          "band": "ATLAS o",
+          "source_flux": 1.8979179924297747,
+          "blend_flux": 0.9838393749434469,
+          "source_fraction": 0.6585974287487514,
+          "flux_unit": "mJy",
+          "chi2": 133.08165883315843
+        }
+      },
+      "dof_nominal": 421,
+      "reduced_chi2": 1.3890397894085293,
+      "Amax_PSPL": 10.385365942655199
+    },
+    "ATLAS_only_zero_blends_fit": {
+      "kind": "pspl",
+      "t0_HJD_TDB": 2461134.9314000993,
+      "u0": 0.15574622102590033,
+      "tE_days": 22.717756195126405,
+      "chi2": 724.5799281180115,
+      "n": 438,
+      "n_parameters_nominal": 17,
+      "datasets": {
+        "ATLAS c 01a": {
+          "n": 13,
+          "band": "ATLAS c",
+          "source_flux": 1.7587204364877704,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 14.883390714497562
+        },
+        "ATLAS c 02a": {
+          "n": 67,
+          "band": "ATLAS c",
+          "source_flux": 1.834134753324678,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 149.17261810193307
+        },
+        "ATLAS c 04a": {
+          "n": 31,
+          "band": "ATLAS c",
+          "source_flux": 1.8630045959265755,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 21.78217119142534
+        },
+        "ATLAS o 01a": {
+          "n": 58,
+          "band": "ATLAS o",
+          "source_flux": 2.6320705864924547,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 81.43005723233937
+        },
+        "ATLAS o 02a": {
+          "n": 93,
+          "band": "ATLAS o",
+          "source_flux": 2.702326272190085,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 126.02619659544852
+        },
+        "ATLAS o 03a": {
+          "n": 87,
+          "band": "ATLAS o",
+          "source_flux": 2.6972489006622253,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 176.32045642094462
+        },
+        "ATLAS o 04a": {
+          "n": 89,
+          "band": "ATLAS o",
+          "source_flux": 2.9702054141654415,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 154.96503786142307
+        }
+      },
+      "dof_nominal": 421,
+      "reduced_chi2": 1.7210924658385072,
+      "Amax_PSPL": 6.478959413724078,
+      "delta_chi2_from_ATLAS_only": 139.79417677702065
+    }
+  },
+  "Gaia_G": {
+    "interpolation": "Interpolate log source fraction in log pivot wavelength from ATLAS c and o to release-specific Gaia G, then scale by each release's native total G. The broad G throughput extends beyond both ATLAS bands.",
+    "measurements": {
+      "DR4_source_fraction": {
+        "best_fit": 0.6362174321552324,
+        "p16": 0.5542970785713355,
+        "median": 0.6090923054809649,
+        "p84": 0.6666637399805112,
+        "n_valid": 300
+      },
+      "DR4_blend_fraction": {
+        "best_fit": 0.3637825678447676,
+        "p16": 0.3333362600194888,
+        "median": 0.3909076945190351,
+        "p84": 0.4457029214286645,
+        "n_valid": 300
+      },
+      "DR4_G_blend": {
+        "best_fit": 16.584263289502207,
+        "p16": 16.36375464666073,
+        "median": 16.506182816944918,
+        "p84": 16.679162214500305,
+        "n_valid": 300
+      },
+      "DR4_G_source": {
+        "best_fit": 15.977354088837487,
+        "p16": 15.92660106638912,
+        "median": 16.02466036717042,
+        "p84": 16.12701175163217,
+        "n_valid": 300
+      },
+      "DR4_G_peak": {
+        "best_fit": 13.399961014214783,
+        "p16": 13.372678746249054,
+        "median": 13.39831455590481,
+        "p84": 13.430090688188397,
+        "n_valid": 300
+      },
+      "DR4_blend_fraction_linear_check": {
+        "best_fit": 0.36378012973274765,
+        "p16": 0.33326394327141157,
+        "median": 0.39087636931741304,
+        "p84": 0.4456923162196017,
+        "n_valid": 300
+      },
+      "DR3_source_fraction": {
+        "best_fit": 0.6362078488701908,
+        "p16": 0.5542893402724773,
+        "median": 0.609059463618929,
+        "p84": 0.6666611284719566,
+        "n_valid": 300
+      },
+      "DR3_blend_fraction": {
+        "best_fit": 0.3637921511298092,
+        "p16": 0.3333388715280434,
+        "median": 0.39094053638107096,
+        "p84": 0.4457106597275227,
+        "n_valid": 300
+      },
+      "DR3_G_blend": {
+        "best_fit": 16.56349968785001,
+        "p16": 16.34300076392379,
+        "median": 16.48535661933428,
+        "p84": 16.658418533822097,
+        "n_valid": 300
+      },
+      "DR3_G_source": {
+        "best_fit": 15.956635443305895,
+        "p16": 15.90587027601101,
+        "median": 16.00398391757271,
+        "p84": 16.106291888276136,
+        "n_valid": 300
+      },
+      "DR3_G_peak": {
+        "best_fit": 13.379239974946206,
+        "p16": 13.352245246749073,
+        "median": 13.377623102125309,
+        "p84": 13.409364240551538,
+        "n_valid": 300
+      },
+      "DR3_blend_fraction_linear_check": {
+        "best_fit": 0.36378972211955474,
+        "p16": 0.3332627351115516,
+        "median": 0.3909093285728261,
+        "p84": 0.44570009402073846,
+        "n_valid": 300
+      }
+    }
+  },
+  "ASAS_SN": {
+    "prediction_method": "Use the ATLAS-only event fit to measure the source c flux and c-o. Transform the composite PS1 gri to c and o via Tonry et al. (2018), Eq. 2. The source g minus catalogue g is -2.5 log10(f_s,c) plus 0.67 times the source minus composite difference in c-o. For the Gaia synthetic SDSS g anchor add the differential PS1-to-SDSS correction from Tonry et al. (2012), Table 6, using delta(g-r) = delta(c-o)/0.73. The absolute ATLAS-only PS1 g transformation is a cross-check.",
+    "catalogue_colours": {
+      "PS1_g_minus_r": 0.5712013244628906,
+      "PS1_r_minus_i": 0.25169944763183594,
+      "ATLAS_c_AB_from_PS1": 15.747988243103027,
+      "ATLAS_o_AB_from_PS1": 15.354834842681885,
+      "ATLAS_c_minus_o_from_PS1": 0.39315340042114144
+    },
+    "catalogue_total_g_flux_mJy": {
+      "PS1": 1.3940541145080276,
+      "GSPC": 1.335020701067559
+    },
+    "independent_predictions": {
+      "source_minus_catalogue_c_minus_o": {
+        "best_fit": 0.0019497614692181031,
+        "p16": -0.06045212827209859,
+        "median": -0.014659583061063408,
+        "p84": 0.030223165043545636,
+        "n_valid": 300
+      },
+      "delta_SDSS_minus_PS1_g_colour_term": {
+        "best_fit": 0.00044539068312415196,
+        "p16": -0.013674787688785448,
+        "median": -0.0033400574685487176,
+        "p84": 0.006934447793546374,
+        "n_valid": 300
+      },
+      "PS1_direct_ATLAS_source_g_AB": {
+        "best_fit": 16.52030622941129,
+        "p16": 16.424751420210733,
+        "median": 16.550333461681525,
+        "p84": 16.734625058273817,
+        "n_valid": 300
+      },
+      "PS1_direct_ATLAS_source_g_flux_mJy": {
+        "best_fit": 0.8951122655771628,
+        "p16": 0.7347676953110774,
+        "median": 0.8706961465456284,
+        "p84": 0.9774613700073926,
+        "n_valid": 300
+      },
+      "PS1_source_fraction": {
+        "best_fit": 0.6308610571296593,
+        "p16": 0.5178527239929896,
+        "median": 0.6136529601617271,
+        "p84": 0.6888994117276032,
+        "n_valid": 300
+      },
+      "PS1_source_g_flux_mJy": {
+        "best_fit": 0.8794544523744855,
+        "p16": 0.7219147205916173,
+        "median": 0.8554654339934864,
+        "p84": 0.960363059401025,
+        "n_valid": 300
+      },
+      "PS1_source_g_AB": {
+        "best_fit": 16.539466620177055,
+        "p16": 16.4439118109765,
+        "median": 16.56949385244729,
+        "p84": 16.753785449039583,
+        "n_valid": 300
+      },
+      "GSPC_source_fraction": {
+        "best_fit": 0.6306023183935745,
+        "p16": 0.5199011979019675,
+        "median": 0.6144964747984871,
+        "p84": 0.6929507045462905,
+        "n_valid": 300
+      },
+      "GSPC_source_g_flux_mJy": {
+        "best_fit": 0.8418671491966179,
+        "p16": 0.6940788617089483,
+        "median": 0.8203655145890199,
+        "p84": 0.9251035353886476,
+        "n_valid": 300
+      },
+      "GSPC_source_g_AB": {
+        "best_fit": 16.58689109228108,
+        "p16": 16.48452416714847,
+        "median": 16.614981665100032,
+        "p84": 16.796478011421733,
+        "n_valid": 300
+      }
+    },
+    "ASAS_only_fit": {
+      "kind": "pspl",
+      "t0_HJD_TDB": 2461134.719674948,
+      "u0": 0.10377375340516695,
+      "tE_days": 29.082548396906628,
+      "chi2": 779.503929923258,
+      "n": 764,
+      "n_parameters_nominal": 21,
+      "datasets": {
+        "ASAS-SN g bA": {
+          "n": 81,
+          "band": "ASAS-SN g",
+          "source_flux": 0.5359438720653661,
+          "blend_flux": 0.5151824924355263,
+          "source_fraction": 0.5098757772286009,
+          "flux_unit": "mJy",
+          "chi2": 80.50589532047256
+        },
+        "ASAS-SN g bE": {
+          "n": 118,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8767240310039301,
+          "blend_flux": 0.1908100958077379,
+          "source_fraction": 0.8212608936656502,
+          "flux_unit": "mJy",
+          "chi2": 86.24683466872
+        },
+        "ASAS-SN g bF": {
+          "n": 111,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8971351194631503,
+          "blend_flux": 0.053711297235145894,
+          "source_fraction": 0.9435121211040032,
+          "flux_unit": "mJy",
+          "chi2": 125.53789577966268
+        },
+        "ASAS-SN g bi": {
+          "n": 121,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8827613083290994,
+          "blend_flux": 0.21048180654328175,
+          "source_fraction": 0.8074702655979203,
+          "flux_unit": "mJy",
+          "chi2": 96.52023122135022
+        },
+        "ASAS-SN g bj": {
+          "n": 129,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8662688963485727,
+          "blend_flux": 0.2281509765014349,
+          "source_fraction": 0.7915324984849728,
+          "flux_unit": "mJy",
+          "chi2": 171.55890248993276
+        },
+        "ASAS-SN g bm": {
+          "n": 41,
+          "band": "ASAS-SN g",
+          "source_flux": 0.9013492906655683,
+          "blend_flux": 0.11334268626530475,
+          "source_fraction": 0.8882984306152385,
+          "flux_unit": "mJy",
+          "chi2": 30.698714752486975
+        },
+        "ASAS-SN g bn": {
+          "n": 65,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8259368179059898,
+          "blend_flux": 0.26226945723955897,
+          "source_fraction": 0.7589892070742928,
+          "flux_unit": "mJy",
+          "chi2": 94.66413285789942
+        },
+        "ASAS-SN g bq": {
+          "n": 52,
+          "band": "ASAS-SN g",
+          "source_flux": 0.7013296421220849,
+          "blend_flux": 0.35733060285939433,
+          "source_fraction": 0.6624690456137364,
+          "flux_unit": "mJy",
+          "chi2": 34.327075187339666
+        },
+        "ASAS-SN g br": {
+          "n": 46,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0674947106334312,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 59.44424764539367
+        }
+      },
+      "dof_nominal": 743,
+      "reduced_chi2": 1.0491304575010203,
+      "Amax_PSPL": 9.675219575370846
+    },
+    "joint_comparison_to_ATLAS_only_prediction": {
+      "source_flux_weighted_mJy": {
+        "best_fit": 0.8312749978561305,
+        "p16": 0.7338185554071707,
+        "median": 0.7970139441595607,
+        "p84": 0.8635821766584019,
+        "n_valid": 300
+      },
+      "source_g_weighted_AB": {
+        "best_fit": 16.600638203792805,
+        "p16": 16.559241091251888,
+        "median": 16.64633521825784,
+        "p84": 16.73602934187981,
+        "n_valid": 300
+      },
+      "baseline_weighted_mJy": {
+        "best_fit": 1.0859923990456428,
+        "p16": 1.0681765398594314,
+        "median": 1.0817835642080074,
+        "p84": 1.095992162226442,
+        "n_valid": 300
+      },
+      "baseline_median_camera_mJy": {
+        "best_fit": 1.0628858111957784,
+        "p16": 1.0486024987261529,
+        "median": 1.0636879352352908,
+        "p84": 1.076282995455199,
+        "n_valid": 300
+      },
+      "PS1_source_gain": {
+        "best_fit": 0.9452166574536376,
+        "p16": 0.8687498970747793,
+        "median": 0.9371176897628213,
+        "p84": 1.025858749141986,
+        "n_valid": 300
+      },
+      "PS1_baseline_gain_if_purely_multiplicative": {
+        "best_fit": 0.7790173908915278,
+        "p16": 0.7662375002109578,
+        "median": 0.7759982578508274,
+        "p84": 0.7861905436958062,
+        "n_valid": 300
+      },
+      "PS1_source_gain_minus_baseline_gain": {
+        "best_fit": 0.16619926656210982,
+        "p16": 0.09011644404015284,
+        "median": 0.1600106468059853,
+        "p84": 0.25896032216386033,
+        "n_valid": 300
+      },
+      "PS1_baseline_deficit_weighted_mJy": {
+        "best_fit": 0.3080617154623848,
+        "p16": 0.2980619522815857,
+        "median": 0.31227055030002027,
+        "p84": 0.3258775746485962,
+        "n_valid": 300
+      },
+      "PS1_baseline_deficit_weighted_mag": {
+        "best_fit": 0.2711321174234662,
+        "p16": 0.2611804604686755,
+        "median": 0.2753481343824138,
+        "p84": 0.28909149365245396,
+        "n_valid": 300
+      },
+      "PS1_baseline_additive_offset_after_fitting_gain_mJy": {
+        "best_fit": -0.23169077137912564,
+        "p16": -0.36100470260685397,
+        "median": -0.2230635005449746,
+        "p84": -0.12562719959900753,
+        "n_valid": 300
+      },
+      "PS1_baseline_deficit_median_camera_mag": {
+        "best_fit": 0.2944825575335237,
+        "p16": 0.2808828857627324,
+        "median": 0.2936634980946504,
+        "p84": 0.30917186504970656,
+        "n_valid": 300
+      },
+      "GSPC_source_gain": {
+        "best_fit": 0.9874182626669833,
+        "p16": 0.9026625252486673,
+        "median": 0.9742370344403488,
+        "p84": 1.076067092615708,
+        "n_valid": 300
+      },
+      "GSPC_baseline_gain_if_purely_multiplicative": {
+        "best_fit": 0.8134648385431186,
+        "p16": 0.8001198326027876,
+        "median": 0.8103122021575779,
+        "p84": 0.8209551817061892,
+        "n_valid": 300
+      },
+      "GSPC_source_gain_minus_baseline_gain": {
+        "best_fit": 0.17395342412386472,
+        "p16": 0.09120183223502966,
+        "median": 0.16241878171493096,
+        "p84": 0.2726713768557788,
+        "n_valid": 300
+      },
+      "GSPC_baseline_deficit_weighted_mJy": {
+        "best_fit": 0.24902830202191617,
+        "p16": 0.23902853884111705,
+        "median": 0.2532371368595516,
+        "p84": 0.26684416120812754,
+        "n_valid": 300
+      },
+      "GSPC_baseline_deficit_weighted_mag": {
+        "best_fit": 0.2241530360025692,
+        "p16": 0.21420137904777847,
+        "median": 0.22836905296151677,
+        "p84": 0.24211241223155697,
+        "n_valid": 300
+      },
+      "GSPC_baseline_additive_offset_after_fitting_gain_mJy": {
+        "best_fit": -0.23223142222694437,
+        "p16": -0.36402193269105837,
+        "median": -0.21683243583160594,
+        "p84": -0.12175633400905514,
+        "n_valid": 300
+      },
+      "GSPC_baseline_deficit_median_camera_mag": {
+        "best_fit": 0.24750347611262669,
+        "p16": 0.23390380434183541,
+        "median": 0.2466844166737534,
+        "p84": 0.26219278362880954,
+        "n_valid": 300
+      }
+    },
+    "ASAS_only_comparison_to_ATLAS_only_prediction": {
+      "source_flux_weighted_mJy": {
+        "best_fit": 0.8686992636207413,
+        "p16": 0.7378813944948506,
+        "median": 0.8378677441338737,
+        "p84": 0.9153066518625512,
+        "n_valid": 300
+      },
+      "source_g_weighted_AB": {
+        "best_fit": 16.55282636657434,
+        "p16": 16.496083554225404,
+        "median": 16.59206419560874,
+        "p84": 16.730033601640372,
+        "n_valid": 300
+      },
+      "baseline_weighted_mJy": {
+        "best_fit": 1.0846152696256108,
+        "p16": 1.0625864006905357,
+        "median": 1.0820662232110838,
+        "p84": 1.0969994121008155,
+        "n_valid": 300
+      },
+      "baseline_median_camera_mJy": {
+        "best_fit": 1.0674947106334312,
+        "p16": 1.0478124099769772,
+        "median": 1.0648748266690342,
+        "p84": 1.0793998883245466,
+        "n_valid": 300
+      },
+      "PS1_source_gain": {
+        "best_fit": 0.9877706131059936,
+        "p16": 0.8075055509383184,
+        "median": 0.9805214647315277,
+        "p84": 1.1784193349781316,
+        "n_valid": 300
+      },
+      "PS1_baseline_gain_if_purely_multiplicative": {
+        "best_fit": 0.7780295315210054,
+        "p16": 0.7622275130011941,
+        "median": 0.7762010182746408,
+        "p84": 0.7869130765328682,
+        "n_valid": 300
+      },
+      "PS1_source_gain_minus_baseline_gain": {
+        "best_fit": 0.20974108158498816,
+        "p16": 0.03772687683269997,
+        "median": 0.1987668127183232,
+        "p84": 0.4068747656279457,
+        "n_valid": 300
+      },
+      "PS1_baseline_deficit_weighted_mJy": {
+        "best_fit": 0.3094388448824168,
+        "p16": 0.2970547024072121,
+        "median": 0.3119878912969438,
+        "p84": 0.33146771381749196,
+        "n_valid": 300
+      },
+      "PS1_baseline_deficit_weighted_mag": {
+        "best_fit": 0.2725097956581486,
+        "p16": 0.26018312216094347,
+        "median": 0.27506449029987756,
+        "p84": 0.29478845004959436,
+        "n_valid": 300
+      },
+      "PS1_baseline_additive_offset_after_fitting_gain_mJy": {
+        "best_fit": -0.2923904177649166,
+        "p16": -0.5672054411131273,
+        "median": -0.27709169309762505,
+        "p84": -0.05259330787616304,
+        "n_valid": 300
+      },
+      "PS1_baseline_deficit_median_camera_mag": {
+        "best_fit": 0.2897847519168977,
+        "p16": 0.2777431599145389,
+        "median": 0.29245268001740676,
+        "p84": 0.3099902478431491,
+        "n_valid": 300
+      },
+      "GSPC_source_gain": {
+        "best_fit": 1.031872148057718,
+        "p16": 0.8431955783338891,
+        "median": 1.0241286274140515,
+        "p84": 1.2486937406249274,
+        "n_valid": 300
+      },
+      "GSPC_baseline_gain_if_purely_multiplicative": {
+        "best_fit": 0.8124332969206323,
+        "p16": 0.7959325273689245,
+        "median": 0.8105239284647809,
+        "p84": 0.8217096642947873,
+        "n_valid": 300
+      },
+      "GSPC_source_gain_minus_baseline_gain": {
+        "best_fit": 0.21943885113708572,
+        "p16": 0.04085744401977167,
+        "median": 0.20685548627331568,
+        "p84": 0.4440392283938161,
+        "n_valid": 300
+      },
+      "GSPC_baseline_deficit_weighted_mJy": {
+        "best_fit": 0.25040543144194816,
+        "p16": 0.2380212889667435,
+        "median": 0.2529544778564752,
+        "p84": 0.2724343003770233,
+        "n_valid": 300
+      },
+      "GSPC_baseline_deficit_weighted_mag": {
+        "best_fit": 0.22553071423725157,
+        "p16": 0.21320404074004642,
+        "median": 0.22808540887898054,
+        "p84": 0.24780936862869737,
+        "n_valid": 300
+      },
+      "GSPC_baseline_additive_offset_after_fitting_gain_mJy": {
+        "best_fit": -0.29295540888649185,
+        "p16": -0.5928015619918104,
+        "median": -0.2761563563042728,
+        "p84": -0.05454553355910418,
+        "n_valid": 300
+      },
+      "GSPC_baseline_deficit_median_camera_mag": {
+        "best_fit": 0.24280567049600066,
+        "p16": 0.2307640784936419,
+        "median": 0.24547359859650975,
+        "p84": 0.2630111664222521,
+        "n_valid": 300
+      }
+    },
+    "comparison_method": "Average Fs and the fitted baseline over the same cameras with Amax >= 2.5, using fixed inverse conditional variances of Fs. A single gain term predicts Fs_measured/Fs_predicted = Fbase_measured/Fbase_catalogue. A constant flux offset changes Fbase without changing Fs. The offsets are phenomenological, and the change in flux scale can include passband and calibration differences.",
+    "camera_table": {
+      "ASAS-SN g bA": {
+        "n": 81,
+        "n_at_A_lt_1p05": 69,
+        "Amax_in_data": 1.3753603190621557,
+        "in_weighted_mean": false,
+        "source_weight": 13.738776820429978,
+        "joint_source_mJy": 0.5034014363263402,
+        "joint_fitted_source_fraction": 0.4789804938837897,
+        "ASAS_only_source_mJy": 0.5359438720653661,
+        "joint_baseline_mJy": 1.050985254628084,
+        "joint_baseline_AB": 16.346008442751895,
+        "near_baseline_data_median_mJy_corrected_to_A1": 1.0327715237245225,
+        "PS1_baseline_deficit_mag": 0.30670752417279346,
+        "PS1_baseline_deficit_mJy": 0.3430688598799436,
+        "PS1_ASAS_only_source_over_predicted": 0.6094049221291028,
+        "GSPC_baseline_deficit_mag": 0.25972844275189644,
+        "GSPC_baseline_deficit_mJy": 0.284035446439475,
+        "GSPC_ASAS_only_source_over_predicted": 0.6366133570799263
+      },
+      "ASAS-SN g bE": {
+        "n": 118,
+        "n_at_A_lt_1p05": 39,
+        "Amax_in_data": 6.969250954942651,
+        "in_weighted_mean": true,
+        "source_weight": 1813.720488821241,
+        "joint_source_mJy": 0.8412197382229905,
+        "joint_fitted_source_fraction": 0.7889953669054817,
+        "ASAS_only_source_mJy": 0.8767240310039301,
+        "joint_baseline_mJy": 1.0661909733669768,
+        "joint_baseline_AB": 16.33041249659645,
+        "near_baseline_data_median_mJy_corrected_to_A1": 1.1228998925912574,
+        "PS1_baseline_deficit_mag": 0.2911115780173468,
+        "PS1_baseline_deficit_mJy": 0.32786314114105086,
+        "PS1_ASAS_only_source_over_predicted": 0.9968953237280415,
+        "GSPC_baseline_deficit_mag": 0.24413249659644976,
+        "GSPC_baseline_deficit_mJy": 0.2688297277005822,
+        "GSPC_ASAS_only_source_over_predicted": 1.0414042546268443
+      },
+      "ASAS-SN g bF": {
+        "n": 111,
+        "n_at_A_lt_1p05": 39,
+        "Amax_in_data": 2.7848160000106024,
+        "in_weighted_mean": true,
+        "source_weight": 533.4681565579017,
+        "joint_source_mJy": 0.8625827723807274,
+        "joint_fitted_source_fraction": 0.9090840612332254,
+        "ASAS_only_source_mJy": 0.8971351194631503,
+        "joint_baseline_mJy": 0.948848196953958,
+        "joint_baseline_AB": 16.45700815833822,
+        "near_baseline_data_median_mJy_corrected_to_A1": 0.8858050445361613,
+        "PS1_baseline_deficit_mag": 0.4177072397591175,
+        "PS1_baseline_deficit_mJy": 0.4452059175540697,
+        "PS1_ASAS_only_source_over_predicted": 1.0201041305105998,
+        "GSPC_baseline_deficit_mag": 0.3707281583382205,
+        "GSPC_baseline_deficit_mJy": 0.38617250411360105,
+        "GSPC_ASAS_only_source_over_predicted": 1.06564927770287
+      },
+      "ASAS-SN g bi": {
+        "n": 121,
+        "n_at_A_lt_1p05": 31,
+        "Amax_in_data": 10.16515216354628,
+        "in_weighted_mean": true,
+        "source_weight": 4623.345364265401,
+        "joint_source_mJy": 0.8430949041332113,
+        "joint_fitted_source_fraction": 0.7700452922732287,
+        "ASAS_only_source_mJy": 0.8827613083290994,
+        "joint_baseline_mJy": 1.0948640457814305,
+        "joint_baseline_AB": 16.30159951446298,
+        "near_baseline_data_median_mJy_corrected_to_A1": 1.0765142042608031,
+        "PS1_baseline_deficit_mag": 0.26229859588387683,
+        "PS1_baseline_deficit_mJy": 0.29919006872659715,
+        "PS1_ASAS_only_source_over_predicted": 1.0037601219093104,
+        "GSPC_baseline_deficit_mag": 0.2153195144629798,
+        "GSPC_baseline_deficit_mJy": 0.2401566552861285,
+        "GSPC_ASAS_only_source_over_predicted": 1.048575549208098
+      },
+      "ASAS-SN g bj": {
+        "n": 129,
+        "n_at_A_lt_1p05": 34,
+        "Amax_in_data": 10.163436540175974,
+        "in_weighted_mean": true,
+        "source_weight": 8559.173818052548,
+        "joint_source_mJy": 0.8280946605326893,
+        "joint_fitted_source_fraction": 0.7549028265699893,
+        "ASAS_only_source_mJy": 0.8662688963485727,
+        "joint_baseline_mJy": 1.0969553052215446,
+        "joint_baseline_AB": 16.29952766782504,
+        "near_baseline_data_median_mJy_corrected_to_A1": 1.125174519771421,
+        "PS1_baseline_deficit_mag": 0.2602267492459376,
+        "PS1_baseline_deficit_mJy": 0.297098809286483,
+        "PS1_ASAS_only_source_over_predicted": 0.9850071189129666,
+        "GSPC_baseline_deficit_mag": 0.21324766782504057,
+        "GSPC_baseline_deficit_mJy": 0.23806539584601438,
+        "GSPC_ASAS_only_source_over_predicted": 1.0289852706276057
+      },
+      "ASAS-SN g bm": {
+        "n": 41,
+        "n_at_A_lt_1p05": 32,
+        "Amax_in_data": 6.2044418969852995,
+        "in_weighted_mean": true,
+        "source_weight": 345.49622955067827,
+        "joint_source_mJy": 0.8650943038654013,
+        "joint_fitted_source_fraction": 0.8530265700783998,
+        "ASAS_only_source_mJy": 0.9013492906655683,
+        "joint_baseline_mJy": 1.0141469611971083,
+        "joint_baseline_AB": 16.38474776582944,
+        "near_baseline_data_median_mJy_corrected_to_A1": 1.0336780631752458,
+        "PS1_baseline_deficit_mag": 0.34544684725034003,
+        "PS1_baseline_deficit_mJy": 0.3799071533109193,
+        "PS1_ASAS_only_source_over_predicted": 1.0248959320542046,
+        "GSPC_baseline_deficit_mag": 0.298467765829443,
+        "GSPC_baseline_deficit_mJy": 0.32087373987045065,
+        "GSPC_ASAS_only_source_over_predicted": 1.0706550214314854
+      },
+      "ASAS-SN g bn": {
+        "n": 65,
+        "n_at_A_lt_1p05": 41,
+        "Amax_in_data": 5.923653186535653,
+        "in_weighted_mean": true,
+        "source_weight": 1556.019111934647,
+        "joint_source_mJy": 0.7949804306828737,
+        "joint_fitted_source_fraction": 0.7310504320172467,
+        "ASAS_only_source_mJy": 0.8259368179059898,
+        "joint_baseline_mJy": 1.0874495053497468,
+        "joint_baseline_AB": 16.308977249857683,
+        "near_baseline_data_median_mJy_corrected_to_A1": 1.0983095706779193,
+        "PS1_baseline_deficit_mag": 0.2696763312785819,
+        "PS1_baseline_deficit_mJy": 0.3066046091582808,
+        "PS1_ASAS_only_source_over_predicted": 0.9391467809117339,
+        "GSPC_baseline_deficit_mag": 0.2226972498576849,
+        "GSPC_baseline_deficit_mJy": 0.24757119571781216,
+        "GSPC_ASAS_only_source_over_predicted": 0.9810773810264124
+      },
+      "ASAS-SN g bq": {
+        "n": 52,
+        "n_at_A_lt_1p05": 22,
+        "Amax_in_data": 3.1979604466565634,
+        "in_weighted_mean": true,
+        "source_weight": 111.59337144845412,
+        "joint_source_mJy": 0.6755799832912521,
+        "joint_fitted_source_fraction": 0.6390585164015369,
+        "ASAS_only_source_mJy": 0.7013296421220849,
+        "joint_baseline_mJy": 1.0571488618841407,
+        "joint_baseline_AB": 16.339659633569624,
+        "near_baseline_data_median_mJy_corrected_to_A1": 1.0406725074077707,
+        "PS1_baseline_deficit_mag": 0.3003587149905229,
+        "PS1_baseline_deficit_mJy": 0.33690525262388693,
+        "PS1_ASAS_only_source_over_predicted": 0.797459880075117,
+        "GSPC_baseline_deficit_mag": 0.2533796335696259,
+        "GSPC_baseline_deficit_mJy": 0.2778718391834183,
+        "GSPC_ASAS_only_source_over_predicted": 0.8330645076142407
+      },
+      "ASAS-SN g br": {
+        "n": 46,
+        "n_at_A_lt_1p05": 30,
+        "Amax_in_data": 1.1843956003457556,
+        "in_weighted_mean": false,
+        "source_weight": 2.5086383699407433,
+        "joint_source_mJy": 1.0628858111957784,
+        "joint_fitted_source_fraction": 1.0,
+        "ASAS_only_source_mJy": 1.0674947106334312,
+        "joint_baseline_mJy": 1.0628858111957784,
+        "joint_baseline_AB": 16.333783476112625,
+        "near_baseline_data_median_mJy_corrected_to_A1": 1.0197490889422829,
+        "PS1_baseline_deficit_mag": 0.2944825575335237,
+        "PS1_baseline_deficit_mJy": 0.3311683033122492,
+        "PS1_ASAS_only_source_over_predicted": 1.2138146640240957,
+        "GSPC_baseline_deficit_mag": 0.24750347611262669,
+        "GSPC_baseline_deficit_mJy": 0.2721348898717806,
+        "GSPC_ASAS_only_source_over_predicted": 1.268008511381073
+      }
+    },
+    "joint_per_camera_ranges": {
+      "joint_fitted_source_fraction": {
+        "min": 0.4789804938837897,
+        "max": 1.0
+      },
+      "joint_baseline_mJy": {
+        "min": 0.948848196953958,
+        "max": 1.0969553052215446
+      },
+      "joint_baseline_AB": {
+        "min": 16.29952766782504,
+        "max": 16.45700815833822
+      },
+      "PS1_baseline_deficit_mJy": {
+        "min": 0.297098809286483,
+        "max": 0.4452059175540697
+      },
+      "GSPC_baseline_deficit_mJy": {
+        "min": 0.23806539584601438,
+        "max": 0.38617250411360105
+      },
+      "PS1_baseline_deficit_mag": {
+        "min": 0.2602267492459376,
+        "max": 0.4177072397591175
+      },
+      "GSPC_baseline_deficit_mag": {
+        "min": 0.21324766782504057,
+        "max": 0.3707281583382205
+      }
+    }
+  },
+  "NMW": {
+    "n_detections": 16,
+    "min_A": 1.040812961907473,
+    "max_A": 8.723641551965693,
+    "n_with_A_lt_1p05": 2,
+    "magnitudes_at_A_lt_1p05": [
+      14.47,
+      14.57
+    ],
+    "fitted_baseline_mag_in_NMW_system": 14.760078113440233,
+    "fitted_source_fraction": 0.1327654882779792,
+    "interpretation": "There is no independently measured quiescent NMW baseline in the input. The fit uses unfiltered, detection-only fluxes with a V-based zero point."
+  },
+  "chance_alignment": {
+    "release": "DR4",
+    "radius_deg": 1.0,
+    "area_deg2": 3.141512905745537,
+    "count_endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "count_file": "blending_inputs/dr4_count_esa_gqwdr9jx/result.csv",
+    "field_endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "field_file": "blending_inputs/dr4_field_esa_7goav1e2/result.csv",
+    "best": {
+      "G_limit": 16.584263289502207,
+      "n_excluding_counterpart": 13892,
+      "density_deg_minus2": 4422.073191102547,
+      "P_within_1_arcsec": 0.0010713664676572064,
+      "P_within_0p5_arcsec": 0.0002679492929134347
+    },
+    "n_at_field_list_limit": 19941,
+    "field_list_limit": 17.1,
+    "target_in_field_list": true,
+    "n_including_counterpart_at_G_limit": 13893,
+    "field_count_crosscheck": true,
+    "p16": {
+      "G_limit": 16.36375464666073,
+      "n_excluding_counterpart": 11784,
+      "density_deg_minus2": 3751.0589176470207,
+      "P_within_1_arcsec": 0.0009088690690418069,
+      "P_within_0p5_arcsec": 0.0002272947498737262
+    },
+    "p84": {
+      "G_limit": 16.679162214500305,
+      "n_excluding_counterpart": 14851,
+      "density_deg_minus2": 4727.340121009496,
+      "P_within_1_arcsec": 0.0011452832449274151,
+      "P_within_0p5_arcsec": 0.00028644386286106964
+    }
+  },
+  "neighbours": {
+    "DELVE DR2": {
+      "status": "requeried",
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "file": "blending_inputs/delve_noirlab_tap_5x09h85k/result.csv",
+      "table": "delve_dr2.objects",
+      "counterpart": {
+        "ra": "293.18203338547045",
+        "dec": "-22.65922653298962",
+        "mag_auto_g": "16.053936",
+        "mag_auto_i": "15.176395",
+        "mag_auto_z": "15.054691",
+        "extended_class_g": "0",
+        "separation_arcsec": 0.039803308587581784
+      },
+      "duplicate_counterpart_rows": [],
+      "nearest_other": {
+        "ra": "293.1807506847751",
+        "dec": "-22.65758229567716",
+        "mag_auto_g": "99",
+        "mag_auto_i": "22.390184",
+        "mag_auto_z": "99",
+        "extended_class_g": "-9",
+        "separation_arcsec": 7.272651014335426
+      },
+      "n_in_query": 33,
+      "nearest_other_magnitude_key": "mag_auto_i",
+      "n_distinct_within_13arcsec": 4,
+      "other_rows": [
+        {
+          "ra": "293.1807506847751",
+          "dec": "-22.65758229567716",
+          "mag_auto_g": "99",
+          "mag_auto_i": "22.390184",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 7.272651014335426
+        },
+        {
+          "ra": "293.1849685752417",
+          "dec": "-22.657356581746114",
+          "mag_auto_g": "99",
+          "mag_auto_i": "22.987806",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 11.815774896898557
+        },
+        {
+          "ra": "293.1804567827015",
+          "dec": "-22.65619423035716",
+          "mag_auto_g": "99",
+          "mag_auto_i": "21.974392",
+          "mag_auto_z": "21.381168",
+          "extended_class_g": "-9",
+          "separation_arcsec": 12.081225599793441
+        },
+        {
+          "ra": "293.1837888370147",
+          "dec": "-22.656184404386266",
+          "mag_auto_g": "99",
+          "mag_auto_i": "23.031185",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 12.36804614839735
+        },
+        {
+          "ra": "293.1843648530439",
+          "dec": "-22.66215165822659",
+          "mag_auto_g": "99",
+          "mag_auto_i": "23.400043",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 13.092848511744064
+        },
+        {
+          "ra": "293.1786359403293",
+          "dec": "-22.661137623993753",
+          "mag_auto_g": "23.26482",
+          "mag_auto_i": "20.050322",
+          "mag_auto_z": "19.489975",
+          "extended_class_g": "1",
+          "separation_arcsec": 13.250367012676298
+        },
+        {
+          "ra": "293.1793441942458",
+          "dec": "-22.65633339227786",
+          "mag_auto_g": "21.710701",
+          "mag_auto_i": "20.0765",
+          "mag_auto_z": "19.864283",
+          "extended_class_g": "0",
+          "separation_arcsec": 13.703990455913765
+        },
+        {
+          "ra": "293.1795917908549",
+          "dec": "-22.66230316756787",
+          "mag_auto_g": "99",
+          "mag_auto_i": "22.075045",
+          "mag_auto_z": "21.772308",
+          "extended_class_g": "-9",
+          "separation_arcsec": 13.76696758099831
+        },
+        {
+          "ra": "293.1863059538762",
+          "dec": "-22.65994039869959",
+          "mag_auto_g": "23.0612",
+          "mag_auto_i": "19.939423",
+          "mag_auto_z": "19.30678",
+          "extended_class_g": "0",
+          "separation_arcsec": 14.41643927902086
+        },
+        {
+          "ra": "293.18536600338825",
+          "dec": "-22.656612578659193",
+          "mag_auto_g": "22.364922",
+          "mag_auto_i": "21.822884",
+          "mag_auto_z": "99",
+          "extended_class_g": "0",
+          "separation_arcsec": 14.4949460517606
+        },
+        {
+          "ra": "293.18218788917846",
+          "dec": "-22.663475103650825",
+          "mag_auto_g": "20.872654",
+          "mag_auto_i": "20.731163",
+          "mag_auto_z": "20.556385",
+          "extended_class_g": "0",
+          "separation_arcsec": 15.33974843605741
+        },
+        {
+          "ra": "293.1795009562894",
+          "dec": "-22.66310656365289",
+          "mag_auto_g": "99",
+          "mag_auto_i": "22.96965",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 16.345343209333436
+        },
+        {
+          "ra": "293.18541394530143",
+          "dec": "-22.655846021407825",
+          "mag_auto_g": "22.11296",
+          "mag_auto_i": "19.603188",
+          "mag_auto_z": "19.086548",
+          "extended_class_g": "2",
+          "separation_arcsec": 16.52273599916613
+        },
+        {
+          "ra": "293.17709128555646",
+          "dec": "-22.66210909370679",
+          "mag_auto_g": "99",
+          "mag_auto_i": "21.818615",
+          "mag_auto_z": "21.350914",
+          "extended_class_g": "-9",
+          "separation_arcsec": 19.455175553566157
+        },
+        {
+          "ra": "293.17933659907163",
+          "dec": "-22.65441672644549",
+          "mag_auto_g": "18.93753",
+          "mag_auto_i": "18.40033",
+          "mag_auto_z": "18.300892",
+          "extended_class_g": "0",
+          "separation_arcsec": 19.470129796221556
+        },
+        {
+          "ra": "293.17857749632435",
+          "dec": "-22.65469488370195",
+          "mag_auto_g": "99",
+          "mag_auto_i": "21.553413",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 19.927585259300074
+        },
+        {
+          "ra": "293.17765589816196",
+          "dec": "-22.65524958440224",
+          "mag_auto_g": "21.567677",
+          "mag_auto_i": "20.195368",
+          "mag_auto_z": "20.090824",
+          "extended_class_g": "0",
+          "separation_arcsec": 20.392588928847832
+        },
+        {
+          "ra": "293.175714712302",
+          "dec": "-22.65743382248705",
+          "mag_auto_g": "19.898209",
+          "mag_auto_i": "19.082071",
+          "mag_auto_z": "18.941444",
+          "extended_class_g": "0",
+          "separation_arcsec": 21.964959213563585
+        },
+        {
+          "ra": "293.1817532156203",
+          "dec": "-22.665350239100434",
+          "mag_auto_g": "21.407785",
+          "mag_auto_i": "20.208881",
+          "mag_auto_z": "20.122484",
+          "extended_class_g": "0",
+          "separation_arcsec": 22.102396017748912
+        },
+        {
+          "ra": "293.1875312351521",
+          "dec": "-22.66281131610664",
+          "mag_auto_g": "22.404121",
+          "mag_auto_i": "21.288963",
+          "mag_auto_z": "21.06342",
+          "extended_class_g": "1",
+          "separation_arcsec": 22.372469847551457
+        },
+        {
+          "ra": "293.1856371045808",
+          "dec": "-22.653533375904857",
+          "mag_auto_g": "99",
+          "mag_auto_i": "23.1975",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 23.696516117699247
+        },
+        {
+          "ra": "293.1833943079233",
+          "dec": "-22.665746852770937",
+          "mag_auto_g": "22.368462",
+          "mag_auto_i": "21.21917",
+          "mag_auto_z": "21.174343",
+          "extended_class_g": "0",
+          "separation_arcsec": 23.93785839627481
+        },
+        {
+          "ra": "293.1750359912159",
+          "dec": "-22.657508548663344",
+          "mag_auto_g": "21.21403",
+          "mag_auto_i": "20.032143",
+          "mag_auto_z": "19.73869",
+          "extended_class_g": "2",
+          "separation_arcsec": 24.060247917785023
+        },
+        {
+          "ra": "293.17536797294446",
+          "dec": "-22.66218669496105",
+          "mag_auto_g": "99",
+          "mag_auto_i": "22.952597",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 24.603590528093324
+        },
+        {
+          "ra": "293.1772747427059",
+          "dec": "-22.653747069304202",
+          "mag_auto_g": "23.322578",
+          "mag_auto_i": "20.671091",
+          "mag_auto_z": "20.130526",
+          "extended_class_g": "2",
+          "separation_arcsec": 25.26014570696428
+        },
+        {
+          "ra": "293.1795986895953",
+          "dec": "-22.66608828062067",
+          "mag_auto_g": "99",
+          "mag_auto_i": "22.384361",
+          "mag_auto_z": "22.154423",
+          "extended_class_g": "-9",
+          "separation_arcsec": 26.032415163828038
+        },
+        {
+          "ra": "293.1892515969964",
+          "dec": "-22.662429602420403",
+          "mag_auto_g": "99",
+          "mag_auto_i": "22.321224",
+          "mag_auto_z": "22.248188",
+          "extended_class_g": "-9",
+          "separation_arcsec": 26.61026168092928
+        },
+        {
+          "ra": "293.1898151195996",
+          "dec": "-22.65674203428098",
+          "mag_auto_g": "20.51937",
+          "mag_auto_i": "19.58034",
+          "mag_auto_z": "19.42883",
+          "extended_class_g": "0",
+          "separation_arcsec": 27.32930050889186
+        },
+        {
+          "ra": "293.1816598170659",
+          "dec": "-22.651387408707862",
+          "mag_auto_g": "20.447742",
+          "mag_auto_i": "19.516212",
+          "mag_auto_z": "19.408237",
+          "extended_class_g": "0",
+          "separation_arcsec": 28.21202582316835
+        },
+        {
+          "ra": "293.19077025412344",
+          "dec": "-22.659618545559894",
+          "mag_auto_g": "99",
+          "mag_auto_i": "22.674778",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 29.045889609457237
+        },
+        {
+          "ra": "293.187906099669",
+          "dec": "-22.65316142220098",
+          "mag_auto_g": "99",
+          "mag_auto_i": "21.198645",
+          "mag_auto_z": "20.714127",
+          "extended_class_g": "-9",
+          "separation_arcsec": 29.24374402226702
+        },
+        {
+          "ra": "293.1905409442969",
+          "dec": "-22.65701580741775",
+          "mag_auto_g": "99",
+          "mag_auto_i": "22.424953",
+          "mag_auto_z": "99",
+          "extended_class_g": "-9",
+          "separation_arcsec": 29.338002083907632
+        }
+      ]
+    },
+    "NSC DR2": {
+      "status": "requeried",
+      "endpoint": "https://datalab.noirlab.edu/tap/sync",
+      "file": "blending_inputs/nsc_noirlab_tap_hqf6wo0i/result.csv",
+      "table": "nsc_dr2.object",
+      "counterpart": {
+        "id": "136352_4729",
+        "ra": "293.18202840290786",
+        "dec": "-22.659234700767357",
+        "ndet": "3",
+        "gmag": "16.007046",
+        "rmag": "99.99",
+        "imag": "99.99",
+        "zmag": "99.99",
+        "separation_arcsec": 0.07341025793261854
+      },
+      "duplicate_counterpart_rows": [],
+      "nearest_other": {
+        "id": "136352_15530",
+        "ra": "293.1786176412622",
+        "dec": "-22.661147482191016",
+        "ndet": "1",
+        "gmag": "23.125",
+        "rmag": "99.99",
+        "imag": "99.99",
+        "zmag": "99.99",
+        "separation_arcsec": 13.320743984987667
+      },
+      "n_in_query": 18,
+      "nearest_other_magnitude_key": "gmag",
+      "n_distinct_within_13arcsec": 0,
+      "other_rows": [
+        {
+          "id": "136352_15530",
+          "ra": "293.1786176412622",
+          "dec": "-22.661147482191016",
+          "ndet": "1",
+          "gmag": "23.125",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 13.320743984987667
+        },
+        {
+          "id": "136352_16748",
+          "ra": "293.17933721089",
+          "dec": "-22.65633474632371",
+          "ndet": "2",
+          "gmag": "21.682755",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 13.715464573929307
+        },
+        {
+          "id": "136352_4726",
+          "ra": "293.186289941965",
+          "dec": "-22.659944511507792",
+          "ndet": "3",
+          "gmag": "22.873066",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 14.366819955422788
+        },
+        {
+          "id": "136352_17040",
+          "ra": "293.1853566298085",
+          "dec": "-22.65660676936429",
+          "ndet": "2",
+          "gmag": "22.313566",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 14.484762210359866
+        },
+        {
+          "id": "136352_15552",
+          "ra": "293.18218972905754",
+          "dec": "-22.663487259777497",
+          "ndet": "2",
+          "gmag": "20.796875",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 15.38368660441647
+        },
+        {
+          "id": "136352_16894",
+          "ra": "293.1854194828406",
+          "dec": "-22.655859753953223",
+          "ndet": "2",
+          "gmag": "22.053371",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 16.49898748627799
+        },
+        {
+          "id": "136352_16893",
+          "ra": "293.1793462859258",
+          "dec": "-22.654413569889385",
+          "ndet": "2",
+          "gmag": "18.873505",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 19.46541021996354
+        },
+        {
+          "id": "136352_16697",
+          "ra": "293.1776559416572",
+          "dec": "-22.655254425885992",
+          "ndet": "2",
+          "gmag": "21.55021",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 20.380284174110464
+        },
+        {
+          "id": "136352_17089",
+          "ra": "293.17570249513705",
+          "dec": "-22.657449820828663",
+          "ndet": "1",
+          "gmag": "19.765625",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 21.98705068546779
+        },
+        {
+          "id": "136352_15538",
+          "ra": "293.18175331847164",
+          "dec": "-22.66536114009418",
+          "ndet": "1",
+          "gmag": "21.34375",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 22.141589109594012
+        },
+        {
+          "id": "136352_15593",
+          "ra": "293.1875285041777",
+          "dec": "-22.662811704509917",
+          "ndet": "2",
+          "gmag": "22.296875",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 22.36587917531619
+        },
+        {
+          "id": "136352_18608",
+          "ra": "293.17556631795514",
+          "dec": "-22.657448610539443",
+          "ndet": "1",
+          "gmag": "19.609375",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 22.421733338457464
+        },
+        {
+          "id": "136352_15564",
+          "ra": "293.18338416369903",
+          "dec": "-22.665756212540654",
+          "ndet": "2",
+          "gmag": "22.365967",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 23.96464030547966
+        },
+        {
+          "id": "136352_16700",
+          "ra": "293.17504698706495",
+          "dec": "-22.65751623320923",
+          "ndet": "1",
+          "gmag": "21.453125",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 24.01786759150825
+        },
+        {
+          "id": "136352_16698",
+          "ra": "293.17726960341383",
+          "dec": "-22.65375652916077",
+          "ndet": "2",
+          "gmag": "23.216606",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 25.244320125903442
+        },
+        {
+          "id": "135841_12291",
+          "ra": "293.1898161477337",
+          "dec": "-22.656749239646395",
+          "ndet": "2",
+          "gmag": "20.4375",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 27.32408664758429
+        },
+        {
+          "id": "136352_11424",
+          "ra": "293.18165512557863",
+          "dec": "-22.651387655737718",
+          "ndet": "3",
+          "gmag": "20.375862",
+          "rmag": "99.99",
+          "imag": "99.99",
+          "zmag": "99.99",
+          "separation_arcsec": 28.211835741525235
+        }
+      ]
+    },
+    "VHS": {
+      "status": "requeried",
+      "endpoint": "https://archive.eso.org/tap_cat/sync",
+      "file": "blending_inputs/vhs_eso_1/result.csv",
+      "table": "safcat.VHS_CAT_V3",
+      "counterpart": {
+        "sourcename": "VHS J193243.68-223933.0",
+        "ra": "293.18202156239096",
+        "dec": "-22.659191779544177",
+        "japermag3": "14.008585",
+        "ksapermag3": "13.50856",
+        "separation_arcsec": 0.10373735816401676
+      },
+      "duplicate_counterpart_rows": [
+        {
+          "sourcename": "VHS J193243.68-223933.0",
+          "ra": "293.1820123660943",
+          "dec": "-22.659185685127483",
+          "japermag3": "14.198356",
+          "ksapermag3": "13.63893",
+          "separation_arcsec": 0.13920206403043806
+        }
+      ],
+      "nearest_other": {
+        "sourcename": "VHS J193242.88-223940.1",
+        "ra": "293.17866943401106",
+        "dec": "-22.661150158029702",
+        "japermag3": "18.315107",
+        "ksapermag3": "",
+        "separation_arcsec": 13.179367938032282
+      },
+      "n_in_query": 29,
+      "nearest_other_magnitude_key": "japermag3",
+      "n_distinct_within_13arcsec": 0,
+      "other_rows": [
+        {
+          "sourcename": "VHS J193242.88-223940.1",
+          "ra": "293.17866943401106",
+          "dec": "-22.661150158029702",
+          "japermag3": "18.315107",
+          "ksapermag3": "",
+          "separation_arcsec": 13.179367938032282
+        },
+        {
+          "sourcename": "VHS J193242.86-223939.9",
+          "ra": "293.17862350044743",
+          "dec": "-22.661109322738273",
+          "japermag3": "18.030907",
+          "ksapermag3": "17.344492",
+          "separation_arcsec": 13.232877813920725
+        },
+        {
+          "sourcename": "VHS J193243.05-223922.7",
+          "ra": "293.17940455518607",
+          "dec": "-22.656324453130406",
+          "japermag3": "18.748459",
+          "ksapermag3": "",
+          "separation_arcsec": 13.598510627846162
+        },
+        {
+          "sourcename": "VHS J193243.10-223944.1",
+          "ra": "293.17959029396",
+          "dec": "-22.662250943659267",
+          "japermag3": "20.126656",
+          "ksapermag3": "",
+          "separation_arcsec": 13.61863092442356
+        },
+        {
+          "sourcename": "VHS J193243.03-223922.7",
+          "ra": "293.17933021748513",
+          "dec": "-22.656307276503362",
+          "japermag3": "18.685688",
+          "ksapermag3": "18.009535",
+          "separation_arcsec": 13.805540114523188
+        },
+        {
+          "sourcename": "VHS J193244.70-223935.6",
+          "ra": "293.18627394090674",
+          "dec": "-22.65990767219978",
+          "japermag3": "17.824762",
+          "ksapermag3": "17.012587",
+          "separation_arcsec": 14.290866995375696
+        },
+        {
+          "sourcename": "VHS J193244.71-223935.7",
+          "ra": "293.18629690938786",
+          "dec": "-22.659918296030174",
+          "japermag3": "17.914019",
+          "ksapermag3": "17.04699",
+          "separation_arcsec": 14.37268587288885
+        },
+        {
+          "sourcename": "VHS J193243.71-223948.3",
+          "ra": "293.18215831659086",
+          "dec": "-22.663443302775374",
+          "japermag3": "19.370998",
+          "ksapermag3": "18.049389",
+          "separation_arcsec": 15.222428672848448
+        },
+        {
+          "sourcename": "VHS J193244.50-223920.9",
+          "ra": "293.18541680724593",
+          "dec": "-22.655818813772104",
+          "japermag3": "17.670673",
+          "ksapermag3": "16.936487",
+          "separation_arcsec": 16.601222487327703
+        },
+        {
+          "sourcename": "VHS J193244.50-223920.9",
+          "ra": "293.1854241714618",
+          "dec": "-22.655817316951037",
+          "japermag3": "17.658346",
+          "ksapermag3": "17.174866",
+          "separation_arcsec": 16.621741209026688
+        },
+        {
+          "sourcename": "VHS J193242.49-223943.4",
+          "ra": "293.17705305748467",
+          "dec": "-22.662060198696086",
+          "japermag3": "19.659588",
+          "ksapermag3": "",
+          "separation_arcsec": 19.46943303661839
+        },
+        {
+          "sourcename": "VHS J193243.04-223915.8",
+          "ra": "293.1793344077645",
+          "dec": "-22.65440037564111",
+          "japermag3": "17.593441",
+          "ksapermag3": "",
+          "separation_arcsec": 19.52573359080556
+        },
+        {
+          "sourcename": "VHS J193243.03-223915.7",
+          "ra": "293.1793326443101",
+          "dec": "-22.65437816689144",
+          "japermag3": "17.387573",
+          "ksapermag3": "17.17878",
+          "separation_arcsec": 19.59944505481515
+        },
+        {
+          "sourcename": "VHS J193242.86-223916.6",
+          "ra": "293.17858757825354",
+          "dec": "-22.65462616495277",
+          "japermag3": "19.91859",
+          "ksapermag3": "",
+          "separation_arcsec": 20.11105295453242
+        },
+        {
+          "sourcename": "VHS J193242.63-223918.7",
+          "ra": "293.1776412790962",
+          "dec": "-22.655221072099334",
+          "japermag3": "18.903328",
+          "ksapermag3": "",
+          "separation_arcsec": 20.499177009568186
+        },
+        {
+          "sourcename": "VHS J193243.62-223955.1",
+          "ra": "293.1817515998943",
+          "dec": "-22.665317404958426",
+          "japermag3": "18.868126",
+          "ksapermag3": "18.216024",
+          "separation_arcsec": 21.984533584234406
+        },
+        {
+          "sourcename": "VHS J193242.17-223926.6",
+          "ra": "293.1757088947681",
+          "dec": "-22.65739650586746",
+          "japermag3": "17.895351",
+          "ksapermag3": "17.47923",
+          "separation_arcsec": 22.023034761169853
+        },
+        {
+          "sourcename": "VHS J193244.99-223945.8",
+          "ra": "293.1874996693619",
+          "dec": "-22.662748306584714",
+          "japermag3": "20.083359",
+          "ksapermag3": "",
+          "separation_arcsec": 22.156065918640373
+        },
+        {
+          "sourcename": "VHS J193244.00-223956.5",
+          "ra": "293.1833414437044",
+          "dec": "-22.66572000974011",
+          "japermag3": "19.739471",
+          "ksapermag3": "",
+          "separation_arcsec": 23.810393902329576
+        },
+        {
+          "sourcename": "VHS J193242.00-223926.9",
+          "ra": "293.1750254620833",
+          "dec": "-22.657479419927203",
+          "japermag3": "18.580692",
+          "ksapermag3": "17.898212",
+          "separation_arcsec": 24.121040551342286
+        },
+        {
+          "sourcename": "VHS J193242.54-223913.3",
+          "ra": "293.17725026174736",
+          "dec": "-22.653718044313333",
+          "japermag3": "18.619535",
+          "ksapermag3": "17.953018",
+          "separation_arcsec": 25.392542202692532
+        },
+        {
+          "sourcename": "VHS J193245.55-223924.2",
+          "ra": "293.18979982648307",
+          "dec": "-22.656725247145616",
+          "japermag3": "18.42455",
+          "ksapermag3": "",
+          "separation_arcsec": 27.30106668921566
+        },
+        {
+          "sourcename": "VHS J193245.55-223924.2",
+          "ra": "293.1898101930522",
+          "dec": "-22.656722390553586",
+          "japermag3": "18.379232",
+          "ksapermag3": "17.748156",
+          "separation_arcsec": 27.33697333672147
+        },
+        {
+          "sourcename": "VHS J193243.60-223904.8",
+          "ra": "293.1816811366",
+          "dec": "-22.651357551524697",
+          "japermag3": "18.458792",
+          "ksapermag3": "",
+          "separation_arcsec": 28.316351986681966
+        },
+        {
+          "sourcename": "VHS J193243.59-223904.8",
+          "ra": "293.1816518348112",
+          "dec": "-22.65135598591101",
+          "japermag3": "18.252285",
+          "ksapermag3": "17.758045",
+          "separation_arcsec": 28.32622465845094
+        },
+        {
+          "sourcename": "VHS J193245.09-223911.4",
+          "ra": "293.18789490493623",
+          "dec": "-22.653167807181152",
+          "japermag3": "19.036646",
+          "ksapermag3": "",
+          "separation_arcsec": 29.20181994844138
+        },
+        {
+          "sourcename": "VHS J193245.10-223911.2",
+          "ra": "293.18792504522395",
+          "dec": "-22.65313772360676",
+          "japermag3": "19.165655",
+          "ksapermag3": "",
+          "separation_arcsec": 29.349297737695686
+        }
+      ]
+    },
+    "DR4": {
+      "status": "requeried",
+      "endpoint": "https://gaia.ari.uni-heidelberg.de/tap/sync",
+      "file": "blending_inputs/dr4_cone_ari_m0gwigp3/result.csv",
+      "counterpart": {
+        "source_id": "6771631226280730240",
+        "ra": "293.1820345612788",
+        "dec": "-22.65922332755764",
+        "ref_epoch": "2017.5",
+        "phot_g_mean_mag": "15.486368",
+        "separation_arcsec": 0.02765676546830898
+      },
+      "nearest_other": {
+        "source_id": "6771631221984541824",
+        "ra": "293.1793081466298",
+        "dec": "-22.656322821329542",
+        "ref_epoch": "2017.5",
+        "phot_g_mean_mag": "20.76098",
+        "separation_arcsec": 13.81117222410795,
+        "sep_from_catalogued_counterpart_arcsec": 13.822862190426775
+      },
+      "n_other_within_13p8arcsec": 0,
+      "n_other_within_13p8arcsec_centred_on_catalogue_counterpart": 0,
+      "other_within_20arcsec": [
+        {
+          "source_id": "6771631221984541824",
+          "ra": "293.1793081466298",
+          "dec": "-22.656322821329542",
+          "ref_epoch": "2017.5",
+          "phot_g_mean_mag": "20.76098",
+          "separation_arcsec": 13.81117222410795,
+          "sep_from_catalogued_counterpart_arcsec": 13.822862190426775
+        },
+        {
+          "source_id": "6771631226276407168",
+          "ra": "293.1862870920064",
+          "dec": "-22.659942899723394",
+          "ref_epoch": "2017.5",
+          "phot_g_mean_mag": "20.763203",
+          "separation_arcsec": 14.356452874196433,
+          "sep_from_catalogued_counterpart_arcsec": 14.362936963574962
+        },
+        {
+          "source_id": "6771631221984533248",
+          "ra": "293.18218805957986",
+          "dec": "-22.66347779270101",
+          "ref_epoch": "2017.5",
+          "phot_g_mean_mag": "20.702204",
+          "separation_arcsec": 15.349442295523835,
+          "sep_from_catalogued_counterpart_arcsec": 15.324561001202099
+        },
+        {
+          "source_id": "6771631226276412416",
+          "ra": "293.18541824319436",
+          "dec": "-22.655851144108034",
+          "ref_epoch": "2017.5",
+          "phot_g_mean_mag": "20.386171",
+          "separation_arcsec": 16.5189017906922,
+          "sep_from_catalogued_counterpart_arcsec": 16.54508137701391
+        },
+        {
+          "source_id": "6771631221984543744",
+          "ra": "293.1793385461557",
+          "dec": "-22.654413211030683",
+          "ref_epoch": "2017.5",
+          "phot_g_mean_mag": "18.523756",
+          "separation_arcsec": 19.478382670179666,
+          "sep_from_catalogued_counterpart_arcsec": 19.495642441093107
+        }
+      ]
+    },
+    "DR3": {
+      "status": "requeried",
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "file": "blending_inputs/gaia_dr3_cone_esa_1/result.csv",
+      "counterpart": {
+        "source_id": "6771631226280730240",
+        "ra": "293.18203794791884",
+        "dec": "-22.659216309532756",
+        "ref_epoch": "2016.0",
+        "phot_g_mean_mag": "15.465633",
+        "sep_arcsec": "1.061919143294547E-8",
+        "separation_arcsec": 1.0621328311652606e-08
+      },
+      "nearest_other": {
+        "source_id": "6771631221984541824",
+        "ra": "293.17930688740876",
+        "dec": "-22.65632059249041",
+        "ref_epoch": "2016.0",
+        "phot_g_mean_mag": "20.713493",
+        "sep_arcsec": "13.819971004197797",
+        "separation_arcsec": 13.819971004198376,
+        "sep_from_catalogued_counterpart_arcsec": 13.819971009206975
+      },
+      "n_other_within_13p8arcsec": 0,
+      "n_other_within_13p8arcsec_centred_on_catalogue_counterpart": 0,
+      "other_within_20arcsec": [
+        {
+          "source_id": "6771631221984541824",
+          "ra": "293.17930688740876",
+          "dec": "-22.65632059249041",
+          "ref_epoch": "2016.0",
+          "phot_g_mean_mag": "20.713493",
+          "sep_arcsec": "13.819971004197797",
+          "separation_arcsec": 13.819971004198376,
+          "sep_from_catalogued_counterpart_arcsec": 13.819971009206975
+        },
+        {
+          "source_id": "6771631226276407168",
+          "ra": "293.1862810043537",
+          "dec": "-22.659940877742336",
+          "ref_epoch": "2016.0",
+          "phot_g_mean_mag": "20.741184",
+          "sep_arcsec": "14.335241771268496",
+          "separation_arcsec": 14.335241771269473,
+          "sep_from_catalogued_counterpart_arcsec": 14.335241773174683
+        },
+        {
+          "source_id": "6771631221984533248",
+          "ra": "293.18218853289875",
+          "dec": "-22.66347721796531",
+          "ref_epoch": "2016.0",
+          "phot_g_mean_mag": "20.824808",
+          "sep_arcsec": "15.347425511866533",
+          "separation_arcsec": 15.347425511867147,
+          "sep_from_catalogued_counterpart_arcsec": 15.347425502068383
+        },
+        {
+          "source_id": "6771631226276412416",
+          "ra": "293.185421606838",
+          "dec": "-22.65585042391948",
+          "ref_epoch": "2016.0",
+          "phot_g_mean_mag": "20.365547",
+          "sep_arcsec": "16.528401194812037",
+          "separation_arcsec": 16.528401194813632,
+          "sep_from_catalogued_counterpart_arcsec": 16.528401204659886
+        },
+        {
+          "source_id": "6771631221984543744",
+          "ra": "293.17934101701763",
+          "dec": "-22.65440880781184",
+          "ref_epoch": "2016.0",
+          "phot_g_mean_mag": "18.513351",
+          "sep_arcsec": "19.48868051581819",
+          "separation_arcsec": 19.488680515822807,
+          "sep_from_catalogued_counterpart_arcsec": 19.488680522902293
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "generated_utc": "2026-12-07T19:24:33+00:00",
+    "script": "check_blending.py",
+    "analysis_root": ".",
+    "settings": {
+      "atlas_start_mjd": 61000.0,
+      "atlas_floor": 0.01,
+      "flux_selection": "strictly positive measured flux; no additional S/N cut",
+      "time": "HJD_TDB calculated from UTC with builtin geocentric heliocentric correction",
+      "source_coords_deg": [
+        293.18203794792,
+        -22.65921630953
+      ]
+    },
+    "versions": {
+      "MulensModel": "3.11.0",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "astropy": "8.0.0"
+    },
+    "references": {
+      "ATLAS_PS1_transform": "https://arxiv.org/abs/1802.00879",
+      "PS1_SDSS_transform": "https://arxiv.org/abs/1203.0297",
+      "Gaia_DR4_TAP": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_archive/sec_cu9arch_intro/ssec_cu9arch_TAP.html",
+      "Filter_profiles": "https://svo2.cab.inta-csic.es/theory/fps/",
+      "DELVE": "https://datalab.noirlab.edu/data/delve",
+      "NSC": "https://datalab.noirlab.edu/data/nsc",
+      "VHS": "https://archive.eso.org/"
+    },
+    "catalogue_values": {
+      "PS1_g": 16.0393009185791,
+      "PS1_r": 15.468099594116211,
+      "PS1_i": 15.216400146484375,
+      "PS1_g_error_mag": 0.002954999916255474,
+      "PS1_r_error_mag": 0.001639000023715198,
+      "PS1_i_error_mag": 0.002877000020816922,
+      "PS1_objID": "80802931820339288",
+      "GSPC_g": 16.08628,
+      "DR4_G": 15.486368,
+      "DR3_G": 15.465633
+    },
+    "catalogue_data_files": {
+      "PS1_gri": "blending_inputs/ps1_mast_1/result.csv",
+      "GSPC_g": "blending_inputs/gaia_dr3_gspc_esa_all_904o47ps/result.csv",
+      "DR4_G": "blending_inputs/dr4_cone_ari_m0gwigp3/result.csv",
+      "DR3_G": "blending_inputs/gaia_dr3_cone_esa_1/result.csv"
+    },
+    "pivot_wavelengths_angstrom": {
+      "c": 5287.7230950733,
+      "o": 6750.1519554162,
+      "DR3": 6217.590403249,
+      "DR4": 6213.6797779484
+    },
+    "pivot_sources": {
+      "c": {
+        "filter_id": "Misc/Atlas.cyan",
+        "file": "blending_inputs/svo_c_1/result.xml"
+      },
+      "o": {
+        "filter_id": "Misc/Atlas.orange",
+        "file": "blending_inputs/svo_o_1/result.xml"
+      },
+      "DR4": {
+        "filter_id": "GAIA/GAIA4.G",
+        "file": "blending_inputs/svo_G_DR4_2x20v5f2/result.xml"
+      },
+      "DR3": {
+        "filter_id": "GAIA/GAIA3.G",
+        "file": "blending_inputs/svo_G_1/result.xml"
+      }
+    },
+    "AB_conversion": "m_AB = 16.4 - 2.5 log10(F_mJy), the 23.9 mag zero-point in microJy.",
+    "archive_requests": {
+      "dr4_cone_esa": [
+        {
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT source_id, ra, dec, ref_epoch, phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',293.18203794792,-22.65921630953,0.006944444444444444))"
+          },
+          "method": "POST",
+          "error": "No matching cached response"
+        }
+      ],
+      "dr4_cone_ari": [
+        {
+          "url": "https://gaia.ari.uni-heidelberg.de/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT source_id, ra, dec, ref_epoch, phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',293.18203794792,-22.65921630953,0.006944444444444444))"
+          },
+          "method": "GET",
+          "reused": true,
+          "file": "blending_inputs/dr4_cone_ari_m0gwigp3/result.csv"
+        }
+      ],
+      "dr3_cone_esa": [
+        {
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT source_id, ra, dec, ref_epoch, phot_g_mean_mag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',293.18203794792,-22.65921630953,0.006944444444444444))"
+          },
+          "method": "POST",
+          "error": "No matching cached response"
+        }
+      ],
+      "dr3_cone_aip": [
+        {
+          "url": "https://gaia.aip.de/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT source_id, ra, dec, ref_epoch, phot_g_mean_mag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',293.18203794792,-22.65921630953,0.006944444444444444))"
+          },
+          "method": "POST",
+          "error": "No matching cached response"
+        }
+      ],
+      "gaia_dr3_cone_esa": [
+        {
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT source_id, ra, dec, ref_epoch, phot_g_mean_mag, DISTANCE(POINT(ra,dec), POINT(293.18203794792,-22.65921630953))*3600.0 AS sep_arcsec FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT(ra,dec), CIRCLE(293.18203794792,-22.65921630953,0.016666666666666666)) ORDER BY sep_arcsec",
+            "MAXREC": 100000
+          },
+          "method": "POST",
+          "reused": true,
+          "file": "blending_inputs/gaia_dr3_cone_esa_1/result.csv"
+        }
+      ],
+      "ps1_mast": [
+        {
+          "url": "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv",
+          "params": {
+            "ra": 293.18203794792,
+            "dec": -22.65921630953,
+            "radius": 0.0005555555555555556,
+            "columns": "[objID,raMean,decMean,nDetections,gMeanPSFMag,gMeanPSFMagErr,rMeanPSFMag,rMeanPSFMagErr,iMeanPSFMag,iMeanPSFMagErr]"
+          },
+          "method": "GET",
+          "reused": true,
+          "file": "blending_inputs/ps1_mast_1/result.csv"
+        }
+      ],
+      "gaia_dr3_gspc_esa_all": [
+        {
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT * FROM gaiadr3.synthetic_photometry_gspc WHERE source_id=6771631226280730240"
+          },
+          "method": "POST",
+          "reused": true,
+          "file": "blending_inputs/gaia_dr3_gspc_esa_all_904o47ps/result.csv"
+        }
+      ],
+      "svo_c": [
+        {
+          "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php",
+          "params": {
+            "ID": "Misc/Atlas.cyan"
+          },
+          "method": "GET",
+          "reused": true,
+          "file": "blending_inputs/svo_c_1/result.xml"
+        }
+      ],
+      "delve_noirlab_tap": [
+        {
+          "url": "https://datalab.noirlab.edu/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT ra,dec,mag_auto_g,mag_auto_i,mag_auto_z,extended_class_g FROM delve_dr2.objects WHERE 't'=Q3C_RADIAL_QUERY(ra,dec,293.18203794792,-22.65921630953,0.008333333333333333)"
+          },
+          "method": "GET",
+          "reused": true,
+          "file": "blending_inputs/delve_noirlab_tap_5x09h85k/result.csv"
+        }
+      ],
+      "nsc_noirlab_tap": [
+        {
+          "url": "https://datalab.noirlab.edu/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT id,ra,dec,ndet,gmag,rmag,imag,zmag FROM nsc_dr2.object WHERE 't'=Q3C_RADIAL_QUERY(ra,dec,293.18203794792,-22.65921630953,0.008333333333333333)"
+          },
+          "method": "GET",
+          "reused": true,
+          "file": "blending_inputs/nsc_noirlab_tap_hqf6wo0i/result.csv"
+        }
+      ],
+      "vhs_eso": [
+        {
+          "url": "https://archive.eso.org/tap_cat/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT SOURCENAME, RA2000 AS ra, DEC2000 AS dec, JAPERMAG3, KSAPERMAG3 FROM safcat.VHS_CAT_V3 WHERE 1=CONTAINS(POINT('ICRS', RA2000, DEC2000), CIRCLE('ICRS',293.18203794792,-22.65921630953,0.008333333333333333))",
+            "MAXREC": 100000
+          },
+          "method": "POST",
+          "reused": true,
+          "file": "blending_inputs/vhs_eso_1/result.csv"
+        }
+      ],
+      "svo_o": [
+        {
+          "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php",
+          "params": {
+            "ID": "Misc/Atlas.orange"
+          },
+          "method": "GET",
+          "reused": true,
+          "file": "blending_inputs/svo_o_1/result.xml"
+        }
+      ],
+      "svo_G_DR4": [
+        {
+          "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php",
+          "params": {
+            "ID": "GAIA/GAIA4.G"
+          },
+          "method": "GET",
+          "reused": true,
+          "file": "blending_inputs/svo_G_DR4_2x20v5f2/result.xml"
+        }
+      ],
+      "svo_G": [
+        {
+          "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php",
+          "params": {
+            "ID": "GAIA/GAIA3.G"
+          },
+          "method": "GET",
+          "reused": true,
+          "file": "blending_inputs/svo_G_1/result.xml"
+        }
+      ],
+      "dr4_count_esa": [
+        {
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT COUNT(*) AS n FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',293.18203794792,-22.65921630953,1.0)) AND phot_g_mean_mag <= 16.584263289502207 AND source_id <> 6771631226280730240"
+          },
+          "method": "POST",
+          "reused": true,
+          "file": "blending_inputs/dr4_count_esa_gqwdr9jx/result.csv"
+        }
+      ],
+      "dr4_field_esa": [
+        {
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+          "params": {
+            "REQUEST": "doQuery",
+            "LANG": "ADQL",
+            "FORMAT": "csv",
+            "QUERY": "SELECT source_id,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',293.18203794792,-22.65921630953,1.0)) AND phot_g_mean_mag <= 17.1"
+          },
+          "method": "POST",
+          "reused": true,
+          "file": "blending_inputs/dr4_field_esa_7goav1e2/result.csv"
+        }
+      ]
+    }
+  },
+  "statements_for_paper": [
+    "Fixing the ATLAS blend fluxes to zero increases \u03c7\u00b2 by 258.4 and changes the Einstein timescale from 29.8 to 22.8 days on the same data and errors. Fixing all blend fluxes to zero increases \u03c7\u00b2 by 273.0.",
+    "The fitted source supplies 63.5% of the historical ATLAS orange flux and 63.9% of the cyan flux. The source and blend have c\u2212o = 0.40 and 0.42 mag, with respective 16th\u201384th percentile intervals 0.35\u20130.42 and 0.39\u20130.50 mag from resampling nights.",
+    "Interpolating the ATLAS source fractions to Gaia G gives a blend contribution of about 36% and G \u2248 16.58.",
+    "The Gaia DR4 main source table lists no distinct source within 13.8 arcsec of the adopted event position.",
+    "The density of Gaia DR4 sources at least as bright as the blend gives a chance alignment probability of 0.0011 within 1 arcsec and 0.00027 within 0.5 arcsec.",
+    "Sec. 3.1 replacement \u2014 A common magnification curve fits both surveys with independent flux coefficients. The ASAS-SN source flux (0.87 mJy in an ASAS-SN-only fit) agrees with the 0.84\u20130.88 mJy predicted from an ATLAS-only fit and catalogue colours. The ASAS-SN baselines are 0.26\u20130.42 mag fainter than the PS1 g counterpart, consistent with additive baseline offsets that change the observed magnitude amplitudes.",
+    "The fitted ASAS-SN and NMW flux ratios describe the individual survey photometry. The unfiltered NMW light curve has no independent quiescent baseline measurement."
+  ]
+}

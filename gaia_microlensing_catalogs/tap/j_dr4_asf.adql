@@ -1,0 +1,1 @@
+SELECT * FROM gaiadr4.all_source_flags WHERE source_id = 6771631226280730240

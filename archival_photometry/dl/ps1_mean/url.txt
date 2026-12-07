@@ -1,0 +1,1 @@
+https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv?ra=293.18203794792&dec=-22.65921630953&radius=0.000556&columns=%5BobjID%2CraMean%2CdecMean%2CnDetections%2Cng%2Cnr%2Cni%2Cnz%2Cny%5D

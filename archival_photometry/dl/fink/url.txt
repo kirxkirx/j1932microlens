@@ -1,0 +1,1 @@
+https://api.ztf.fink-portal.org/api/v1/objects?objectId=ZTF26aaoytwi&output-format=json

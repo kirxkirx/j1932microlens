@@ -1,0 +1,1 @@
+SELECT healpix_level, healpix_id, a0_median, a0_uncertainty, a0_mean, num_tracers_used, optimum_hpx_flag, status FROM gaiadr4.total_galactic_extinction_map WHERE (healpix_level=9 AND healpix_id=3079381) OR (healpix_level=8 AND healpix_id=769845) OR (healpix_level=7 AND healpix_id=192461) OR (healpix_level=6 AND healpix_id=48115)

@@ -1,0 +1,1 @@
+https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?POS=CIRCLE%20293.18203794792%20-22.65921630953%200.0003&FORMAT=csv&COLLECTION=ztf_dr24

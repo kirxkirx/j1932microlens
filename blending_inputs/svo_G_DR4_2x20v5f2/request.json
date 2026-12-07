@@ -1,0 +1,7 @@
+{
+  "url": "https://svo2.cab.inta-csic.es/theory/fps/fps.php",
+  "params": {
+    "ID": "GAIA/GAIA4.G"
+  },
+  "method": "GET"
+}

@@ -1,0 +1,5 @@
+SELECT source_id, ra, dec, ref_epoch, l, b, phot_g_mean_mag, bp_rp, parallax, pmra, pmdec, ruwe, astrometric_params,
+ DISTANCE(POINT(ra, dec), POINT(293.18203794792, -22.65921630953)) * 3600. AS sep_arcsec
+FROM gaiadr4.gaia_source
+WHERE 1 = CONTAINS(POINT(ra, dec), CIRCLE(293.18203794792, -22.65921630953, 60./3600.))
+ORDER BY sep_arcsec

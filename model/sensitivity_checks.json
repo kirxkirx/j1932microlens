@@ -1,0 +1,2591 @@
+{
+  "parallax_subsets": {
+    "all": {
+      "PSPL": {
+        "kind": "pspl",
+        "t0_HJD_TDB": 2461134.7220241413,
+        "u0": 0.09871603828992785,
+        "tE_days": 29.833789672355294,
+        "chi2": 1378.1023057734978,
+        "n": 1218,
+        "n_parameters_nominal": 37,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.5034014091551079,
+            "blend_flux": 0.547583845351843,
+            "source_fraction": 0.4789804680858903,
+            "flux_unit": "mJy",
+            "chi2": 80.51534165918082
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.841219709461063,
+            "blend_flux": 0.22497126248020427,
+            "source_fraction": 0.788995340984188,
+            "flux_unit": "mJy",
+            "chi2": 86.41141232582152
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8625827442498856,
+            "blend_flux": 0.08626545083568016,
+            "source_fraction": 0.9090840333759597,
+            "flux_unit": "mJy",
+            "chi2": 125.76625026222086
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8430948742261928,
+            "blend_flux": 0.2517691716316326,
+            "source_fraction": 0.7700452649037611,
+            "flux_unit": "mJy",
+            "chi2": 96.12559238637331
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8280946314160791,
+            "blend_flux": 0.2688606748315201,
+            "source_fraction": 0.7549027993207644,
+            "flux_unit": "mJy",
+            "chi2": 172.36981516037125
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8650942744683197,
+            "blend_flux": 0.14905268623403667,
+            "source_fraction": 0.8530265415075455,
+            "flux_unit": "mJy",
+            "chi2": 30.763518176887036
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.7949804070016961,
+            "blend_flux": 0.29246909751750216,
+            "source_fraction": 0.731050410798786,
+            "flux_unit": "mJy",
+            "chi2": 94.51944233594247
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6755799614756951,
+            "blend_flux": 0.38156889909346947,
+            "source_fraction": 0.6390584965602343,
+            "flux_unit": "mJy",
+            "chi2": 34.3468694996743
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0628858070998097,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.307954898701084
+          },
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.7373054779261021,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 12.302404859824176
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1532167426965143,
+            "blend_flux": 0.6757561124517364,
+            "source_fraction": 0.6305269864724363,
+            "flux_unit": "mJy",
+            "chi2": 119.1732903226274
+          },
+          "ATLAS c 04a": {
+            "n": 31,
+            "band": "ATLAS c",
+            "source_flux": 1.1650398600569463,
+            "blend_flux": 0.6840564369193469,
+            "source_fraction": 0.6300590520688728,
+            "flux_unit": "mJy",
+            "chi2": 18.58897378908409
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.6420730710624138,
+            "blend_flux": 0.9687810233509084,
+            "source_fraction": 0.6289409563621745,
+            "flux_unit": "mJy",
+            "chi2": 71.89195039566708
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.6887480799084098,
+            "blend_flux": 0.9863662117242871,
+            "source_fraction": 0.6312807214220817,
+            "flux_unit": "mJy",
+            "chi2": 90.95132677937669
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.7001496288814002,
+            "blend_flux": 0.9786036962596951,
+            "source_fraction": 0.6346794282716756,
+            "flux_unit": "mJy",
+            "chi2": 140.5643225164729
+          },
+          "ATLAS o 04a": {
+            "n": 89,
+            "band": "ATLAS o",
+            "source_flux": 1.936916942162487,
+            "blend_flux": 0.9432768157546334,
+            "source_fraction": 0.6724953614104121,
+            "flux_unit": "mJy",
+            "chi2": 131.7263923638919
+          },
+          "NMW": {
+            "n": 16,
+            "band": "NMW",
+            "source_flux": 0.415962266030468,
+            "blend_flux": 2.7170980435179897,
+            "source_fraction": 0.1327654832442141,
+            "flux_unit": "relative (mag 16 = 1)",
+            "chi2": 12.777448041380904
+          }
+        },
+        "dof_nominal": 1181,
+        "reduced_chi2": 1.1668944164043165,
+        "Amax_PSPL": 10.167047172060437
+      },
+      "1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.686258156,
+        "u0": 0.09958959166514013,
+        "tE_days": 29.404180865758462,
+        "chi2": 1363.696923513316,
+        "n": 1218,
+        "n_parameters_nominal": 39,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.4810113951529166,
+            "blend_flux": 0.5697677150188302,
+            "source_fraction": 0.45776642350103125,
+            "flux_unit": "mJy",
+            "chi2": 80.53694648025387
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8531179105715848,
+            "blend_flux": 0.20916329109645126,
+            "source_fraction": 0.8030998846934175,
+            "flux_unit": "mJy",
+            "chi2": 85.16657537544694
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.876039575419236,
+            "blend_flux": 0.06828964956908945,
+            "source_fraction": 0.9276844899405357,
+            "flux_unit": "mJy",
+            "chi2": 126.75063017235749
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8529869886314853,
+            "blend_flux": 0.2382558750417142,
+            "source_fraction": 0.781665582453636,
+            "flux_unit": "mJy",
+            "chi2": 96.19534238232092
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8387481771536586,
+            "blend_flux": 0.256551049591239,
+            "source_fraction": 0.765770811001411,
+            "flux_unit": "mJy",
+            "chi2": 172.9612327965495
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8788211993052893,
+            "blend_flux": 0.13437375408055796,
+            "source_fraction": 0.867376210637929,
+            "flux_unit": "mJy",
+            "chi2": 30.71755967793977
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8020486012875693,
+            "blend_flux": 0.284516516957385,
+            "source_fraction": 0.7381505146999907,
+            "flux_unit": "mJy",
+            "chi2": 95.01366082764906
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6803121749630149,
+            "blend_flux": 0.3736809415058865,
+            "source_fraction": 0.6454616869246772,
+            "flux_unit": "mJy",
+            "chi2": 34.391652452634
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0590349447059906,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.243638363640294
+          },
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.6430099326943557,
+            "blend_flux": 0.0934237491626253,
+            "source_fraction": 0.9461979169496898,
+            "flux_unit": "mJy",
+            "chi2": 12.299549249856929
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1655504741061824,
+            "blend_flux": 0.6595570055529627,
+            "source_fraction": 0.6386201837953451,
+            "flux_unit": "mJy",
+            "chi2": 117.22501745455097
+          },
+          "ATLAS c 04a": {
+            "n": 31,
+            "band": "ATLAS c",
+            "source_flux": 1.1892190794420794,
+            "blend_flux": 0.6540614716292323,
+            "source_fraction": 0.6451644481090559,
+            "flux_unit": "mJy",
+            "chi2": 18.74881384110636
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.668161293359596,
+            "blend_flux": 0.9375321253852411,
+            "source_fraction": 0.6401986056222798,
+            "flux_unit": "mJy",
+            "chi2": 72.02880346158055
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.6887431297197941,
+            "blend_flux": 0.9827347581672319,
+            "source_fraction": 0.632138164937418,
+            "flux_unit": "mJy",
+            "chi2": 87.07051285719344
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.7168555463617046,
+            "blend_flux": 0.9615059328907782,
+            "source_fraction": 0.6410096470028647,
+            "flux_unit": "mJy",
+            "chi2": 133.64468477837414
+          },
+          "ATLAS o 04a": {
+            "n": 89,
+            "band": "ATLAS o",
+            "source_flux": 1.9535748363144747,
+            "blend_flux": 0.9155973912503308,
+            "source_fraction": 0.6808844786471954,
+            "flux_unit": "mJy",
+            "chi2": 128.95354337901088
+          },
+          "NMW": {
+            "n": 16,
+            "band": "NMW",
+            "source_flux": 0.42265036658329447,
+            "blend_flux": 2.708104518267063,
+            "source_fraction": 0.134999507188662,
+            "flux_unit": "relative (mag 16 = 1)",
+            "chi2": 12.74875996285084
+          }
+        },
+        "dof_nominal": 1179,
+        "reduced_chi2": 1.1566555754989958,
+        "Amax_PSPL": 10.078517542792797,
+        "pi_E_N": 0.775058809864941,
+        "pi_E_E": 0.07539833887297726,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": 0.09958959166514013,
+        "delta_chi2": 14.405382260181796,
+        "delta_BIC_naive": -0.19545136364211046
+      },
+      "-1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.6535662008,
+        "u0": 0.09939824415774036,
+        "tE_days": 29.99939479603513,
+        "chi2": 1363.6951889839042,
+        "n": 1218,
+        "n_parameters_nominal": 39,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.48082883902816703,
+            "blend_flux": 0.5699290395902792,
+            "source_fraction": 0.45760193552901907,
+            "flux_unit": "mJy",
+            "chi2": 80.53681663791501
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.852780544114314,
+            "blend_flux": 0.20946361270765068,
+            "source_fraction": 0.8028102942601006,
+            "flux_unit": "mJy",
+            "chi2": 85.16665170237546
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8756887241191125,
+            "blend_flux": 0.06860358292268609,
+            "source_fraction": 0.9273492091261426,
+            "flux_unit": "mJy",
+            "chi2": 126.74977878640908
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8526455927189267,
+            "blend_flux": 0.2385616357274012,
+            "source_fraction": 0.7813782483212949,
+            "flux_unit": "mJy",
+            "chi2": 96.19539913974342
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8384132916534787,
+            "blend_flux": 0.25684918368443455,
+            "source_fraction": 0.7654907481376181,
+            "flux_unit": "mJy",
+            "chi2": 172.961206685324
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8784747917173672,
+            "blend_flux": 0.1346824650013836,
+            "source_fraction": 0.8670665742082613,
+            "flux_unit": "mJy",
+            "chi2": 30.7175299372139
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8017282439886855,
+            "blend_flux": 0.2848018518723858,
+            "source_fraction": 0.7378794632957854,
+            "flux_unit": "mJy",
+            "chi2": 95.01332824907395
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.680041838212764,
+            "blend_flux": 0.37392227516386334,
+            "source_fraction": 0.6452229535919269,
+            "flux_unit": "mJy",
+            "chi2": 34.39164293720246
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0589636196822947,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.242635427916255
+          },
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.642729211555845,
+            "blend_flux": 0.09362826420744463,
+            "source_fraction": 0.9460777717063784,
+            "flux_unit": "mJy",
+            "chi2": 12.299526508547686
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1650785457675572,
+            "blend_flux": 0.6599787116545726,
+            "source_fraction": 0.6383791746968069,
+            "flux_unit": "mJy",
+            "chi2": 117.22581293470637
+          },
+          "ATLAS c 04a": {
+            "n": 31,
+            "band": "ATLAS c",
+            "source_flux": 1.1887346504077132,
+            "blend_flux": 0.6544960615620097,
+            "source_fraction": 0.6449190775133089,
+            "flux_unit": "mJy",
+            "chi2": 18.74818196284586
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.6674935422163486,
+            "blend_flux": 0.9381287117251804,
+            "source_fraction": 0.6399598175422122,
+            "flux_unit": "mJy",
+            "chi2": 72.02909192747974
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.688081883604104,
+            "blend_flux": 0.9833251615986454,
+            "source_fraction": 0.6319074012459173,
+            "flux_unit": "mJy",
+            "chi2": 87.0679273635359
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.716177189881396,
+            "blend_flux": 0.9621086149132645,
+            "source_fraction": 0.6407744785149889,
+            "flux_unit": "mJy",
+            "chi2": 133.64832732420564
+          },
+          "ATLAS o 04a": {
+            "n": 89,
+            "band": "ATLAS o",
+            "source_flux": 1.9527933984450618,
+            "blend_flux": 0.9162981599953144,
+            "source_fraction": 0.6806312585948252,
+            "flux_unit": "mJy",
+            "chi2": 128.95253327637738
+          },
+          "NMW": {
+            "n": 16,
+            "band": "NMW",
+            "source_flux": 0.42248249434121765,
+            "blend_flux": 2.708253922631474,
+            "source_fraction": 0.13494668284778277,
+            "flux_unit": "relative (mag 16 = 1)",
+            "chi2": 12.748798183032324
+          }
+        },
+        "dof_nominal": 1179,
+        "reduced_chi2": 1.1566541043120477,
+        "Amax_PSPL": 10.097775932732697,
+        "pi_E_N": 0.8073463498717087,
+        "pi_E_E": 0.07667073903658607,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": -0.09939824415774036,
+        "delta_chi2": 14.407116789593601,
+        "delta_BIC_naive": -0.19718589305391632
+      }
+    },
+    "ASAS_only": {
+      "PSPL": {
+        "kind": "pspl",
+        "t0_HJD_TDB": 2461134.719674948,
+        "u0": 0.10377375340516695,
+        "tE_days": 29.082548396906628,
+        "chi2": 779.503929923258,
+        "n": 764,
+        "n_parameters_nominal": 21,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.5359438720653661,
+            "blend_flux": 0.5151824924355263,
+            "source_fraction": 0.5098757772286009,
+            "flux_unit": "mJy",
+            "chi2": 80.50589532047256
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8767240310039301,
+            "blend_flux": 0.1908100958077379,
+            "source_fraction": 0.8212608936656502,
+            "flux_unit": "mJy",
+            "chi2": 86.24683466872
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8971351194631503,
+            "blend_flux": 0.053711297235145894,
+            "source_fraction": 0.9435121211040032,
+            "flux_unit": "mJy",
+            "chi2": 125.53789577966268
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8827613083290994,
+            "blend_flux": 0.21048180654328175,
+            "source_fraction": 0.8074702655979203,
+            "flux_unit": "mJy",
+            "chi2": 96.52023122135022
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8662688963485727,
+            "blend_flux": 0.2281509765014349,
+            "source_fraction": 0.7915324984849728,
+            "flux_unit": "mJy",
+            "chi2": 171.55890248993276
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.9013492906655683,
+            "blend_flux": 0.11334268626530475,
+            "source_fraction": 0.8882984306152385,
+            "flux_unit": "mJy",
+            "chi2": 30.698714752486975
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8259368179059898,
+            "blend_flux": 0.26226945723955897,
+            "source_fraction": 0.7589892070742928,
+            "flux_unit": "mJy",
+            "chi2": 94.66413285789942
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.7013296421220849,
+            "blend_flux": 0.35733060285939433,
+            "source_fraction": 0.6624690456137364,
+            "flux_unit": "mJy",
+            "chi2": 34.327075187339666
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0674947106334312,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.44424764539367
+          }
+        },
+        "dof_nominal": 743,
+        "reduced_chi2": 1.0491304575010203,
+        "Amax_PSPL": 9.675219575370846
+      },
+      "1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.814111674,
+        "u0": 0.07673613577348228,
+        "tE_days": 35.7617340172399,
+        "chi2": 777.3091416334112,
+        "n": 764,
+        "n_parameters_nominal": 23,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.5061979677282862,
+            "blend_flux": 0.5492726967036001,
+            "source_fraction": 0.4795945399399143,
+            "flux_unit": "mJy",
+            "chi2": 80.27005444352069
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6296886258959049,
+            "blend_flux": 0.4544653418561062,
+            "source_fraction": 0.5808110698534469,
+            "flux_unit": "mJy",
+            "chi2": 85.8699287632775
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6327524185270404,
+            "blend_flux": 0.33977955963085904,
+            "source_fraction": 0.6506237663521922,
+            "flux_unit": "mJy",
+            "chi2": 124.841622623688
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6335012815922674,
+            "blend_flux": 0.47557468829381144,
+            "source_fraction": 0.5711973740241968,
+            "flux_unit": "mJy",
+            "chi2": 97.266203807207
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6230828857459786,
+            "blend_flux": 0.4832803181568869,
+            "source_fraction": 0.5631811357680356,
+            "flux_unit": "mJy",
+            "chi2": 169.93277617965794
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6539794911704339,
+            "blend_flux": 0.36947616803123273,
+            "source_fraction": 0.638991523756449,
+            "flux_unit": "mJy",
+            "chi2": 29.91778916524889
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.5951496328075394,
+            "blend_flux": 0.5030590322579453,
+            "source_fraction": 0.5419276424777175,
+            "flux_unit": "mJy",
+            "chi2": 96.17588585986671
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.4995531240579522,
+            "blend_flux": 0.577643796996997,
+            "source_fraction": 0.4637528332040872,
+            "flux_unit": "mJy",
+            "chi2": 34.241691246546765
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0751623069871588,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 58.793189544397684
+          }
+        },
+        "dof_nominal": 741,
+        "reduced_chi2": 1.0490001911382068,
+        "Amax_PSPL": 13.060428438338842,
+        "pi_E_N": 3.5106881981079674,
+        "pi_E_E": -0.6818257899630971,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": 0.07673613577348228,
+        "delta_chi2": 2.1947882898468833,
+        "delta_BIC_naive": 11.082347288486158
+      },
+      "-1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.6367456308,
+        "u0": 0.07576534940532886,
+        "tE_days": 40.29875983442115,
+        "chi2": 777.3000083423108,
+        "n": 764,
+        "n_parameters_nominal": 23,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.5042798709949182,
+            "blend_flux": 0.5511976824436947,
+            "source_fraction": 0.47777413110495615,
+            "flux_unit": "mJy",
+            "chi2": 80.27030477220629
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6265947135034744,
+            "blend_flux": 0.45761404882806134,
+            "source_fraction": 0.5779281032151173,
+            "flux_unit": "mJy",
+            "chi2": 85.87116057334825
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6296114994039738,
+            "blend_flux": 0.34298986029456324,
+            "source_fraction": 0.6473479531214363,
+            "flux_unit": "mJy",
+            "chi2": 124.83651211016954
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6303849675390178,
+            "blend_flux": 0.4787451476579896,
+            "source_fraction": 0.5683597973778277,
+            "flux_unit": "mJy",
+            "chi2": 97.26685368965775
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6200211073343113,
+            "blend_flux": 0.48637663350265103,
+            "source_fraction": 0.5603962159804129,
+            "flux_unit": "mJy",
+            "chi2": 169.9316452201858
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6507880569199584,
+            "blend_flux": 0.37267599561538445,
+            "source_fraction": 0.635868016378118,
+            "flux_unit": "mJy",
+            "chi2": 29.91606286457035
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.5922411415036108,
+            "blend_flux": 0.5059835578257821,
+            "source_fraction": 0.5392713730307195,
+            "flux_unit": "mJy",
+            "chi2": 96.18210873345312
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.49707711162679774,
+            "blend_flux": 0.5801745324537386,
+            "source_fraction": 0.46143082199801755,
+            "flux_unit": "mJy",
+            "chi2": 34.24167514754122
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0749608988689052,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 58.78368523117844
+          }
+        },
+        "dof_nominal": 741,
+        "reduced_chi2": 1.0489878655091913,
+        "Amax_PSPL": 13.227040692500733,
+        "pi_E_N": 3.545222191754576,
+        "pi_E_E": -0.6916961404925754,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": -0.07576534940532886,
+        "delta_chi2": 2.2039215809472807,
+        "delta_BIC_naive": 11.07321399738576
+      }
+    },
+    "ATLAS_only": {
+      "PSPL": {
+        "kind": "pspl",
+        "t0_HJD_TDB": 2461134.734616701,
+        "u0": 0.0966261405777352,
+        "tE_days": 30.08655779709323,
+        "chi2": 584.7857513409908,
+        "n": 438,
+        "n_parameters_nominal": 17,
+        "datasets": {
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.7345981645661577,
+            "blend_flux": 0.001741945722747662,
+            "source_fraction": 0.998996771593062,
+            "flux_unit": "mJy",
+            "chi2": 12.298120909934083
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1405400613127474,
+            "blend_flux": 0.687728815974219,
+            "source_fraction": 0.6238360645318405,
+            "flux_unit": "mJy",
+            "chi2": 118.86149083408536
+          },
+          "ATLAS c 04a": {
+            "n": 31,
+            "band": "ATLAS c",
+            "source_flux": 1.151774088089914,
+            "blend_flux": 0.696444855669516,
+            "source_fraction": 0.6231805446962417,
+            "flux_unit": "mJy",
+            "chi2": 18.5867553172275
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.6052775528230816,
+            "blend_flux": 1.0059232952946373,
+            "source_fraction": 0.6147660200019635,
+            "flux_unit": "mJy",
+            "chi2": 71.048857197076
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.6611847765909853,
+            "blend_flux": 1.0135735563218833,
+            "source_fraction": 0.6210597631008854,
+            "flux_unit": "mJy",
+            "chi2": 91.06579345329686
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.679255834537928,
+            "blend_flux": 0.9987413643876839,
+            "source_fraction": 0.6270566060381356,
+            "flux_unit": "mJy",
+            "chi2": 139.84307479621262
+          },
+          "ATLAS o 04a": {
+            "n": 89,
+            "band": "ATLAS o",
+            "source_flux": 1.8979179924297747,
+            "blend_flux": 0.9838393749434469,
+            "source_fraction": 0.6585974287487514,
+            "flux_unit": "mJy",
+            "chi2": 133.08165883315843
+          }
+        },
+        "dof_nominal": 421,
+        "reduced_chi2": 1.3890397894085293,
+        "Amax_PSPL": 10.385365942655199
+      },
+      "1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.686440883,
+        "u0": 0.09759556436496913,
+        "tE_days": 29.66016802644512,
+        "chi2": 569.6467070106075,
+        "n": 438,
+        "n_parameters_nominal": 19,
+        "datasets": {
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.5883733848831514,
+            "blend_flux": 0.14800816328998656,
+            "source_fraction": 0.9147605758390446,
+            "flux_unit": "mJy",
+            "chi2": 12.3000785650643
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1510973053986542,
+            "blend_flux": 0.6730357911650768,
+            "source_fraction": 0.6310380024171868,
+            "flux_unit": "mJy",
+            "chi2": 117.04212649893849
+          },
+          "ATLAS c 04a": {
+            "n": 31,
+            "band": "ATLAS c",
+            "source_flux": 1.1748063278629108,
+            "blend_flux": 0.6671806579398036,
+            "source_fraction": 0.6377929577775736,
+            "flux_unit": "mJy",
+            "chi2": 18.839227225254756
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.6353467944002085,
+            "blend_flux": 0.9698406353330165,
+            "source_fraction": 0.627727116957443,
+            "flux_unit": "mJy",
+            "chi2": 71.79314642840204
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.658763834611647,
+            "blend_flux": 1.0122039050842164,
+            "source_fraction": 0.6210347695178551,
+            "flux_unit": "mJy",
+            "chi2": 87.15719547435471
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.693183169130771,
+            "blend_flux": 0.9844023392615338,
+            "source_fraction": 0.632354471528121,
+            "flux_unit": "mJy",
+            "chi2": 132.91799856438732
+          },
+          "ATLAS o 04a": {
+            "n": 89,
+            "band": "ATLAS o",
+            "source_flux": 1.915888481346207,
+            "blend_flux": 0.9535434267245766,
+            "source_fraction": 0.6676891254876732,
+            "flux_unit": "mJy",
+            "chi2": 129.59693425420588
+          }
+        },
+        "dof_nominal": 419,
+        "reduced_chi2": 1.359538680216247,
+        "Amax_PSPL": 10.282929391860828,
+        "pi_E_N": 0.7915499564370597,
+        "pi_E_E": 0.08373982462681293,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": 0.09759556436496913,
+        "delta_chi2": 15.139044330383285,
+        "delta_BIC_naive": -2.9746065096303926
+      },
+      "-1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.653278705,
+        "u0": 0.09740795962633299,
+        "tE_days": 30.268471702343955,
+        "chi2": 569.6472681523272,
+        "n": 438,
+        "n_parameters_nominal": 19,
+        "datasets": {
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.5879384887679537,
+            "blend_flux": 0.1483606870504881,
+            "source_fraction": 0.9145535002741938,
+            "flux_unit": "mJy",
+            "chi2": 12.300075507759278
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.150695029961055,
+            "blend_flux": 0.6733798630026366,
+            "source_fraction": 0.6308376012409485,
+            "flux_unit": "mJy",
+            "chi2": 117.04331895415683
+          },
+          "ATLAS c 04a": {
+            "n": 31,
+            "band": "ATLAS c",
+            "source_flux": 1.1743940515608617,
+            "blend_flux": 0.6675339434896472,
+            "source_fraction": 0.6375895554639517,
+            "flux_unit": "mJy",
+            "chi2": 18.8390570759767
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.6347883742074851,
+            "blend_flux": 0.9703165769596878,
+            "source_fraction": 0.6275326349040357,
+            "flux_unit": "mJy",
+            "chi2": 71.79264383999822
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.658222836053376,
+            "blend_flux": 1.012660780620901,
+            "source_fraction": 0.6208517756824451,
+            "flux_unit": "mJy",
+            "chi2": 87.15669572329658
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.692611837139935,
+            "blend_flux": 0.9848871287940493,
+            "source_fraction": 0.6321615278568393,
+            "flux_unit": "mJy",
+            "chi2": 132.91937902934933
+          },
+          "ATLAS o 04a": {
+            "n": 89,
+            "band": "ATLAS o",
+            "source_flux": 1.91524520634311,
+            "blend_flux": 0.9540901495199481,
+            "source_fraction": 0.6674874034607327,
+            "flux_unit": "mJy",
+            "chi2": 129.59609802179034
+          }
+        },
+        "dof_nominal": 419,
+        "reduced_chi2": 1.3595400194566283,
+        "Amax_PSPL": 10.30259343725309,
+        "pi_E_N": 0.8215753740110059,
+        "pi_E_E": 0.08563576243141557,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": -0.09740795962633299,
+        "delta_chi2": 15.1384831886636,
+        "delta_BIC_naive": -2.9740453679107066
+      }
+    },
+    "without_NMW": {
+      "PSPL": {
+        "kind": "pspl",
+        "t0_HJD_TDB": 2461134.721416981,
+        "u0": 0.09869982434024589,
+        "tE_days": 29.838388998099504,
+        "chi2": 1365.3245959891183,
+        "n": 1202,
+        "n_parameters_nominal": 35,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.5032319859323201,
+            "blend_flux": 0.5477523059120321,
+            "source_fraction": 0.4788197024802416,
+            "flux_unit": "mJy",
+            "chi2": 80.51540609824312
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8411394164514518,
+            "blend_flux": 0.22502139663973542,
+            "source_fraction": 0.7889423491496403,
+            "flux_unit": "mJy",
+            "chi2": 86.41499328472187
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8623563556464365,
+            "blend_flux": 0.08648675043527165,
+            "source_fraction": 0.9088503147876337,
+            "flux_unit": "mJy",
+            "chi2": 125.76443171802559
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8429512316083952,
+            "blend_flux": 0.2518763608211393,
+            "source_fraction": 0.769939703234735,
+            "flux_unit": "mJy",
+            "chi2": 96.13638701458032
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8279676114196415,
+            "blend_flux": 0.26892554406137514,
+            "source_fraction": 0.7548297728747845,
+            "flux_unit": "mJy",
+            "chi2": 172.34913888502035
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8650345239828746,
+            "blend_flux": 0.1491067581565303,
+            "source_fraction": 0.8529724006087409,
+            "flux_unit": "mJy",
+            "chi2": 30.764416604345488
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.7947469176626804,
+            "blend_flux": 0.2927001631601608,
+            "source_fraction": 0.7308373268714072,
+            "flux_unit": "mJy",
+            "chi2": 94.51914799070211
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6754956627049927,
+            "blend_flux": 0.381640792354755,
+            "source_fraction": 0.6389862533563037,
+            "flux_unit": "mJy",
+            "chi2": 34.3470524516985
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0628597117408236,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.307276481036524
+          },
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.7372886403854921,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 12.302253781570712
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1528842664665044,
+            "blend_flux": 0.6760832809258555,
+            "source_fraction": 0.6303470327345188,
+            "flux_unit": "mJy",
+            "chi2": 119.17123339217692
+          },
+          "ATLAS c 04a": {
+            "n": 31,
+            "band": "ATLAS c",
+            "source_flux": 1.1647022386126742,
+            "blend_flux": 0.6843872602549681,
+            "source_fraction": 0.6298787805165311,
+            "flux_unit": "mJy",
+            "chi2": 18.589197426484514
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.6419107723296684,
+            "blend_flux": 0.968908000581175,
+            "source_fraction": 0.6288873013193007,
+            "flux_unit": "mJy",
+            "chi2": 71.92439293454832
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.6882831073290505,
+            "blend_flux": 0.986831792629103,
+            "source_fraction": 0.6311067638087097,
+            "flux_unit": "mJy",
+            "chi2": 90.95603804146974
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.6996420651087234,
+            "blend_flux": 0.9791058334181841,
+            "source_fraction": 0.6344912360149261,
+            "flux_unit": "mJy",
+            "chi2": 140.56040982262874
+          },
+          "ATLAS o 04a": {
+            "n": 89,
+            "band": "ATLAS o",
+            "source_flux": 1.9365562080752983,
+            "blend_flux": 0.9436026464123519,
+            "source_fraction": 0.6723782631148625,
+            "flux_unit": "mJy",
+            "chi2": 131.70282006186545
+          }
+        },
+        "dof_nominal": 1167,
+        "reduced_chi2": 1.169943955431978,
+        "Amax_PSPL": 10.168705230608758
+      },
+      "1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.6856772453,
+        "u0": 0.099548686611714,
+        "tE_days": 29.41205293358918,
+        "chi2": 1350.9478149540942,
+        "n": 1202,
+        "n_parameters_nominal": 37,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.4808028318392713,
+            "blend_flux": 0.569981986433444,
+            "source_fraction": 0.45756545343852334,
+            "flux_unit": "mJy",
+            "chi2": 80.53654830930397
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.852835401455445,
+            "blend_flux": 0.20942837832961014,
+            "source_fraction": 0.8028471060436729,
+            "flux_unit": "mJy",
+            "chi2": 85.171415725483
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8755701813620415,
+            "blend_flux": 0.06877547442381937,
+            "source_fraction": 0.9271712915684606,
+            "flux_unit": "mJy",
+            "chi2": 126.74684063860529
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8526216842632918,
+            "blend_flux": 0.23860243318949836,
+            "source_fraction": 0.7813442450791315,
+            "flux_unit": "mJy",
+            "chi2": 96.21064666648218
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8384085325351525,
+            "blend_flux": 0.25683914820489706,
+            "source_fraction": 0.7654967431372665,
+            "flux_unit": "mJy",
+            "chi2": 172.94113292861016
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8785637884803706,
+            "blend_flux": 0.13464085391306202,
+            "source_fraction": 0.8671138600440993,
+            "flux_unit": "mJy",
+            "chi2": 30.717956622703387
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8016034143186176,
+            "blend_flux": 0.28497365467935454,
+            "source_fraction": 0.737732681086162,
+            "flux_unit": "mJy",
+            "chi2": 95.01322957623857
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6800665142685031,
+            "blend_flux": 0.37393071536803946,
+            "source_fraction": 0.645226092769727,
+            "flux_unit": "mJy",
+            "chi2": 34.391780993919845
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0590147747698089,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.24204681244447
+          },
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.64295961818225,
+            "blend_flux": 0.09348712371027768,
+            "source_fraction": 0.9461618249181731,
+            "flux_unit": "mJy",
+            "chi2": 12.299485849801195
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1649145869539792,
+            "blend_flux": 0.6602109824974782,
+            "source_fraction": 0.6382654467462724,
+            "flux_unit": "mJy",
+            "chi2": 117.22483737319268
+          },
+          "ATLAS c 04a": {
+            "n": 31,
+            "band": "ATLAS c",
+            "source_flux": 1.188548792491505,
+            "blend_flux": 0.6547547983000532,
+            "source_fraction": 0.6447927505968314,
+            "flux_unit": "mJy",
+            "chi2": 18.747363209585377
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.667573888136635,
+            "blend_flux": 0.9381150987030404,
+            "source_fraction": 0.6399742626840363,
+            "flux_unit": "mJy",
+            "chi2": 72.06592869087316
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.687818393120876,
+            "blend_flux": 0.9836991423205306,
+            "source_fraction": 0.6317826369206305,
+            "flux_unit": "mJy",
+            "chi2": 87.06360078589904
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.7158910986631977,
+            "blend_flux": 0.9624896190500438,
+            "source_fraction": 0.6406449566020614,
+            "flux_unit": "mJy",
+            "chi2": 133.64532996387751
+          },
+          "ATLAS o 04a": {
+            "n": 89,
+            "band": "ATLAS o",
+            "source_flux": 1.952683881686713,
+            "blend_flux": 0.9165048145411254,
+            "source_fraction": 0.6805700455511807,
+            "flux_unit": "mJy",
+            "chi2": 128.92967080707416
+          }
+        },
+        "dof_nominal": 1165,
+        "reduced_chi2": 1.1596118583296946,
+        "Amax_PSPL": 10.082628234199543,
+        "pi_E_N": 0.7797312363717249,
+        "pi_E_E": 0.07447345285044644,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": 0.099548686611714,
+        "delta_chi2": 14.376781035024123,
+        "delta_BIC_naive": -0.1932968048338175
+      },
+      "-1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.6527458043,
+        "u0": 0.09935577024792536,
+        "tE_days": 30.011332030380988,
+        "chi2": 1350.9460455761273,
+        "n": 1202,
+        "n_parameters_nominal": 37,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.4806187042157833,
+            "blend_flux": 0.570144849485803,
+            "source_fraction": 0.45739948109418116,
+            "flux_unit": "mJy",
+            "chi2": 80.53641613392841
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8524950414472457,
+            "blend_flux": 0.20973160828399828,
+            "source_fraction": 0.8025547482384641,
+            "flux_unit": "mJy",
+            "chi2": 85.17149195764037
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.875216163600346,
+            "blend_flux": 0.0690925356233586,
+            "source_fraction": 0.9268326812194381,
+            "flux_unit": "mJy",
+            "chi2": 126.7459866372572
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8522771809154777,
+            "blend_flux": 0.2389112653924137,
+            "source_fraction": 0.781054073473023,
+            "flux_unit": "mJy",
+            "chi2": 96.2107195151046
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8380706224290709,
+            "blend_flux": 0.2571402499608929,
+            "source_fraction": 0.765213936016027,
+            "flux_unit": "mJy",
+            "chi2": 172.94110848010826
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8782143464923728,
+            "blend_flux": 0.13495254382475563,
+            "source_fraction": 0.866801269253366,
+            "flux_unit": "mJy",
+            "chi2": 30.717925436237447
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8012801818043142,
+            "blend_flux": 0.28526182370535136,
+            "source_fraction": 0.7374590008864469,
+            "flux_unit": "mJy",
+            "chi2": 95.01289725106932
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6797937651143172,
+            "blend_flux": 0.374174427053639,
+            "source_fraction": 0.6449850860451659,
+            "flux_unit": "mJy",
+            "chi2": 34.39177160421633
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0589431025913782,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.24103328496445
+          },
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.6426774936670172,
+            "blend_flux": 0.09369286232650675,
+            "source_fraction": 0.9460409687350961,
+            "flux_unit": "mJy",
+            "chi2": 12.299462854831594
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1644384851301484,
+            "blend_flux": 0.6606368000385101,
+            "source_fraction": 0.638022165218538,
+            "flux_unit": "mJy",
+            "chi2": 117.22563115986352
+          },
+          "ATLAS c 04a": {
+            "n": 31,
+            "band": "ATLAS c",
+            "source_flux": 1.1880600885479464,
+            "blend_flux": 0.6551936178072204,
+            "source_fraction": 0.6445450696514294,
+            "flux_unit": "mJy",
+            "chi2": 18.746722016066503
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.666900047521628,
+            "blend_flux": 0.9387176721635533,
+            "source_fraction": 0.6397331561450342,
+            "flux_unit": "mJy",
+            "chi2": 72.06624465071656
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.6871509019629338,
+            "blend_flux": 0.9842957485420805,
+            "source_fraction": 0.6315495395141028,
+            "flux_unit": "mJy",
+            "chi2": 87.06097926870173
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.715206610354755,
+            "blend_flux": 0.9630983264413193,
+            "source_fraction": 0.6404075155111252,
+            "flux_unit": "mJy",
+            "chi2": 133.64900675696447
+          },
+          "ATLAS o 04a": {
+            "n": 89,
+            "band": "ATLAS o",
+            "source_flux": 1.9518951500426147,
+            "blend_flux": 0.9172128320601778,
+            "source_fraction": 0.6803142866069666,
+            "flux_unit": "mJy",
+            "chi2": 128.9286485684564
+          }
+        },
+        "dof_nominal": 1165,
+        "reduced_chi2": 1.1596103395503239,
+        "Amax_PSPL": 10.10206086577835,
+        "pi_E_N": 0.8120544523767731,
+        "pi_E_E": 0.0757775273998794,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": -0.09935577024792536,
+        "delta_chi2": 14.37855041299099,
+        "delta_BIC_naive": -0.19506618280068366
+      }
+    },
+    "without_ATLAS_04a": {
+      "PSPL": {
+        "kind": "pspl",
+        "t0_HJD_TDB": 2461134.745730975,
+        "u0": 0.09777240127010228,
+        "tE_days": 29.861717736382346,
+        "chi2": 1227.0576996385785,
+        "n": 1098,
+        "n_parameters_nominal": 33,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.5014706904705003,
+            "blend_flux": 0.5495135579902793,
+            "source_fraction": 0.47714386890662713,
+            "flux_unit": "mJy",
+            "chi2": 80.51549465847381
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8342298021019547,
+            "blend_flux": 0.23292678652752308,
+            "source_fraction": 0.7817313888052126,
+            "flux_unit": "mJy",
+            "chi2": 86.35179280419455
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8620479909268228,
+            "blend_flux": 0.08647566923787653,
+            "source_fraction": 0.9088312997665645,
+            "flux_unit": "mJy",
+            "chi2": 125.8970009315411
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8368018700508784,
+            "blend_flux": 0.26055186040211686,
+            "source_fraction": 0.7625634714026449,
+            "flux_unit": "mJy",
+            "chi2": 95.79098287206224
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8216728440393251,
+            "blend_flux": 0.2790771059895547,
+            "source_fraction": 0.7464663923153185,
+            "flux_unit": "mJy",
+            "chi2": 173.82977030262467
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8570544306431307,
+            "blend_flux": 0.15717537299405704,
+            "source_fraction": 0.8450298222055777,
+            "flux_unit": "mJy",
+            "chi2": 30.744095518066594
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.7953346090753061,
+            "blend_flux": 0.2920441475787613,
+            "source_fraction": 0.7314237143298629,
+            "flux_unit": "mJy",
+            "chi2": 94.51922120850546
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6718864003091811,
+            "blend_flux": 0.3853415491465082,
+            "source_fraction": 0.635517062006448,
+            "flux_unit": "mJy",
+            "chi2": 34.3450434905723
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0626139689048395,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.29913205374662
+          },
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.7371618031139777,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 12.30110438591731
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1542358040955139,
+            "blend_flux": 0.6744684577577229,
+            "source_fraction": 0.6311768546576217,
+            "flux_unit": "mJy",
+            "chi2": 119.03058882263385
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.6224976872566563,
+            "blend_flux": 0.9896496828926751,
+            "source_fraction": 0.6211355859160049,
+            "flux_unit": "mJy",
+            "chi2": 70.57151075291566
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.683299621200444,
+            "blend_flux": 0.9917343189899841,
+            "source_fraction": 0.6292629023916664,
+            "flux_unit": "mJy",
+            "chi2": 91.01498844453529
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.7005563856192143,
+            "blend_flux": 0.9779430396632225,
+            "source_fraction": 0.6348914506262765,
+            "flux_unit": "mJy",
+            "chi2": 140.09358948710775
+          },
+          "NMW": {
+            "n": 16,
+            "band": "NMW",
+            "source_flux": 0.41118571524200487,
+            "blend_flux": 2.7254242803955973,
+            "source_fraction": 0.13109239459603905,
+            "flux_unit": "relative (mag 16 = 1)",
+            "chi2": 12.753383905681158
+          }
+        },
+        "dof_nominal": 1065,
+        "reduced_chi2": 1.152166854120731,
+        "Amax_PSPL": 10.26446332703309
+      },
+      "1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.711073726,
+        "u0": 0.09937308287232997,
+        "tE_days": 29.412851235421464,
+        "chi2": 1215.1380463007724,
+        "n": 1098,
+        "n_parameters_nominal": 35,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.4814335216255512,
+            "blend_flux": 0.5690369928580181,
+            "source_fraction": 0.4583027462338939,
+            "flux_unit": "mJy",
+            "chi2": 80.55691282610194
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.851360967782878,
+            "blend_flux": 0.21147380713722153,
+            "source_fraction": 0.8010285209635529,
+            "flux_unit": "mJy",
+            "chi2": 85.19051696346014
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8817050733897742,
+            "blend_flux": 0.0616600086098128,
+            "source_fraction": 0.9346382330803296,
+            "flux_unit": "mJy",
+            "chi2": 126.84966124340932
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.852946758129058,
+            "blend_flux": 0.24004854055587543,
+            "source_fraction": 0.7803755049589909,
+            "flux_unit": "mJy",
+            "chi2": 95.62757902896162
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8381376037190684,
+            "blend_flux": 0.2602476807332015,
+            "source_fraction": 0.763063394587466,
+            "flux_unit": "mJy",
+            "chi2": 174.25551462155212
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8756024797247034,
+            "blend_flux": 0.13699278658134995,
+            "source_fraction": 0.8647112117350702,
+            "flux_unit": "mJy",
+            "chi2": 30.732939891009412
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8084257455462056,
+            "blend_flux": 0.2774053025880634,
+            "source_fraction": 0.744522591185143,
+            "flux_unit": "mJy",
+            "chi2": 94.94021587377425
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6812776476368433,
+            "blend_flux": 0.3722490464177396,
+            "source_fraction": 0.6466638685868424,
+            "flux_unit": "mJy",
+            "chi2": 34.38953353459553
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0584550372803463,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.27703408912683
+          },
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.6117100267917275,
+            "blend_flux": 0.12401817125576531,
+            "source_fraction": 0.9285497744432151,
+            "flux_unit": "mJy",
+            "chi2": 12.30278608071033
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.174870428533765,
+            "blend_flux": 0.6491702797319814,
+            "source_fraction": 0.6441031843257508,
+            "flux_unit": "mJy",
+            "chi2": 117.29697913917246
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.6598001204976598,
+            "blend_flux": 0.9459945878184544,
+            "source_fraction": 0.6369650361176135,
+            "flux_unit": "mJy",
+            "chi2": 70.23598404115965
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.6985683543683123,
+            "blend_flux": 0.9711766516102096,
+            "source_fraction": 0.6362286849735106,
+            "flux_unit": "mJy",
+            "chi2": 87.64696368092847
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.7300370007701535,
+            "blend_flux": 0.9466994829941613,
+            "source_fraction": 0.64632324147844,
+            "flux_unit": "mJy",
+            "chi2": 133.11219145138
+          },
+          "NMW": {
+            "n": 16,
+            "band": "NMW",
+            "source_flux": 0.4206147141714619,
+            "blend_flux": 2.7130952058396645,
+            "source_fraction": 0.13422260672103578,
+            "flux_unit": "relative (mag 16 = 1)",
+            "chi2": 12.723233835430337
+          }
+        },
+        "dof_nominal": 1063,
+        "reduced_chi2": 1.1431213982133326,
+        "Amax_PSPL": 10.100313857099515,
+        "pi_E_N": 0.43327437774538896,
+        "pi_E_E": 0.11253504569671821,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": 0.09937308287232997,
+        "delta_chi2": 11.91965333780604,
+        "delta_BIC_naive": 2.0828379063329123
+      },
+      "-1": {
+        "kind": "parallax",
+        "t0_HJD_TDB": 2461134.693892084,
+        "u0": 0.0992747783617247,
+        "tE_days": 29.73699069191039,
+        "chi2": 1215.1375759442017,
+        "n": 1098,
+        "n_parameters_nominal": 35,
+        "datasets": {
+          "ASAS-SN g bA": {
+            "n": 81,
+            "band": "ASAS-SN g",
+            "source_flux": 0.48133539985584123,
+            "blend_flux": 0.569121188669178,
+            "source_fraction": 0.458215413291567,
+            "flux_unit": "mJy",
+            "chi2": 80.55685054803514
+          },
+          "ASAS-SN g bE": {
+            "n": 118,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8511827300663888,
+            "blend_flux": 0.21162789988632524,
+            "source_fraction": 0.8008790146408858,
+            "flux_unit": "mJy",
+            "chi2": 85.19063331997997
+          },
+          "ASAS-SN g bF": {
+            "n": 111,
+            "band": "ASAS-SN g",
+            "source_flux": 0.881518645177712,
+            "blend_flux": 0.061821766899399444,
+            "source_fraction": 0.9344650498293866,
+            "flux_unit": "mJy",
+            "chi2": 126.8491449523975
+          },
+          "ASAS-SN g bi": {
+            "n": 121,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8527661446312307,
+            "blend_flux": 0.24020574429657038,
+            "source_fraction": 0.7802269694857287,
+            "flux_unit": "mJy",
+            "chi2": 95.6274981502963
+          },
+          "ASAS-SN g bj": {
+            "n": 129,
+            "band": "ASAS-SN g",
+            "source_flux": 0.837960427675611,
+            "blend_flux": 0.2604008046685591,
+            "source_fraction": 0.7629187948369223,
+            "flux_unit": "mJy",
+            "chi2": 174.25542997759953
+          },
+          "ASAS-SN g bm": {
+            "n": 41,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8754193445824872,
+            "blend_flux": 0.1371512373014272,
+            "source_fraction": 0.864551430038335,
+            "flux_unit": "mJy",
+            "chi2": 30.732935604467173
+          },
+          "ASAS-SN g bn": {
+            "n": 65,
+            "band": "ASAS-SN g",
+            "source_flux": 0.8082548890263952,
+            "blend_flux": 0.27755291489379785,
+            "source_fraction": 0.7443811751106202,
+            "flux_unit": "mJy",
+            "chi2": 94.94000687155905
+          },
+          "ASAS-SN g bq": {
+            "n": 52,
+            "band": "ASAS-SN g",
+            "source_flux": 0.6811350277835251,
+            "blend_flux": 0.37237228096060226,
+            "source_fraction": 0.6465403914430338,
+            "flux_unit": "mJy",
+            "chi2": 34.38952733021578
+          },
+          "ASAS-SN g br": {
+            "n": 46,
+            "band": "ASAS-SN g",
+            "source_flux": 1.0584116018783116,
+            "blend_flux": 0.0,
+            "source_fraction": 1.0,
+            "flux_unit": "mJy",
+            "chi2": 59.276511686999235
+          },
+          "ATLAS c 01a": {
+            "n": 13,
+            "band": "ATLAS c",
+            "source_flux": 1.6115645197153716,
+            "blend_flux": 0.124114874736863,
+            "source_fraction": 0.9284920503558594,
+            "flux_unit": "mJy",
+            "chi2": 12.30277116219919
+          },
+          "ATLAS c 02a": {
+            "n": 67,
+            "band": "ATLAS c",
+            "source_flux": 1.1746183304641642,
+            "blend_flux": 0.6493888991562746,
+            "source_fraction": 0.6439767953708126,
+            "flux_unit": "mJy",
+            "chi2": 117.29744617941145
+          },
+          "ATLAS o 01a": {
+            "n": 58,
+            "band": "ATLAS o",
+            "source_flux": 1.659448137479936,
+            "blend_flux": 0.946299791542075,
+            "source_fraction": 0.6368413916778051,
+            "flux_unit": "mJy",
+            "chi2": 70.23608587102446
+          },
+          "ATLAS o 02a": {
+            "n": 93,
+            "band": "ATLAS o",
+            "source_flux": 1.698218566312571,
+            "blend_flux": 0.9714791947671426,
+            "source_fraction": 0.636108922541762,
+            "flux_unit": "mJy",
+            "chi2": 87.64556725956399
+          },
+          "ATLAS o 03a": {
+            "n": 87,
+            "band": "ATLAS o",
+            "source_flux": 1.7296756284030208,
+            "blend_flux": 0.9470107699487429,
+            "source_fraction": 0.6462003279383464,
+            "flux_unit": "mJy",
+            "chi2": 133.11391136842283
+          },
+          "NMW": {
+            "n": 16,
+            "band": "NMW",
+            "source_flux": 0.4205261298102664,
+            "blend_flux": 2.713171907907514,
+            "source_fraction": 0.134194847349277,
+            "flux_unit": "relative (mag 16 = 1)",
+            "chi2": 12.723255662030095
+          }
+        },
+        "dof_nominal": 1063,
+        "reduced_chi2": 1.1431209557330213,
+        "Amax_PSPL": 10.11024184128574,
+        "pi_E_N": 0.4635055875706729,
+        "pi_E_E": 0.11105331990696629,
+        "t0_par_HJD_TDB": 2461135.5,
+        "u0_signed": -0.0992747783617247,
+        "delta_chi2": 11.920123694376798,
+        "delta_BIC_naive": 2.0823675497621537
+      }
+    }
+  },
+  "reduction_choices": {
+    "ATLAS_floor_0": {
+      "kind": "pspl",
+      "t0_HJD_TDB": 2461134.6907534595,
+      "u0": 0.10010178191897683,
+      "tE_days": 29.692129852033464,
+      "chi2": 1486.8085352471803,
+      "n": 1217,
+      "n_parameters_nominal": 37,
+      "datasets": {
+        "ASAS-SN g bA": {
+          "n": 81,
+          "band": "ASAS-SN g",
+          "source_flux": 0.5102952245527739,
+          "blend_flux": 0.5407114052744346,
+          "source_fraction": 0.48552997675825255,
+          "flux_unit": "mJy",
+          "chi2": 80.50663325993698
+        },
+        "ASAS-SN g bE": {
+          "n": 118,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8533854568507683,
+          "blend_flux": 0.21212815058723866,
+          "source_fraction": 0.8009146489482252,
+          "flux_unit": "mJy",
+          "chi2": 86.56258335980576
+        },
+        "ASAS-SN g bF": {
+          "n": 111,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8676001902744149,
+          "blend_flux": 0.08198825502078777,
+          "source_fraction": 0.9136591694780998,
+          "flux_unit": "mJy",
+          "chi2": 127.78185348372375
+        },
+        "ASAS-SN g bi": {
+          "n": 121,
+          "band": "ASAS-SN g",
+          "source_flux": 0.853543465577259,
+          "blend_flux": 0.23928008689951297,
+          "source_fraction": 0.7810441709851428,
+          "flux_unit": "mJy",
+          "chi2": 97.6083857842866
+        },
+        "ASAS-SN g bj": {
+          "n": 129,
+          "band": "ASAS-SN g",
+          "source_flux": 0.838760216781835,
+          "blend_flux": 0.25450842650352035,
+          "source_fraction": 0.7672041285857214,
+          "flux_unit": "mJy",
+          "chi2": 165.00709497657886
+        },
+        "ASAS-SN g bm": {
+          "n": 41,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8785720027592139,
+          "blend_flux": 0.1355771008047284,
+          "source_fraction": 0.8663144301678316,
+          "flux_unit": "mJy",
+          "chi2": 30.785462608920746
+        },
+        "ASAS-SN g bn": {
+          "n": 65,
+          "band": "ASAS-SN g",
+          "source_flux": 0.797666388079964,
+          "blend_flux": 0.2900725098833751,
+          "source_fraction": 0.7333252396999858,
+          "flux_unit": "mJy",
+          "chi2": 94.33436679611604
+        },
+        "ASAS-SN g bq": {
+          "n": 52,
+          "band": "ASAS-SN g",
+          "source_flux": 0.6834882625908294,
+          "blend_flux": 0.37380038261785575,
+          "source_fraction": 0.64645380018805,
+          "flux_unit": "mJy",
+          "chi2": 34.331587020761745
+        },
+        "ASAS-SN g br": {
+          "n": 46,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0638869978693457,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 58.67047753228539
+        },
+        "ATLAS c 01a": {
+          "n": 13,
+          "band": "ATLAS c",
+          "source_flux": 1.7380897232977466,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 12.16111421358928
+        },
+        "ATLAS c 02a": {
+          "n": 67,
+          "band": "ATLAS c",
+          "source_flux": 1.1619345492554454,
+          "blend_flux": 0.6698163080010882,
+          "source_fraction": 0.6343300152705857,
+          "flux_unit": "mJy",
+          "chi2": 95.50232747946285
+        },
+        "ATLAS c 04a": {
+          "n": 32,
+          "band": "ATLAS c",
+          "source_flux": 1.1690251737080994,
+          "blend_flux": 0.6797769192587593,
+          "source_fraction": 0.6323149341702174,
+          "flux_unit": "mJy",
+          "chi2": 40.09344519307187
+        },
+        "ATLAS o 01a": {
+          "n": 56,
+          "band": "ATLAS o",
+          "source_flux": 1.6751682534139676,
+          "blend_flux": 0.9336420741161373,
+          "source_fraction": 0.6421196036125538,
+          "flux_unit": "mJy",
+          "chi2": 108.56077694422055
+        },
+        "ATLAS o 02a": {
+          "n": 93,
+          "band": "ATLAS o",
+          "source_flux": 1.700411081576037,
+          "blend_flux": 0.9761990555800111,
+          "source_fraction": 0.6352853028430796,
+          "flux_unit": "mJy",
+          "chi2": 108.07351002140301
+        },
+        "ATLAS o 03a": {
+          "n": 87,
+          "band": "ATLAS o",
+          "source_flux": 1.722829954660648,
+          "blend_flux": 0.9578562544210658,
+          "source_fraction": 0.6426824403482921,
+          "flux_unit": "mJy",
+          "chi2": 164.23391610949292
+        },
+        "ATLAS o 04a": {
+          "n": 89,
+          "band": "ATLAS o",
+          "source_flux": 1.9523195669947844,
+          "blend_flux": 0.9085788183957282,
+          "source_fraction": 0.6824148585509069,
+          "flux_unit": "mJy",
+          "chi2": 169.78761845443086
+        },
+        "NMW": {
+          "n": 16,
+          "band": "NMW",
+          "source_flux": 0.42316374213782276,
+          "blend_flux": 2.7064751763093056,
+          "source_fraction": 0.13521168197505326,
+          "flux_unit": "relative (mag 16 = 1)",
+          "chi2": 12.807382009093123
+        }
+      },
+      "dof_nominal": 1180,
+      "reduced_chi2": 1.2600072332603223,
+      "Amax_PSPL": 10.027331212020355,
+      "error_scales": {
+        "ASAS-SN g bA": 1.0743751693911319,
+        "ASAS-SN g bE": 1.4905038701688793,
+        "ASAS-SN g bF": 1.2046900293414189,
+        "ASAS-SN g bi": 1.5018891770138756,
+        "ASAS-SN g bj": 1.2854660749385798,
+        "ASAS-SN g bm": 1.8282739951576659,
+        "ASAS-SN g bn": 1.0581764618788838,
+        "ASAS-SN g bq": 1.9022944471557766,
+        "ASAS-SN g br": 1.6769952682843197,
+        "ATLAS c 01a": 1.609817889025136,
+        "ATLAS c 02a": 1.8933730081277924,
+        "ATLAS c 04a": 2.482256912165698,
+        "ATLAS o 01a": 1.3374219179307991,
+        "ATLAS o 02a": 1.6265776048878993,
+        "ATLAS o 03a": 1.8351968763771254,
+        "ATLAS o 04a": 8.012658054887696,
+        "NMW": 1.0
+      },
+      "clipped_count": 9,
+      "atlas_start": 61000.0,
+      "atlas_floor": 0.0
+    },
+    "ATLAS_floor_3percent": {
+      "kind": "pspl",
+      "t0_HJD_TDB": 2461134.709269727,
+      "u0": 0.09792946085276981,
+      "tE_days": 30.267165896022497,
+      "chi2": 1098.001293154999,
+      "n": 1219,
+      "n_parameters_nominal": 37,
+      "datasets": {
+        "ASAS-SN g bA": {
+          "n": 81,
+          "band": "ASAS-SN g",
+          "source_flux": 0.48657645868131555,
+          "blend_flux": 0.5643246712070522,
+          "source_fraction": 0.46300878821302843,
+          "flux_unit": "mJy",
+          "chi2": 80.5263249891329
+        },
+        "ASAS-SN g bE": {
+          "n": 118,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8303355785418318,
+          "blend_flux": 0.23340287673257798,
+          "source_fraction": 0.7805824584273701,
+          "flux_unit": "mJy",
+          "chi2": 87.19488240786653
+        },
+        "ASAS-SN g bF": {
+          "n": 111,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8443709619203038,
+          "blend_flux": 0.10339281294515434,
+          "source_fraction": 0.8909086676584239,
+          "flux_unit": "mJy",
+          "chi2": 127.00682258329674
+        },
+        "ASAS-SN g bi": {
+          "n": 121,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8330028027097663,
+          "blend_flux": 0.25751139837880255,
+          "source_fraction": 0.7638624071820885,
+          "flux_unit": "mJy",
+          "chi2": 99.26345247883677
+        },
+        "ASAS-SN g bj": {
+          "n": 129,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8182331849098087,
+          "blend_flux": 0.2736504193694872,
+          "source_fraction": 0.7493776641603555,
+          "flux_unit": "mJy",
+          "chi2": 166.05556305696325
+        },
+        "ASAS-SN g bm": {
+          "n": 41,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8550373093328366,
+          "blend_flux": 0.15863361839250667,
+          "source_fraction": 0.8435058024713432,
+          "flux_unit": "mJy",
+          "chi2": 30.81645180212364
+        },
+        "ASAS-SN g bn": {
+          "n": 65,
+          "band": "ASAS-SN g",
+          "source_flux": 0.7803108824138755,
+          "blend_flux": 0.3064523477135249,
+          "source_fraction": 0.7180136949631616,
+          "flux_unit": "mJy",
+          "chi2": 92.44728867977688
+        },
+        "ASAS-SN g bq": {
+          "n": 52,
+          "band": "ASAS-SN g",
+          "source_flux": 0.6644649017735543,
+          "blend_flux": 0.3916453943381898,
+          "source_fraction": 0.6291624125054919,
+          "flux_unit": "mJy",
+          "chi2": 34.37190583987397
+        },
+        "ASAS-SN g br": {
+          "n": 46,
+          "band": "ASAS-SN g",
+          "source_flux": 1.060240458640867,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 59.625652672461705
+        },
+        "ATLAS c 01a": {
+          "n": 13,
+          "band": "ATLAS c",
+          "source_flux": 1.6993153392092117,
+          "blend_flux": 0.03695290063052048,
+          "source_fraction": 0.9787170554741407,
+          "flux_unit": "mJy",
+          "chi2": 2.7665265254500944
+        },
+        "ATLAS c 02a": {
+          "n": 67,
+          "band": "ATLAS c",
+          "source_flux": 1.1231755573913889,
+          "blend_flux": 0.6997063860967712,
+          "source_fraction": 0.6161537566399643,
+          "flux_unit": "mJy",
+          "chi2": 61.0456411117587
+        },
+        "ATLAS c 04a": {
+          "n": 31,
+          "band": "ATLAS c",
+          "source_flux": 1.140533999782862,
+          "blend_flux": 0.7079462248926973,
+          "source_fraction": 0.6170117400001105,
+          "flux_unit": "mJy",
+          "chi2": 13.523657561621725
+        },
+        "ATLAS o 01a": {
+          "n": 58,
+          "band": "ATLAS o",
+          "source_flux": 1.6244890250680428,
+          "blend_flux": 0.9848452851554619,
+          "source_fraction": 0.6225683764258233,
+          "flux_unit": "mJy",
+          "chi2": 14.434128915924106
+        },
+        "ATLAS o 02a": {
+          "n": 94,
+          "band": "ATLAS o",
+          "source_flux": 1.664291041557628,
+          "blend_flux": 1.0096209693320541,
+          "source_fraction": 0.6224180282596037,
+          "flux_unit": "mJy",
+          "chi2": 47.76143576702946
+        },
+        "ATLAS o 03a": {
+          "n": 87,
+          "band": "ATLAS o",
+          "source_flux": 1.6586558156368438,
+          "blend_flux": 1.016963772776474,
+          "source_fraction": 0.6199146630633137,
+          "flux_unit": "mJy",
+          "chi2": 49.260359930247226
+        },
+        "ATLAS o 04a": {
+          "n": 89,
+          "band": "ATLAS o",
+          "source_flux": 1.9050702069049095,
+          "blend_flux": 0.9841000114081253,
+          "source_fraction": 0.6593831664294484,
+          "flux_unit": "mJy",
+          "chi2": 119.10093361707447
+        },
+        "NMW": {
+          "n": 16,
+          "band": "NMW",
+          "source_flux": 0.4123880807420242,
+          "blend_flux": 2.7162075216292734,
+          "source_fraction": 0.1318125233026146,
+          "flux_unit": "relative (mag 16 = 1)",
+          "chi2": 12.800265215560751
+        }
+      },
+      "dof_nominal": 1182,
+      "reduced_chi2": 0.9289351041920466,
+      "Amax_PSPL": 10.248118613938312,
+      "error_scales": {
+        "ASAS-SN g bA": 1.0742929348239407,
+        "ASAS-SN g bE": 1.4848280804272358,
+        "ASAS-SN g bF": 1.209739980941726,
+        "ASAS-SN g bi": 1.4858597434836471,
+        "ASAS-SN g bj": 1.283464742815742,
+        "ASAS-SN g bm": 1.8290673585660377,
+        "ASAS-SN g bn": 1.0670689385080256,
+        "ASAS-SN g bq": 1.9016258980621354,
+        "ASAS-SN g br": 1.6621378197385728,
+        "ATLAS c 01a": 1.0,
+        "ATLAS c 02a": 1.0,
+        "ATLAS c 04a": 1.0,
+        "ATLAS o 01a": 1.0,
+        "ATLAS o 02a": 1.0,
+        "ATLAS o 03a": 1.0,
+        "ATLAS o 04a": 1.9984974122635495,
+        "NMW": 1.0
+      },
+      "clipped_count": 7,
+      "atlas_start": 61000.0,
+      "atlas_floor": 0.03
+    },
+    "ATLAS_start_60900": {
+      "kind": "pspl",
+      "t0_HJD_TDB": 2461134.7158303033,
+      "u0": 0.097852632615839,
+      "tE_days": 30.0132747704206,
+      "chi2": 1695.1333822340896,
+      "n": 1424,
+      "n_parameters_nominal": 39,
+      "datasets": {
+        "ASAS-SN g bA": {
+          "n": 81,
+          "band": "ASAS-SN g",
+          "source_flux": 0.49631152398136524,
+          "blend_flux": 0.5546390798837971,
+          "source_fraction": 0.4722500963946754,
+          "flux_unit": "mJy",
+          "chi2": 80.52310642080569
+        },
+        "ASAS-SN g bE": {
+          "n": 118,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8350037446358195,
+          "blend_flux": 0.23052775563996952,
+          "source_fraction": 0.7836499854013677,
+          "flux_unit": "mJy",
+          "chi2": 86.20590884217356
+        },
+        "ASAS-SN g bF": {
+          "n": 111,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8545549936022028,
+          "blend_flux": 0.09388811209930803,
+          "source_fraction": 0.9010081769429236,
+          "flux_unit": "mJy",
+          "chi2": 126.78647155221707
+        },
+        "ASAS-SN g bi": {
+          "n": 121,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8358475255461685,
+          "blend_flux": 0.25854084276405065,
+          "source_fraction": 0.7637576839716888,
+          "flux_unit": "mJy",
+          "chi2": 95.57728304399012
+        },
+        "ASAS-SN g bj": {
+          "n": 129,
+          "band": "ASAS-SN g",
+          "source_flux": 0.821205698844872,
+          "blend_flux": 0.27510476826637,
+          "source_fraction": 0.7490630833879877,
+          "flux_unit": "mJy",
+          "chi2": 172.09668037443402
+        },
+        "ASAS-SN g bm": {
+          "n": 41,
+          "band": "ASAS-SN g",
+          "source_flux": 0.8590352290296777,
+          "blend_flux": 0.15494622287175974,
+          "source_fraction": 0.8471902788939565,
+          "flux_unit": "mJy",
+          "chi2": 30.774614483884665
+        },
+        "ASAS-SN g bn": {
+          "n": 65,
+          "band": "ASAS-SN g",
+          "source_flux": 0.7876583134815415,
+          "blend_flux": 0.2996085011733821,
+          "source_fraction": 0.7244388432213194,
+          "flux_unit": "mJy",
+          "chi2": 94.87373561203201
+        },
+        "ASAS-SN g bq": {
+          "n": 52,
+          "band": "ASAS-SN g",
+          "source_flux": 0.67055167297663,
+          "blend_flux": 0.38619441476261496,
+          "source_fraction": 0.634543795105197,
+          "flux_unit": "mJy",
+          "chi2": 34.36301683062451
+        },
+        "ASAS-SN g br": {
+          "n": 46,
+          "band": "ASAS-SN g",
+          "source_flux": 1.0617943004250336,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 59.700110307290494
+        },
+        "ATLAS c 01a": {
+          "n": 16,
+          "band": "ATLAS c",
+          "source_flux": 1.7315890167445254,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 13.219173605081746
+        },
+        "ATLAS c 02a": {
+          "n": 81,
+          "band": "ATLAS c",
+          "source_flux": 1.141899198629783,
+          "blend_flux": 0.6883272189688985,
+          "source_fraction": 0.623911439398844,
+          "flux_unit": "mJy",
+          "chi2": 155.43386731578352
+        },
+        "ATLAS c 03a": {
+          "n": 11,
+          "band": "ATLAS c",
+          "source_flux": 1.8224272633527545,
+          "blend_flux": 0.0,
+          "source_fraction": 1.0,
+          "flux_unit": "mJy",
+          "chi2": 10.713144988248061
+        },
+        "ATLAS c 04a": {
+          "n": 49,
+          "band": "ATLAS c",
+          "source_flux": 1.149377071838434,
+          "blend_flux": 0.7044613938558091,
+          "source_fraction": 0.619998502085242,
+          "flux_unit": "mJy",
+          "chi2": 36.586257030915874
+        },
+        "ATLAS o 01a": {
+          "n": 88,
+          "band": "ATLAS o",
+          "source_flux": 1.629022377385505,
+          "blend_flux": 0.9786043801204292,
+          "source_fraction": 0.6247145503843442,
+          "flux_unit": "mJy",
+          "chi2": 97.12390322574475
+        },
+        "ATLAS o 02a": {
+          "n": 131,
+          "band": "ATLAS o",
+          "source_flux": 1.6709177841933065,
+          "blend_flux": 1.0067371148967013,
+          "source_fraction": 0.6240228286181174,
+          "flux_unit": "mJy",
+          "chi2": 164.08484215976304
+        },
+        "ATLAS o 03a": {
+          "n": 147,
+          "band": "ATLAS o",
+          "source_flux": 1.6868317406002027,
+          "blend_flux": 0.9865209500686927,
+          "source_fraction": 0.6309798727597529,
+          "flux_unit": "mJy",
+          "chi2": 214.7157755445882
+        },
+        "ATLAS o 04a": {
+          "n": 121,
+          "band": "ATLAS o",
+          "source_flux": 1.9137275915545264,
+          "blend_flux": 0.9768080999709263,
+          "source_fraction": 0.6620667570946253,
+          "flux_unit": "mJy",
+          "chi2": 209.57272248472407
+        },
+        "NMW": {
+          "n": 16,
+          "band": "NMW",
+          "source_flux": 0.41271024076375606,
+          "blend_flux": 2.720051581156528,
+          "source_fraction": 0.1317400633128176,
+          "flux_unit": "relative (mag 16 = 1)",
+          "chi2": 12.782768411788197
+        }
+      },
+      "dof_nominal": 1385,
+      "reduced_chi2": 1.2239230196636026,
+      "Amax_PSPL": 10.256107315920401,
+      "error_scales": {
+        "ASAS-SN g bA": 1.0742915598419733,
+        "ASAS-SN g bE": 1.4930730532765324,
+        "ASAS-SN g bF": 1.2104870445166382,
+        "ASAS-SN g bi": 1.5124212530976657,
+        "ASAS-SN g bj": 1.2627194411015845,
+        "ASAS-SN g bm": 1.828961184442246,
+        "ASAS-SN g bn": 1.0544888803607801,
+        "ASAS-SN g bq": 1.9016100644980116,
+        "ASAS-SN g br": 1.661650319318173,
+        "ATLAS c 01a": 1.1955514604629647,
+        "ATLAS c 02a": 1.3263583192497599,
+        "ATLAS c 03a": 1.0,
+        "ATLAS c 04a": 1.5164558370439152,
+        "ATLAS o 01a": 1.0,
+        "ATLAS o 02a": 1.1635132374555623,
+        "ATLAS o 03a": 1.2138531761430877,
+        "ATLAS o 04a": 4.425507828504054,
+        "NMW": 1.0
+      },
+      "clipped_count": 12,
+      "atlas_start": 60900.0,
+      "atlas_floor": 0.01
+    }
+  }
+}

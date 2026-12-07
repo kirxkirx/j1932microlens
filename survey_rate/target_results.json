@@ -1,0 +1,119 @@
+{
+  "days": 349.0,
+  "draws_per_replicate": 131072,
+  "seeds": 1,
+  "target_only": true,
+  "pair_efficiency_at_14": 0.9,
+  "pair_efficiency_at_13": 0.95,
+  "bright_baseline": 14.5846320171308,
+  "bright_peak": 12.5,
+  "disc_baseline": 15.609354242079137,
+  "disc_peak": 13.524722224948334,
+  "bright_days_above_13": 7.725444785685276,
+  "disc_days_above_14": 7.4174830172362025,
+  "native_days_above_14": 3.6772472293807974,
+  "efficiencies": {
+    "bright": {
+      "mean_detection_probability": 0.7277820004345246,
+      "full_sky_years": 0.6954029244398332,
+      "replicate_min": 0.7277820004345246,
+      "replicate_max": 0.7277820004345246
+    },
+    "bright_depth": {
+      "mean_detection_probability": 0.7277820004345246,
+      "full_sky_years": 0.6954029244398332,
+      "replicate_min": 0.7277820004345246,
+      "replicate_max": 0.7277820004345246
+    },
+    "disc13": {
+      "mean_detection_probability": 0.0,
+      "full_sky_years": 0.0,
+      "replicate_min": 0.0,
+      "replicate_max": 0.0
+    },
+    "impact_population13": {
+      "mean_detection_probability": 0.3612268678825068,
+      "full_sky_years": 0.3451558573333193,
+      "replicate_min": 0.3612268678825068,
+      "replicate_max": 0.3612268678825068
+    },
+    "disc14": {
+      "mean_detection_probability": 0.7257876686973468,
+      "full_sky_years": 0.6934973206717975,
+      "replicate_min": 0.7257876686973468,
+      "replicate_max": 0.7257876686973468
+    },
+    "disc14_depth": {
+      "mean_detection_probability": 0.7121744056970333,
+      "full_sky_years": 0.6804897127673227,
+      "replicate_min": 0.7121744056970333,
+      "replicate_max": 0.7121744056970333
+    },
+    "native14_depth": {
+      "mean_detection_probability": 0.5846804362175897,
+      "full_sky_years": 0.5586679595891548,
+      "replicate_min": 0.5846804362175897,
+      "replicate_max": 0.5846804362175897
+    },
+    "disc14_depth_geometric": {
+      "mean_detection_probability": 0.7130584716796875,
+      "full_sky_years": 0.6813344465878465,
+      "replicate_min": 0.7130584716796875,
+      "replicate_max": 0.7130584716796875
+    },
+    "disc14_depth_once_per_event": {
+      "mean_detection_probability": 0.6417526245117188,
+      "full_sky_years": 0.6132010019290618,
+      "replicate_min": 0.6417526245117188,
+      "replicate_max": 0.6417526245117188
+    },
+    "bright_geometric": {
+      "mean_detection_probability": 0.7279510498046875,
+      "full_sky_years": 0.6955644527907897,
+      "replicate_min": 0.7279510498046875,
+      "replicate_max": 0.7279510498046875
+    },
+    "disc14_geometric": {
+      "mean_detection_probability": 0.7261962890625,
+      "full_sky_years": 0.6938877614861396,
+      "replicate_min": 0.7261962890625,
+      "replicate_max": 0.7261962890625
+    },
+    "boo_fixed": {
+      "mean_detection_probability": 0.7602932927230399,
+      "full_sky_years": 0.7264677868866282,
+      "replicate_min": 0.7602932927230399,
+      "replicate_max": 0.7602932927230399
+    },
+    "vul_fixed": {
+      "mean_detection_probability": 0.7505609108579305,
+      "full_sky_years": 0.7171683994234572,
+      "replicate_min": 0.7505609108579305,
+      "replicate_max": 0.7505609108579305
+    },
+    "boo_depth": {
+      "mean_detection_probability": 0.7163040170950591,
+      "full_sky_years": 0.6844355974433282,
+      "replicate_min": 0.7163040170950591,
+      "replicate_max": 0.7163040170950591
+    },
+    "vul_depth": {
+      "mean_detection_probability": 0.749030970241102,
+      "full_sky_years": 0.7157065259798621,
+      "replicate_min": 0.749030970241102,
+      "replicate_max": 0.749030970241102
+    },
+    "boo_ref": {
+      "mean_detection_probability": 0.6969489415508474,
+      "full_sky_years": 0.6659416306673395,
+      "replicate_min": 0.6969489415508474,
+      "replicate_max": 0.6969489415508474
+    },
+    "vul_ref": {
+      "mean_detection_probability": 0.7225973634235618,
+      "full_sky_years": 0.6904489523198442,
+      "replicate_min": 0.7225973634235618,
+      "replicate_max": 0.7225973634235618
+    }
+  }
+}

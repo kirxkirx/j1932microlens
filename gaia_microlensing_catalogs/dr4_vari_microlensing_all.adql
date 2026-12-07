@@ -1,0 +1,1 @@
+SELECT * FROM gaiadr4.vari_microlensing ORDER BY paczynski0_g0 ASC, source_id ASC

@@ -1,0 +1,5 @@
+healpix_level,healpix_id,a0_median,a0_uncertainty,a0_mean,num_tracers_used,optimum_hpx_flag,status
+7,192461,0.3479,0.0055,0.3443,277,false,0
+9,3079381,0.3402,0.0187,0.3355,17,true,0
+6,48115,0.3259,0.0033,0.3143,1252,false,0
+8,769845,0.3402,0.0119,0.3333,59,false,0

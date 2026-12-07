@@ -1,0 +1,11 @@
+SELECT g.source_id, g.ra, g.dec, g.l, g.b, g.phot_g_mean_mag, g.bp_rp,
+       g.parallax, g.parallax_error, g.tentative_parallax_bias, g.ruwe,
+       g.astrometric_params, g.unreliable_astrometry, g.astrometry_origin,
+       x.logg_gspphot, x.logg_gspphot_lower, x.logg_gspphot_upper,
+       x.distance_gspphot, x.distance_gspphot_lower, x.distance_gspphot_upper,
+       x.ag_gspphot, x.ebpminrp_gspphot
+FROM gaiadr4.gaia_source AS g
+LEFT OUTER JOIN gaiadr4.ap_xp AS x ON x.source_id = g.source_id
+WHERE 1=CONTAINS(POINT(g.ra,g.dec), CIRCLE(293.18203794792,-22.65921630953,1.0))
+  AND g.phot_g_mean_mag BETWEEN 15.2 AND 16.8
+  AND g.bp_rp BETWEEN 0.7 AND 1.5

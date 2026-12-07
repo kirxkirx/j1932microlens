@@ -1,0 +1,7 @@
+# Versions used for the outputs stored in this repository (Python 3.14.10).
+MulensModel==3.11.0
+VBMicrolensing==5.5
+numpy==2.5.4
+scipy==1.18.1
+astropy==8.0.0
+matplotlib==3.11.2

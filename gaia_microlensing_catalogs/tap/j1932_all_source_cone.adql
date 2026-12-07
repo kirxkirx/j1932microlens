@@ -1,0 +1,5 @@
+SELECT source_id, ra, dec, l, b, ref_epoch, pmra, pmdec, raw_g_mean_mag, in_gaia_source,
+    3600. * DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 293.1820345612788, -22.65922332755764)) AS sep_arcsec
+FROM gaiadr4.all_source_astrometry
+WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 293.1820345612788, -22.65922332755764, 0.00555555555556))
+ORDER BY sep_arcsec

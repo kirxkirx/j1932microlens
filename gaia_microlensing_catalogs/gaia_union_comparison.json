@@ -1,0 +1,1267 @@
+{
+  "methods": {
+    "baseline": "Published Level 0 Paczynski baseline G in each release. TAP precision is used for DR3; Table D.1 Gmag is also retained.",
+    "latitude": "DR3 Table D.1 and DR4 all_source_astrometry l and b; J1932 transformed from its DR4 ICRS coordinates with Astropy.",
+    "crossmatch": "Match exact IDs and sky positions within 1 arcsec after DR4 propagation to J2016.0. Confirm changed IDs with probable matches in dr3_neighbourhood.",
+    "union": "Use DR4 values for shared events.",
+    "observed_peak": "Minimum magnitude of the selected G FoV time series in vari_summary.",
+    "model_peak": "Screen Level 1, then Level 0 if Level 1 fails. Require a physical source fraction, positive tE, abs(u0) >= 0.01, 0 < sigma(u0) < abs(u0), tmax within the release date range, and a fitted peak no more than 1.0 mag brighter than the selected minimum.",
+    "position_propagation": "Spherical tangent motion with catalogue pmra and pmdec, omitting annual parallax and radial perspective acceleration.",
+    "proper_motion_difference": "Formal component errors assume independent releases. The joint distance includes the two within-release covariances."
+  },
+  "catalogue_sizes": {
+    "N_DR3": 363,
+    "N_DR4": 1360,
+    "N_both": 246,
+    "N_union": 1477,
+    "N_DR3_only": 117,
+    "N_DR4_only": 1114
+  },
+  "baseline_and_latitude_counts": {
+    "DR3": {
+      "total": 363,
+      "latitude_at_least_J1932": 4,
+      "latitude_at_least_18p83": 4,
+      "brightness_thresholds": {
+        "15.486": {
+          "brighter": 12,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 12
+        },
+        "15.466": {
+          "brighter": 12,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 12
+        },
+        "15.486368": {
+          "brighter": 12,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 12
+        },
+        "15.465633": {
+          "brighter": 12,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 12
+        }
+      }
+    },
+    "DR4": {
+      "total": 1360,
+      "latitude_at_least_J1932": 9,
+      "latitude_at_least_18p83": 9,
+      "brightness_thresholds": {
+        "15.486": {
+          "brighter": 48,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 48
+        },
+        "15.466": {
+          "brighter": 47,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 47
+        },
+        "15.486368": {
+          "brighter": 48,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 48
+        },
+        "15.465633": {
+          "brighter": 47,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 47
+        }
+      }
+    },
+    "union": {
+      "total": 1477,
+      "latitude_at_least_J1932": 12,
+      "latitude_at_least_18p83": 12,
+      "brightness_thresholds": {
+        "15.486": {
+          "brighter": 49,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 49
+        },
+        "15.466": {
+          "brighter": 48,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 48
+        },
+        "15.486368": {
+          "brighter": 49,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 49
+        },
+        "15.465633": {
+          "brighter": 48,
+          "both_brighter_and_high_latitude": 0,
+          "brighter_using_tabled1_where_selected": 48
+        }
+      }
+    }
+  },
+  "union_percent_brighter_than_DR4_target": 3.3175355450236967,
+  "union_percent_at_least_target_latitude": 0.8124576844955992,
+  "high_latitude_brightest_minus_target_G": 0.8472419999999996,
+  "baseline_checks": {
+    "max_abs_tabled1_Gmag_minus_tap_L0_G": 0.004966999999997057,
+    "DR3_tabled1_Gmag_equals_rounded_L0_n": 363,
+    "max_abs_DR4_L0_G_minus_ancillary_baseline_G": 1.0000000010279564e-06,
+    "DR4_events_with_all_source_astrometry": 1360,
+    "DR4_events_with_vari_summary": 1360,
+    "DR4_events_with_epoch_photometry_flag": 1360,
+    "DR4_events_outside_gaia_source": [
+      "1821196872314044032"
+    ]
+  },
+  "crossmatch": {
+    "same_source_id": 240,
+    "changed_source_id": 6,
+    "position_pairs_within_1_arcsec": 246,
+    "matches_using_tabled1_positions": 246,
+    "closest_unmatched_DR3_to_any_DR4_event_arcsec": 72.32626152498753,
+    "max_same_id_sep_arcsec_J2016": 0.005657916638646051,
+    "max_tabled1_to_dr3_tap_position_sep_arcsec": 0.22878735522378751,
+    "changed_ids": [
+      {
+        "dr3_source_id": "4041998223399082752",
+        "dr4_source_id": "4041998227850313984",
+        "match_method": "position",
+        "sep_arcsec_J2016": 5.539243061058113e-05,
+        "sep_arcsec_tabled1_J2016": 0.10608882872786604,
+        "sep_arcsec_unpropagated": 0.009870615631973745,
+        "neighbourhood_sep_mas": 0.05539243,
+        "neighbourhood_probable_match": true,
+        "neighbourhood_proper_motion_propagation": true
+      },
+      {
+        "dr3_source_id": "4050176120351393792",
+        "dr4_source_id": "4050176120470202368",
+        "match_method": "position",
+        "sep_arcsec_J2016": 0.00029546052984775296,
+        "sep_arcsec_tabled1_J2016": 0.07636744421707355,
+        "sep_arcsec_unpropagated": 0.007295997935969739,
+        "neighbourhood_sep_mas": 0.69165814,
+        "neighbourhood_probable_match": true,
+        "neighbourhood_proper_motion_propagation": true
+      },
+      {
+        "dr3_source_id": "4056324516377709184",
+        "dr4_source_id": "4056324520874576128",
+        "match_method": "position",
+        "sep_arcsec_J2016": 4.8754398499867464e-05,
+        "sep_arcsec_tabled1_J2016": 0.12690931358809215,
+        "sep_arcsec_unpropagated": 0.012739736471062755,
+        "neighbourhood_sep_mas": 0.048754245,
+        "neighbourhood_probable_match": true,
+        "neighbourhood_proper_motion_propagation": true
+      },
+      {
+        "dr3_source_id": "4063951867199966336",
+        "dr4_source_id": "4063951867235401472",
+        "match_method": "position",
+        "sep_arcsec_J2016": 0.00023435521382786695,
+        "sep_arcsec_tabled1_J2016": 0.10122788502880975,
+        "sep_arcsec_unpropagated": 0.011021305878360255,
+        "neighbourhood_sep_mas": 0.23435521,
+        "neighbourhood_probable_match": true,
+        "neighbourhood_proper_motion_propagation": true
+      },
+      {
+        "dr3_source_id": "4065541653676268544",
+        "dr4_source_id": "4065541658005304960",
+        "match_method": "position",
+        "sep_arcsec_J2016": 0.00932404750380922,
+        "sep_arcsec_tabled1_J2016": 0.14217030964707306,
+        "sep_arcsec_unpropagated": 0.015570921237798107,
+        "neighbourhood_sep_mas": 9.324047,
+        "neighbourhood_probable_match": true,
+        "neighbourhood_proper_motion_propagation": true
+      },
+      {
+        "dr3_source_id": "4068560848199951360",
+        "dr4_source_id": "4068560848274816896",
+        "match_method": "position",
+        "sep_arcsec_J2016": 0.002100916152335314,
+        "sep_arcsec_tabled1_J2016": 0.045125350009247056,
+        "sep_arcsec_unpropagated": 0.0028588261524533066,
+        "neighbourhood_sep_mas": 2.1009161,
+        "neighbourhood_probable_match": true,
+        "neighbourhood_proper_motion_propagation": true
+      }
+    ]
+  },
+  "closest_union_baselines_to_J1932": [
+    {
+      "name": "GaiaDR4-ULENS-0048",
+      "source_id": "5835210158327850624",
+      "G": 15.4796295
+    },
+    {
+      "name": "GaiaDR4-ULENS-0049",
+      "source_id": "5305778988625143296",
+      "G": 15.487524
+    }
+  ],
+  "max_abs_b_among_union_baselines_brighter_than_J1932": 12.989450899532777,
+  "high_latitude_events": [
+    {
+      "name": "GaiaDR3-ULENS-032",
+      "membership": "DR3 only",
+      "dr3_source_id": "3292310414861319936",
+      "dr4_source_id": null,
+      "l": 189.7124147,
+      "b": -23.144329,
+      "baseline_G": 16.33361,
+      "Gmag_tabled1": 16.33,
+      "G_observed_min": 16.067734,
+      "separation_LMC_deg": 78.27425520243591,
+      "separation_SMC_deg": 89.05753420101674
+    },
+    {
+      "name": "GaiaDR3-ULENS-036",
+      "membership": "DR3 only",
+      "dr3_source_id": "1899263645288575232",
+      "dr4_source_id": null,
+      "l": 88.7843066,
+      "b": -19.1293885,
+      "baseline_G": 16.471712,
+      "Gmag_tabled1": 16.47,
+      "G_observed_min": 16.209095,
+      "separation_LMC_deg": 126.79483558342648,
+      "separation_SMC_deg": 109.36571457760807
+    },
+    {
+      "name": "GaiaDR4-ULENS-0220",
+      "membership": "DR4 only",
+      "dr3_source_id": null,
+      "dr4_source_id": "4658033972597166208",
+      "l": 280.0160126282691,
+      "b": -32.112138726994274,
+      "baseline_G": 16.83151,
+      "Gmag_tabled1": null,
+      "G_observed_min": 15.727442,
+      "separation_LMC_deg": 0.8669852913186361,
+      "separation_SMC_deg": 21.540255226445513
+    },
+    {
+      "name": "GaiaDR4-ULENS-0427",
+      "membership": "DR4 only",
+      "dr3_source_id": null,
+      "dr4_source_id": "6414357429776635136",
+      "l": 317.97213121240384,
+      "b": -23.819071186939915,
+      "baseline_G": 17.59186,
+      "Gmag_tabled1": null,
+      "G_observed_min": 17.451183,
+      "separation_LMC_deg": 34.03127849454442,
+      "separation_SMC_deg": 23.940514760990716
+    },
+    {
+      "name": "GaiaDR3-ULENS-137",
+      "membership": "DR3 only",
+      "dr3_source_id": "3012224323198211968",
+      "dr4_source_id": null,
+      "l": 213.64179,
+      "b": -19.4698544,
+      "baseline_G": 17.998867,
+      "Gmag_tabled1": 18.0,
+      "G_observed_min": 17.40268,
+      "separation_LMC_deg": 60.493552357090316,
+      "separation_SMC_deg": 75.9538876887874
+    },
+    {
+      "name": "GaiaDR4-ULENS-0601",
+      "membership": "DR3+DR4",
+      "dr3_source_id": "6661635838220317952",
+      "dr4_source_id": "6661635838220317952",
+      "l": 349.52173284367154,
+      "b": -23.559234388346905,
+      "baseline_G": 18.008598,
+      "Gmag_tabled1": 17.99,
+      "G_observed_min": 17.169607,
+      "separation_LMC_deg": 60.51198954373511,
+      "separation_SMC_deg": 43.20606875602371
+    },
+    {
+      "name": "GaiaDR4-ULENS-0633",
+      "membership": "DR4 only",
+      "dr3_source_id": null,
+      "dr4_source_id": "6711950559752550912",
+      "l": 352.2827276877052,
+      "b": -19.582037790266334,
+      "baseline_G": 18.084356,
+      "Gmag_tabled1": null,
+      "G_observed_min": 17.58672,
+      "separation_LMC_deg": 64.59999097460457,
+      "separation_SMC_deg": 47.76640152329053
+    },
+    {
+      "name": "GaiaDR4-ULENS-0995",
+      "membership": "DR4 only",
+      "dr3_source_id": null,
+      "dr4_source_id": "1306117112540115584",
+      "l": 45.249762921757004,
+      "b": 36.573369392683134,
+      "baseline_G": 18.829254,
+      "Gmag_tabled1": null,
+      "G_observed_min": 18.127583,
+      "separation_LMC_deg": 135.0919539226343,
+      "separation_SMC_deg": 122.68790119142227
+    },
+    {
+      "name": "GaiaDR4-ULENS-0996",
+      "membership": "DR4 only",
+      "dr3_source_id": null,
+      "dr4_source_id": "5281198478449037312",
+      "l": 278.034641343187,
+      "b": -21.906274495504924,
+      "baseline_G": 18.830479,
+      "Gmag_tabled1": null,
+      "G_observed_min": 18.133043,
+      "separation_LMC_deg": 11.193356117169166,
+      "separation_SMC_deg": 30.286003150696406
+    },
+    {
+      "name": "GaiaDR4-ULENS-1026",
+      "membership": "DR4 only",
+      "dr3_source_id": null,
+      "dr4_source_id": "6224326670493665152",
+      "l": 333.2775739414892,
+      "b": 26.497479677486023,
+      "baseline_G": 18.892078,
+      "Gmag_tabled1": null,
+      "G_observed_min": 17.736029,
+      "separation_LMC_deg": 77.76016872023786,
+      "separation_SMC_deg": 76.08942549316063
+    },
+    {
+      "name": "GaiaDR4-ULENS-1042",
+      "membership": "DR4 only",
+      "dr3_source_id": null,
+      "dr4_source_id": "2257141314192175360",
+      "l": 97.09684367452645,
+      "b": 26.1840196404327,
+      "baseline_G": 18.912214,
+      "Gmag_tabled1": null,
+      "G_observed_min": 18.245996,
+      "separation_LMC_deg": 172.6813157167893,
+      "separation_SMC_deg": 152.48382912217863
+    },
+    {
+      "name": "GaiaDR4-ULENS-1106",
+      "membership": "DR4 only",
+      "dr3_source_id": null,
+      "dr4_source_id": "4651390761991393536",
+      "l": 284.1433726919154,
+      "b": -33.21848676477639,
+      "baseline_G": 19.137432,
+      "Gmag_tabled1": null,
+      "G_observed_min": 18.348503,
+      "separation_LMC_deg": 3.096162298440541,
+      "separation_SMC_deg": 18.214572186556783
+    }
+  ],
+  "j1932": {
+    "DR3": {
+      "ref_epoch": 2016.0,
+      "ra": 293.18203794791884,
+      "ra_error": 0.4441718,
+      "dec": -22.659216309532756,
+      "dec_error": 0.44257012,
+      "l": 16.51659061745863,
+      "b": -18.83442472875383,
+      "phot_g_mean_mag": 15.465633,
+      "bp_rp": 1.0929203,
+      "parallax": -0.8467152119459849,
+      "parallax_error": 0.47079286,
+      "pmra": -7.777460357025449,
+      "pmra_error": 0.5155525,
+      "pmdec": -16.16831040294952,
+      "pmdec_error": 0.47953904,
+      "pmra_pmdec_corr": 0.4294359,
+      "ruwe": 12.83263,
+      "radial_velocity": null,
+      "radial_velocity_error": null,
+      "source_id": "6771631226280730240",
+      "phot_variable_flag": "NOT_AVAILABLE",
+      "non_single_star": 0,
+      "visibility_periods_used": 16
+    },
+    "DR4": {
+      "ref_epoch": 2017.5,
+      "ra": 293.1820345612788,
+      "ra_error": 0.18956095,
+      "dec": -22.65922332755764,
+      "dec_error": 0.158417,
+      "l": 16.516582503934874,
+      "b": -18.834424502139814,
+      "phot_g_mean_mag": 15.486368,
+      "bp_rp": 1.1047297,
+      "parallax": 0.061993001913532846,
+      "parallax_error": 0.2092366,
+      "pmra": -4.2347571442235505,
+      "pmra_error": 0.13189662,
+      "pmdec": -13.092964518303473,
+      "pmdec_error": 0.095973335,
+      "pmra_pmdec_corr": 0.63743216,
+      "ruwe": 7.0618434,
+      "radial_velocity": -27.912064,
+      "radial_velocity_error": 9.177585,
+      "source_id": "6771631226280730240",
+      "phot_variable_flag": "VARIABLE",
+      "non_single_star": 0,
+      "visibility_periods_used": 30,
+      "tentative_parallax_bias": -0.05108113564339316,
+      "astrometric_params": 95.0,
+      "astrometric_excess_noise": 2.173264,
+      "phot_variable_score": 0.987519,
+      "has_epoch_astrometry": true,
+      "has_epoch_photometry": true,
+      "phot_variable_best_class": null,
+      "sea_env_flag": 0,
+      "parallax_minus_tentative_bias_mas": 0.113074137556926
+    },
+    "position": {
+      "l_astropy_deg": 16.516589328858352,
+      "b_astropy_deg": -18.834426981857707,
+      "soar_ra_deg": 293.182025,
+      "soar_dec_deg": -22.65924722222222,
+      "epoch_jyear": 2026.3104,
+      "ra_deg": 293.18202333054154,
+      "dec_deg": -22.65925537040575,
+      "separation_from_SOAR_arcsec": 0.029853168678238427,
+      "offset_east_from_SOAR_mas": -5.546148559786524,
+      "offset_north_from_SOAR_mas": -29.33346073426773
+    },
+    "proper_motion_difference": {
+      "DR4_minus_DR3_mas_per_year": [
+        3.5427032128018983,
+        3.0753458846460457
+      ],
+      "delta_norm_mas_per_year": 4.691321601021002,
+      "quadrature_errors_mas_per_year": [
+        0.5321570244050852,
+        0.489048639620993
+      ],
+      "component_formal_sigma": [
+        6.65725161997513,
+        6.288425394720253
+      ],
+      "formal_joint_mahalanobis": 7.639031767020293,
+      "summed_within_release_covariance": [
+        [
+          0.28319109862367436,
+          0.11423735811894599
+        ],
+        [
+          0.11423735811894599,
+          0.23916857191514385
+        ]
+      ]
+    },
+    "cone": {
+      "gaia_source": {
+        "other_entries_in_query": 50,
+        "nearest": {
+          "source_id": "6771631221984541824",
+          "separation_arcsec": 13.822862190427358,
+          "in_gaia_source": true,
+          "ra": 293.1793081466298,
+          "dec": -22.656322821329542,
+          "ref_epoch": 2017.5,
+          "raw_g_mean_mag": null,
+          "phot_g_mean_mag": 20.76098,
+          "astrometric_params": null,
+          "visibility_periods_used": null
+        },
+        "other_entries_within_13p8_arcsec": []
+      },
+      "all_source_astrometry": {
+        "other_entries_in_query": 8,
+        "nearest": {
+          "source_id": "6771631226283156608",
+          "separation_arcsec": 5.738954493841382,
+          "in_gaia_source": false,
+          "ra": 293.182065835407,
+          "dec": -22.660817220326894,
+          "ref_epoch": 2017.5,
+          "raw_g_mean_mag": 22.16,
+          "phot_g_mean_mag": null,
+          "astrometric_params": 3.0,
+          "visibility_periods_used": 1.0
+        },
+        "other_entries_within_13p8_arcsec": [
+          {
+            "source_id": "6771631226283156608",
+            "separation_arcsec": 5.738954493841382,
+            "in_gaia_source": false,
+            "ra": 293.182065835407,
+            "dec": -22.660817220326894,
+            "ref_epoch": 2017.5,
+            "raw_g_mean_mag": 22.16,
+            "phot_g_mean_mag": null,
+            "astrometric_params": 3.0,
+            "visibility_periods_used": 1.0
+          },
+          {
+            "source_id": "6771631226278690304",
+            "separation_arcsec": 13.210234950215584,
+            "in_gaia_source": false,
+            "ra": 293.17865448649775,
+            "dec": -22.661156248722477,
+            "ref_epoch": 2017.5,
+            "raw_g_mean_mag": 21.91,
+            "phot_g_mean_mag": null,
+            "astrometric_params": 3.0,
+            "visibility_periods_used": 3.0
+          },
+          {
+            "source_id": "6771631226283072512",
+            "separation_arcsec": 13.277189570252775,
+            "in_gaia_source": false,
+            "ra": 293.1817849099161,
+            "dec": -22.662904233428872,
+            "ref_epoch": 2017.5,
+            "raw_g_mean_mag": 20.59,
+            "phot_g_mean_mag": null,
+            "astrometric_params": 3.0,
+            "visibility_periods_used": 1.0
+          }
+        ]
+      },
+      "approx_neighbour_flux_relative_to_J1932_DR4_G": 0.013925236590331383
+    },
+    "abs_b_deg": 18.834426981857707,
+    "DR4_epoch_photometry": {
+      "n_finite_G_epochs": 82,
+      "first_G_epoch_iso_tcb": "2014-09-16T05:05:13.173",
+      "last_G_epoch_iso_tcb": "2019-11-29T08:08:53.250",
+      "brightest_G": 15.461505,
+      "median_G": 15.488390500000001,
+      "faintest_G": 16.675297
+    },
+    "peak": {
+      "source_fraction_c02a": 0.6305270042617348,
+      "source_fraction_o02a": 0.6312807425216034,
+      "pivot_angstrom": {
+        "ATLAS c": 5287.7230950733,
+        "ATLAS o": 6750.1519554162,
+        "Gaia DR3 G": 6217.590403249,
+        "Gaia DR4 G": 6213.7
+      },
+      "Amax_used": 10.17,
+      "Amax_fit": 10.167046800907798,
+      "DR3_source_fraction_G_proxy": 0.6310062594144324,
+      "DR3_brightening_G_mag": 2.07908701967398,
+      "DR4_source_fraction_G_proxy": 0.6310042542941462,
+      "DR4_brightening_G_mag": 2.0790840779639113,
+      "DR3_peak_G": 13.38654598032602,
+      "DR4_peak_G": 13.40728392203609,
+      "peak_G_using_15p486": 13.40691592203609,
+      "peak_G_using_15p466": 13.38691298032602,
+      "DR4_peak_G_using_exact_Amax_fit": 13.407582099856974
+    }
+  },
+  "peaks": {
+    "DR3": {
+      "J1932_peak_G": 13.40728392203609,
+      "observed_brighter": [
+        {
+          "name": "GaiaDR3-ULENS-003",
+          "source_id": "4084984459435880064",
+          "release": "DR3",
+          "b": -10.640467,
+          "baseline_G": 14.157647,
+          "G_observed_min": 11.143565,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-001",
+          "source_id": "6059400613544951552",
+          "release": "DR3",
+          "b": 3.558685,
+          "baseline_G": 13.579668,
+          "G_observed_min": 12.78288,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-023",
+          "source_id": "6059816980526317568",
+          "release": "DR3",
+          "b": 3.9710873,
+          "baseline_G": 16.110826,
+          "G_observed_min": 12.840819,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-005",
+          "source_id": "4046189531753775872",
+          "release": "DR3",
+          "b": -8.4309626,
+          "baseline_G": 14.397143,
+          "G_observed_min": 13.028234,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-020",
+          "source_id": "4067907184112930944",
+          "release": "DR3",
+          "b": 2.320506,
+          "baseline_G": 16.031002,
+          "G_observed_min": 13.105744,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-002",
+          "source_id": "4135677580466393216",
+          "release": "DR3",
+          "b": 12.989482,
+          "baseline_G": 13.641426,
+          "G_observed_min": 13.196753,
+          "membership": "DR3"
+        }
+      ],
+      "model_only_brighter": [
+        {
+          "name": "GaiaDR3-ULENS-009",
+          "source_id": "4103350800428736384",
+          "release": "DR3",
+          "b": -4.3444691,
+          "baseline_G": 15.080924,
+          "G_observed_min": 14.004719,
+          "membership": "DR3",
+          "fitted_model": "L1",
+          "G_model_peak": 13.351529442449737,
+          "G_model_baseline": 15.08321,
+          "u0": 0.13022855173746276,
+          "u0_error": 0.012685837925597548,
+          "fs": 0.58386976,
+          "te": 58.685177,
+          "tmax": 2244.139668715652,
+          "chi2_dof": 0.90577525
+        },
+        {
+          "name": "GaiaDR3-ULENS-004",
+          "source_id": "4043236380953360512",
+          "release": "DR3",
+          "b": -3.6192437,
+          "baseline_G": 14.375865,
+          "G_observed_min": 13.471688,
+          "membership": "DR3",
+          "fitted_model": "L1",
+          "G_model_peak": 13.361546779540603,
+          "G_model_baseline": 14.376225,
+          "u0": 0.41804663599342784,
+          "u0_error": 0.004873468473800324,
+          "fs": 1.0,
+          "te": 71.04283,
+          "tmax": 2273.880132747814,
+          "chi2_dof": 0.54815555
+        }
+      ],
+      "n_observed_brighter": 6,
+      "n_model_only_brighter": 2,
+      "max_abs_b_observed_deg": 12.989482,
+      "max_abs_b_observed_or_model_deg": 12.989482,
+      "n_observed_brighter_either_release_minimum": 6,
+      "n_L0_abs_u0_below_cut": 39,
+      "n_L1_abs_u0_below_cut": 47
+    },
+    "DR4": {
+      "J1932_peak_G": 13.40728392203609,
+      "observed_brighter": [
+        {
+          "name": "GaiaDR4-ULENS-0018",
+          "source_id": "5860179620698137600",
+          "release": "DR4",
+          "b": -3.2776232943032695,
+          "baseline_G": 14.828707,
+          "G_observed_min": 10.515049,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0006",
+          "source_id": "4084984459435880064",
+          "release": "DR4",
+          "b": -10.640468261153675,
+          "baseline_G": 14.177637,
+          "G_observed_min": 11.162627,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0042",
+          "source_id": "4042478813054953728",
+          "release": "DR4",
+          "b": -4.706454379213763,
+          "baseline_G": 15.401257,
+          "G_observed_min": 12.424349,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0078",
+          "source_id": "4065780659901123072",
+          "release": "DR4",
+          "b": -2.4384622097276396,
+          "baseline_G": 15.808608,
+          "G_observed_min": 12.723502,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0001",
+          "source_id": "6059400613544951552",
+          "release": "DR4",
+          "b": 3.5586877903362097,
+          "baseline_G": 13.611488,
+          "G_observed_min": 12.8131695,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0091",
+          "source_id": "6059816980526317568",
+          "release": "DR4",
+          "b": 3.9710835060821887,
+          "baseline_G": 15.98696,
+          "G_observed_min": 12.856631,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0056",
+          "source_id": "5892248423489188352",
+          "release": "DR4",
+          "b": 4.074972563884397,
+          "baseline_G": 15.573247,
+          "G_observed_min": 12.925832,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0010",
+          "source_id": "4046189531753775872",
+          "release": "DR4",
+          "b": -8.430948395277571,
+          "baseline_G": 14.416471,
+          "G_observed_min": 13.0499325,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0013",
+          "source_id": "4052673351820500480",
+          "release": "DR4",
+          "b": -4.569802088120011,
+          "baseline_G": 14.575362,
+          "G_observed_min": 13.124646,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0097",
+          "source_id": "4067907184112930944",
+          "release": "DR4",
+          "b": 2.320508761643331,
+          "baseline_G": 16.058355,
+          "G_observed_min": 13.132667,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0002",
+          "source_id": "4135677580466393216",
+          "release": "DR4",
+          "b": 12.989450899532777,
+          "baseline_G": 13.676716,
+          "G_observed_min": 13.224515,
+          "membership": "DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0011",
+          "source_id": "4050302358026285312",
+          "release": "DR4",
+          "b": -4.0986088793668465,
+          "baseline_G": 14.515718,
+          "G_observed_min": 13.355047,
+          "membership": "DR4"
+        }
+      ],
+      "model_only_brighter": [
+        {
+          "name": "GaiaDR4-ULENS-0008",
+          "source_id": "5230425299224777088",
+          "release": "DR4",
+          "b": -11.93228652315054,
+          "baseline_G": 14.286231,
+          "G_observed_min": 13.6487665,
+          "membership": "DR4",
+          "fitted_model": "L1",
+          "G_model_peak": 13.063275548706637,
+          "G_model_baseline": 14.286231,
+          "u0": 0.33792486782429915,
+          "u0_error": 0.014747087432517902,
+          "fs": 1.0,
+          "te": 31.168932,
+          "tmax": 3354.078601700254,
+          "chi2_dof": 0.045710046
+        },
+        {
+          "name": "GaiaDR4-ULENS-0015",
+          "source_id": "4101936454863286528",
+          "release": "DR4",
+          "b": -5.951291973947815,
+          "baseline_G": 14.743001,
+          "G_observed_min": 13.511897,
+          "membership": "DR4",
+          "fitted_model": "L1",
+          "G_model_peak": 13.094092267935316,
+          "G_model_baseline": 14.743063,
+          "u0": 0.1557134319192933,
+          "u0_error": 0.004799516791945985,
+          "fs": 0.6507949,
+          "te": 62.089584,
+          "tmax": 2139.641810792964,
+          "chi2_dof": 0.024044834
+        },
+        {
+          "name": "GaiaDR4-ULENS-0009",
+          "source_id": "4043236380953360512",
+          "release": "DR4",
+          "b": -3.6192661074571157,
+          "baseline_G": 14.404901,
+          "G_observed_min": 13.4927845,
+          "membership": "DR4",
+          "fitted_model": "L1",
+          "G_model_peak": 13.377242421937108,
+          "G_model_baseline": 14.405121,
+          "u0": 0.41232743125991345,
+          "u0_error": 0.006039952606346377,
+          "fs": 0.9999996,
+          "te": 69.089455,
+          "tmax": 2273.5913523100317,
+          "chi2_dof": 0.25831106
+        }
+      ],
+      "n_observed_brighter": 12,
+      "n_model_only_brighter": 3,
+      "max_abs_b_observed_deg": 12.989450899532777,
+      "max_abs_b_observed_or_model_deg": 12.989450899532777,
+      "n_observed_brighter_either_release_minimum": 12,
+      "n_L0_abs_u0_below_cut": 76,
+      "n_L1_abs_u0_below_cut": 90
+    },
+    "union": {
+      "J1932_peak_G": 13.40728392203609,
+      "observed_brighter": [
+        {
+          "name": "GaiaDR4-ULENS-0018",
+          "source_id": "5860179620698137600",
+          "release": "DR4",
+          "b": -3.2776232943032695,
+          "baseline_G": 14.828707,
+          "G_observed_min": 10.515049,
+          "membership": "DR4 only"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0006",
+          "source_id": "4084984459435880064",
+          "release": "DR4",
+          "b": -10.640468261153675,
+          "baseline_G": 14.177637,
+          "G_observed_min": 11.162627,
+          "membership": "DR3+DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0042",
+          "source_id": "4042478813054953728",
+          "release": "DR4",
+          "b": -4.706454379213763,
+          "baseline_G": 15.401257,
+          "G_observed_min": 12.424349,
+          "membership": "DR4 only"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0078",
+          "source_id": "4065780659901123072",
+          "release": "DR4",
+          "b": -2.4384622097276396,
+          "baseline_G": 15.808608,
+          "G_observed_min": 12.723502,
+          "membership": "DR4 only"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0001",
+          "source_id": "6059400613544951552",
+          "release": "DR4",
+          "b": 3.5586877903362097,
+          "baseline_G": 13.611488,
+          "G_observed_min": 12.8131695,
+          "membership": "DR3+DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0091",
+          "source_id": "6059816980526317568",
+          "release": "DR4",
+          "b": 3.9710835060821887,
+          "baseline_G": 15.98696,
+          "G_observed_min": 12.856631,
+          "membership": "DR3+DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0056",
+          "source_id": "5892248423489188352",
+          "release": "DR4",
+          "b": 4.074972563884397,
+          "baseline_G": 15.573247,
+          "G_observed_min": 12.925832,
+          "membership": "DR4 only"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0010",
+          "source_id": "4046189531753775872",
+          "release": "DR4",
+          "b": -8.430948395277571,
+          "baseline_G": 14.416471,
+          "G_observed_min": 13.0499325,
+          "membership": "DR3+DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0013",
+          "source_id": "4052673351820500480",
+          "release": "DR4",
+          "b": -4.569802088120011,
+          "baseline_G": 14.575362,
+          "G_observed_min": 13.124646,
+          "membership": "DR4 only"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0097",
+          "source_id": "4067907184112930944",
+          "release": "DR4",
+          "b": 2.320508761643331,
+          "baseline_G": 16.058355,
+          "G_observed_min": 13.132667,
+          "membership": "DR3+DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0002",
+          "source_id": "4135677580466393216",
+          "release": "DR4",
+          "b": 12.989450899532777,
+          "baseline_G": 13.676716,
+          "G_observed_min": 13.224515,
+          "membership": "DR3+DR4"
+        },
+        {
+          "name": "GaiaDR4-ULENS-0011",
+          "source_id": "4050302358026285312",
+          "release": "DR4",
+          "b": -4.0986088793668465,
+          "baseline_G": 14.515718,
+          "G_observed_min": 13.355047,
+          "membership": "DR4 only"
+        }
+      ],
+      "model_only_brighter": [
+        {
+          "name": "GaiaDR4-ULENS-0008",
+          "source_id": "5230425299224777088",
+          "release": "DR4",
+          "b": -11.93228652315054,
+          "baseline_G": 14.286231,
+          "G_observed_min": 13.6487665,
+          "membership": "DR4 only",
+          "fitted_model": "L1",
+          "G_model_peak": 13.063275548706637,
+          "G_model_baseline": 14.286231,
+          "u0": 0.33792486782429915,
+          "u0_error": 0.014747087432517902,
+          "fs": 1.0,
+          "te": 31.168932,
+          "tmax": 3354.078601700254,
+          "chi2_dof": 0.045710046
+        },
+        {
+          "name": "GaiaDR4-ULENS-0015",
+          "source_id": "4101936454863286528",
+          "release": "DR4",
+          "b": -5.951291973947815,
+          "baseline_G": 14.743001,
+          "G_observed_min": 13.511897,
+          "membership": "DR4 only",
+          "fitted_model": "L1",
+          "G_model_peak": 13.094092267935316,
+          "G_model_baseline": 14.743063,
+          "u0": 0.1557134319192933,
+          "u0_error": 0.004799516791945985,
+          "fs": 0.6507949,
+          "te": 62.089584,
+          "tmax": 2139.641810792964,
+          "chi2_dof": 0.024044834
+        },
+        {
+          "name": "GaiaDR4-ULENS-0009",
+          "source_id": "4043236380953360512",
+          "release": "DR4",
+          "b": -3.6192661074571157,
+          "baseline_G": 14.404901,
+          "G_observed_min": 13.4927845,
+          "membership": "DR3+DR4",
+          "fitted_model": "L1",
+          "G_model_peak": 13.377242421937108,
+          "G_model_baseline": 14.405121,
+          "u0": 0.41232743125991345,
+          "u0_error": 0.006039952606346377,
+          "fs": 0.9999996,
+          "te": 69.089455,
+          "tmax": 2273.5913523100317,
+          "chi2_dof": 0.25831106
+        }
+      ],
+      "n_observed_brighter": 12,
+      "n_model_only_brighter": 3,
+      "max_abs_b_observed_deg": 12.989450899532777,
+      "max_abs_b_observed_or_model_deg": 12.989450899532777,
+      "n_observed_brighter_either_release_minimum": 12,
+      "n_L0_abs_u0_below_cut": 96,
+      "n_L1_abs_u0_below_cut": 114
+    },
+    "DR3_at_DR3_target_G": {
+      "J1932_peak_G": 13.38654598032602,
+      "observed_brighter": [
+        {
+          "name": "GaiaDR3-ULENS-003",
+          "source_id": "4084984459435880064",
+          "release": "DR3",
+          "b": -10.640467,
+          "baseline_G": 14.157647,
+          "G_observed_min": 11.143565,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-001",
+          "source_id": "6059400613544951552",
+          "release": "DR3",
+          "b": 3.558685,
+          "baseline_G": 13.579668,
+          "G_observed_min": 12.78288,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-023",
+          "source_id": "6059816980526317568",
+          "release": "DR3",
+          "b": 3.9710873,
+          "baseline_G": 16.110826,
+          "G_observed_min": 12.840819,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-005",
+          "source_id": "4046189531753775872",
+          "release": "DR3",
+          "b": -8.4309626,
+          "baseline_G": 14.397143,
+          "G_observed_min": 13.028234,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-020",
+          "source_id": "4067907184112930944",
+          "release": "DR3",
+          "b": 2.320506,
+          "baseline_G": 16.031002,
+          "G_observed_min": 13.105744,
+          "membership": "DR3"
+        },
+        {
+          "name": "GaiaDR3-ULENS-002",
+          "source_id": "4135677580466393216",
+          "release": "DR3",
+          "b": 12.989482,
+          "baseline_G": 13.641426,
+          "G_observed_min": 13.196753,
+          "membership": "DR3"
+        }
+      ],
+      "model_only_brighter": [
+        {
+          "name": "GaiaDR3-ULENS-009",
+          "source_id": "4103350800428736384",
+          "release": "DR3",
+          "b": -4.3444691,
+          "baseline_G": 15.080924,
+          "G_observed_min": 14.004719,
+          "membership": "DR3",
+          "fitted_model": "L1",
+          "G_model_peak": 13.351529442449737,
+          "G_model_baseline": 15.08321,
+          "u0": 0.13022855173746276,
+          "u0_error": 0.012685837925597548,
+          "fs": 0.58386976,
+          "te": 58.685177,
+          "tmax": 2244.139668715652,
+          "chi2_dof": 0.90577525
+        },
+        {
+          "name": "GaiaDR3-ULENS-004",
+          "source_id": "4043236380953360512",
+          "release": "DR3",
+          "b": -3.6192437,
+          "baseline_G": 14.375865,
+          "G_observed_min": 13.471688,
+          "membership": "DR3",
+          "fitted_model": "L1",
+          "G_model_peak": 13.361546779540603,
+          "G_model_baseline": 14.376225,
+          "u0": 0.41804663599342784,
+          "u0_error": 0.004873468473800324,
+          "fs": 1.0,
+          "te": 71.04283,
+          "tmax": 2273.880132747814,
+          "chi2_dof": 0.54815555
+        }
+      ],
+      "n_observed_brighter": 6,
+      "n_model_only_brighter": 2,
+      "max_abs_b_observed_deg": 12.989482,
+      "max_abs_b_observed_or_model_deg": 12.989482,
+      "n_observed_brighter_either_release_minimum": 6,
+      "n_L0_abs_u0_below_cut": 39,
+      "n_L1_abs_u0_below_cut": 47
+    },
+    "DR3_model_only_but_fainter_in_DR4": {
+      "4103350800428736384": {
+        "G_observed_min": 14.034811,
+        "models": {
+          "L0": {
+            "g0": 15.111504,
+            "u0": 0.32043580847984815,
+            "u0_error": 0.008840148036675488,
+            "te": 41.48663,
+            "tmax": 2248.082066413481,
+            "chi2_dof": 0.080846764,
+            "fs": 1.0,
+            "peak": 13.835258544091287,
+            "passes_screen": true
+          },
+          "L1": {
+            "g0": 15.111591,
+            "u0": 0.31980295320321045,
+            "u0_error": 0.009857207725074535,
+            "te": 41.519268,
+            "tmax": 2248.0862232209183,
+            "chi2_dof": 0.07933261,
+            "fs": 1.0,
+            "peak": 13.833354734740762,
+            "passes_screen": true
+          }
+        }
+      }
+    }
+  },
+  "peak_epoch_checks": {
+    "DR3 4103350800428736384": {
+      "selection": "variability_flag_g_reject=false",
+      "n_G_epochs": 26,
+      "brightest_DataLink_G": 14.004718611576418,
+      "brightest_DataLink_epoch": 2257.4969780646547,
+      "G_model_at_brightest_DataLink_epoch": 14.00492964616629,
+      "G_DataLink_minus_vari_summary": -3.8842358129898e-07,
+      "tmax_bracket_before_days": 116.41723946413504,
+      "tmax_bracket_after_days": 13.357309349002662,
+      "G_epochs_within_one_tE_of_tmax": 3
+    },
+    "DR3 4043236380953360512": {
+      "selection": "variability_flag_g_reject=false",
+      "n_G_epochs": 36,
+      "brightest_DataLink_G": 13.471687880746126,
+      "brightest_DataLink_epoch": 2258.4387883793056,
+      "G_model_at_brightest_DataLink_epoch": 13.474214598585203,
+      "G_DataLink_minus_vari_summary": -1.1925387433109336e-07,
+      "tmax_bracket_before_days": 15.367330203786423,
+      "tmax_bracket_after_days": 16.618529738982943,
+      "G_epochs_within_one_tE_of_tmax": 5
+    },
+    "DR4 5230425299224777088": {
+      "selection": "at least one g_rfov_ccd_used bit set",
+      "n_G_epochs": 91,
+      "brightest_DataLink_G": 13.6487665,
+      "brightest_DataLink_epoch": 3337.2778235064875,
+      "G_model_at_brightest_DataLink_epoch": 13.64743043028774,
+      "G_DataLink_minus_vari_summary": 0.0,
+      "tmax_bracket_before_days": 16.80077819376629,
+      "tmax_bracket_after_days": 16.86107495247643,
+      "G_epochs_within_one_tE_of_tmax": 3
+    },
+    "DR4 4101936454863286528": {
+      "selection": "at least one g_rfov_ccd_used bit set",
+      "n_G_epochs": 50,
+      "brightest_DataLink_G": 13.511897,
+      "brightest_DataLink_epoch": 2128.222094876605,
+      "G_model_at_brightest_DataLink_epoch": 13.511786466881448,
+      "G_DataLink_minus_vari_summary": 0.0,
+      "tmax_bracket_before_days": 11.41971591635911,
+      "tmax_bracket_after_days": 118.28023927167897,
+      "G_epochs_within_one_tE_of_tmax": 4
+    },
+    "DR4 4043236380953360512": {
+      "selection": "at least one g_rfov_ccd_used bit set",
+      "n_G_epochs": 73,
+      "brightest_DataLink_G": 13.4927845,
+      "brightest_DataLink_epoch": 2258.512802546187,
+      "G_model_at_brightest_DataLink_epoch": 13.493915771531293,
+      "G_DataLink_minus_vari_summary": 0.0,
+      "tmax_bracket_before_days": 15.078549763844876,
+      "tmax_bracket_after_days": 16.907296114570727,
+      "G_epochs_within_one_tE_of_tmax": 3
+    }
+  },
+  "peak_sensitivity": [
+    {
+      "J1932_peak_G": 13.37268,
+      "n_observed_brighter": 12,
+      "n_observed_brighter_using_either_release": 12,
+      "max_abs_b_observed_deg": 12.989450899532777,
+      "faintest_included_observed_G": 13.355047,
+      "brightest_excluded_observed_G": 13.4927845,
+      "n_screened_model_only_brighter": 2,
+      "screened_model_only_names": [
+        "GaiaDR4-ULENS-0008",
+        "GaiaDR4-ULENS-0015"
+      ]
+    },
+    {
+      "J1932_peak_G": 13.399961,
+      "n_observed_brighter": 12,
+      "n_observed_brighter_using_either_release": 12,
+      "max_abs_b_observed_deg": 12.989450899532777,
+      "faintest_included_observed_G": 13.355047,
+      "brightest_excluded_observed_G": 13.4927845,
+      "n_screened_model_only_brighter": 3,
+      "screened_model_only_names": [
+        "GaiaDR4-ULENS-0008",
+        "GaiaDR4-ULENS-0015",
+        "GaiaDR4-ULENS-0009"
+      ]
+    },
+    {
+      "J1932_peak_G": 13.43009,
+      "n_observed_brighter": 12,
+      "n_observed_brighter_using_either_release": 12,
+      "max_abs_b_observed_deg": 12.989450899532777,
+      "faintest_included_observed_G": 13.355047,
+      "brightest_excluded_observed_G": 13.4927845,
+      "n_screened_model_only_brighter": 3,
+      "screened_model_only_names": [
+        "GaiaDR4-ULENS-0008",
+        "GaiaDR4-ULENS-0015",
+        "GaiaDR4-ULENS-0009"
+      ]
+    }
+  ],
+  "citations": {
+    "gaia_dr3_microlensing": "2023A&A...674A..23W",
+    "gaia_dr4_microlensing": "2026arXiv261204044W",
+    "gaia_mission": "2016A&A...595A...1G",
+    "gaia_dr4_validation": "2026arXiv261202792F",
+    "gaia_dr4_summary_arxiv": "2612.06191",
+    "gaia_dr4_summary_ADS_bibcode": null,
+    "gaia_dr4_summary_ADS_status": "No result in repeat ADS exact identifier and title searches through 2026-12-06 19:09:00 UTC.",
+    "gaia_dr4_credit": "https://gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/"
+  }
+}

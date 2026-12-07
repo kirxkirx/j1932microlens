@@ -1,0 +1,9 @@
+Successful pairs covering J1932: {'Sgr-03-Q2b1x1': 202, 'Sgr-05-Q2b1x1': 111, 'Sgr-03-Q1b1x1': 150, 'Sgr-05-Q1b1x1': 87}
+Exact directional effective days and probability: bright 253.99923241073103 0.7277914968788854
+Exact directional effective days and probability: disc13 0.0 0.0
+Exact directional effective days and probability: disc14 253.2998817680222 0.7257876268424704
+Exact directional effective days and probability: disc14_depth 248.54827896370494 0.7121727190937105
+Exact directional effective days and probability: native14_depth 204.0541424457695 0.584682356578136
+Native unfiltered peak; bootstrap 16th and 84th percentiles: 13.895630851371678 [13.84398864 13.92400987]
+14-mag exposure (eligible sampling, per-pair efficiency, per-event efficiency): 0.4849574450023528 0.4798982235676825 0.4364617005021176
+One-event worked rate and central 95% counting interval: 2.0837751650042624 0.052756619510009865 11.61005212629861

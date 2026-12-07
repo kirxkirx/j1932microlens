@@ -1,0 +1,2774 @@
+{
+  "quantile_order": [
+    "q16",
+    "q50_median",
+    "q84"
+  ],
+  "method": {
+    "population": "The original evolved Kroupa population and thin+thick lenses, with common Rayleigh relative transverse speed (sigma = 40 km/s per component) and no target Gaia astrometric inputs.",
+    "rate": "The field probabilities multiply dGamma integrated over lens mass, distance and speed. dGamma is proportional to lens number density times 2 R_E v. The timescale kernel Gaussian-smooths dGamma/dtE around the saved fit. Each source is rate weighted once.",
+    "sigma_velocity_component_km_s": 40.0,
+    "tE_likelihood_mean_days": 29.83378901839577,
+    "tE_likelihood_sigma_days": 2.0,
+    "mass_velocity_scaling": "M is proportional to v^2 at fixed D_L, D_S and t_E.",
+    "field": "One degree around J1932. Use RUWE < 1.4, reliable ordinary all_source_astrometry solutions, and match observed deblended G and BP-RP. A normalized parallax likelihood per analogue uses the formal uncertainty and subtracts tentative_parallax_bias. Include negative and low-S/N parallaxes. Average the per-star distance probabilities with equal star weights before event weighting.",
+    "field_distance_grid_kpc": [
+      0.02,
+      30.000000000000004
+    ],
+    "field_evolution": "Dwarf-like means within the single-dwarf sequence or fainter than its equal-brightness binary envelope at dereddened BP-RP. Brighter objects are evolved candidates. The separate XP diagnostic counts log g >= 4 as dwarf-like among analogues with catalog gravities, using the parallax distance probabilities for event reweighting.",
+    "lens_light": "For each surviving star, require G_lens >= G_blend. Marginalize over the blend-magnitude bootstrap and the Gaia G flux error independently of the Gaussian timescale likelihood. Remnants are dark.",
+    "lens_mass_to_absolute_G": "Pecaut & Mamajek mean dwarf sequence (online 2022-04-16 edition); interpolate linearly in mass. Evaluate the Gaia DR4 extinction law at the tabulated intrinsic colour clipped to its calibrated range (-0.04 to 2.4).",
+    "dust": "Exponential vertical density, Sun 25 pc above the plane. Integrate along the sightline and normalize to the optimum Gaia DR4 total A0 pixel. Use official Gaia DR4 main-sequence coefficients with intrinsic BP-RP.",
+    "dust_scale_height_pc": 125.0,
+    "heliocentric_forecast": "For each epoch the apparent parallax correction is the projected Earth displacement from rectilinear motion at peak times pi_rel. Its vector sum with rectilinear separation is bounded over unknown sky position angle."
+  },
+  "inputs": {
+    "EEM_dwarf_UBVIJHK_colors_Teff.txt": {
+      "sha256": "1de2edeec17bb3346e0e4e70b999de5ee29947df38474e64cddb7cfacc164b7f"
+    },
+    "Fitz19_DR4_MainSequence.csv": {
+      "sha256": "18a47c01b4a2dfdf0ecb18715ea5ddfc36a989d9a31f826a1af8dafd2e2a61dc"
+    },
+    "gaia_dr3_target.csv": {
+      "sha256": "e61e43641c8e810595adeead350ef017403fc450df316009b3f76fd8115bd50b"
+    },
+    "gaia_dr3_target.query.txt": {
+      "sha256": "19502183b5b1701de10c3f9feeba04b36445f54d33528eea414baf94b36b0f92"
+    },
+    "gaia_dr4_field.csv.gz": {
+      "sha256": "e1a14a477f2424497e88038207fc38890ada58ee2c35df3e69d48fa42d115311"
+    },
+    "gaia_dr4_field.query.txt": {
+      "sha256": "c3b0fa5b104f1c86ca969436c1fa496e0a4c92e0e78f99b22c78d00b933ef3b4"
+    },
+    "gaia_dr4_target.csv": {
+      "sha256": "8c169033c57a881b89396b32169ce1452e1d9469964e88bd6a52cd22bc814305"
+    },
+    "gaia_dr4_target.query.txt": {
+      "sha256": "aaf060bf9f0b9fe40d6fcde0baf6db4402a97fbf640110fdac02d51432f5c2e3"
+    },
+    "gaia_dr4_tge.csv": {
+      "sha256": "ab4b61620bffefff3c0ca998f9140edca16c7072f309be5f8e9305ee3a130955"
+    },
+    "gaia_dr4_tge.query.txt": {
+      "sha256": "8dd5e44a2bacc0a3076c667226641c667598a0de56c2b8adce440edc03a55c1f"
+    },
+    "irsa_dust_sfd_sf11.xml": {
+      "sha256": "c0eb8fc37684c271cc591fa30f2cec697eb0731802ae2b072e03262ece64ef81"
+    }
+  },
+  "provenance": {
+    "tap_endpoint": "https://gea.esac.esa.int/tap-server/tap/async",
+    "tap_retrieval_date_UTC": "2026-12-06",
+    "field_query_count": 10327,
+    "citations": {
+      "gaia_astrometry": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html#gaia_source-tentative_parallax_bias",
+      "gaia_extinction_law": "https://www.cosmos.esa.int/web/gaia/dr4-extinction-law",
+      "gaia_extinction_table": "https://anonftp.cosmos.esa.int/pub/GAIA_PUBLIC_DATA/Gaia_DR4/gaia-dr4-extinction-law.zip",
+      "dust_scale": "https://arxiv.org/abs/astro-ph/0604427",
+      "irsa_sf11": "https://irsa.ipac.caltech.edu/applications/DUST/",
+      "sf11": "https://doi.org/10.1088/0004-637X/737/2/103",
+      "dwarf_table": "https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt",
+      "dwarf_citation": "https://doi.org/10.1088/0067-0049/208/1/9"
+    }
+  },
+  "Gaia_target_astrometry": {
+    "DR3": {
+      "parallax": -0.8467152119459849,
+      "parallax_error": 0.47079286,
+      "pmra": -7.777460357025449,
+      "pmra_error": 0.5155525,
+      "pmdec": -16.16831040294952,
+      "pmdec_error": 0.47953904,
+      "ruwe": 12.83263
+    },
+    "DR4": {
+      "parallax": 0.061993001913532846,
+      "parallax_error": 0.2092366,
+      "pmra": -4.2347571442235505,
+      "pmra_error": 0.13189662,
+      "pmdec": -13.092964518303473,
+      "pmdec_error": 0.095973335,
+      "ruwe": 7.0618434
+    },
+    "proper_motion_vector_difference_mas_per_yr": 4.691321601021002
+  },
+  "dust_column": {
+    "DR4_total_A0_median_mag": 0.3402,
+    "DR4_total_A0_uncertainty_mag": 0.0187,
+    "DR4_optimal_HEALPix_level": 9,
+    "DR4_optimal_HEALPix_id": 3079381,
+    "n_tracers": 17,
+    "IRSA_SF11_E_BminusV_at_target_mag": 0.0831
+  },
+  "photometry": {
+    "gaia_dr4_G_total": 15.486368,
+    "gaia_dr4_G_total_formal_sigma": 0.0006995912741950856,
+    "gaia_dr4_BP_RP_total": 1.1047297,
+    "fs_G_method": "Mean of ATLAS c and o fractions against historical camera baselines as a proxy for Gaia G.",
+    "ATLAS_cameras": {
+      "o": [
+        "ATLAS o 01a",
+        "ATLAS o 02a",
+        "ATLAS o 03a"
+      ],
+      "c": [
+        "ATLAS c 02a",
+        "ATLAS c 04a"
+      ]
+    },
+    "best_ATLAS_source_fractions": {
+      "o": 0.6342626014208225,
+      "o_relative_to_fitted_baseline": 0.6316568403523254,
+      "c": 0.6405793513007618,
+      "c_relative_to_fitted_baseline": 0.63029175746003
+    },
+    "best_fs_G": 0.6374209763607921,
+    "best_G_source": 15.975302121971195,
+    "best_G_blend": 16.587861312110213,
+    "bootstrap_fs_G_q16_q50_q84": [
+      0.5413897770864639,
+      0.6108444158872,
+      0.6741455087521551
+    ],
+    "bootstrap_G_source_q16_q50_q84": [
+      15.914483904519228,
+      16.02154168365569,
+      16.15259287287967
+    ],
+    "bootstrap_G_blend_q16_q50_q84": [
+      16.332758671525298,
+      16.51106033558787,
+      16.70380880053647
+    ],
+    "bootstrap_tE_days_q16_q50_q84": [
+      29.029080062909916,
+      30.508042513807133,
+      32.328709014704245
+    ],
+    "bootstrap_count": 300,
+    "refit_tE_days": 29.83378901839577,
+    "saved_tE_days_used_in_population_model": 29.83378901839577,
+    "max_bootstrap_difference_vs_saved_columns_t0_u0_tE": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "legacy": {
+    "reference": {
+      "population": "low_mass_stars",
+      "prior_only": {
+        "M_sun_q16_q50_q84": [
+          0.12616770196949598,
+          0.29488459798662736,
+          0.6228444291179261
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.44473966428521716,
+          1.1984485287887223,
+          2.447174413901607
+        ],
+        "component_fractions": {
+          "surviving_stars": 1.0
+        },
+        "P_M_gt_1": 0.0,
+        "DS_kpc_q16_q50_q84": [
+          2.601231933258468,
+          3.859828445713228,
+          5.732502077103067
+        ]
+      },
+      "timescale_posterior": {
+        "M_sun_q16_q50_q84": [
+          0.13033164480809523,
+          0.26336058327839174,
+          0.5157364693159957
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4839715022941216,
+          1.1463618854549387,
+          2.33241893310412
+        ],
+        "component_fractions": {
+          "surviving_stars": 1.0
+        },
+        "P_M_gt_1": 0.0,
+        "DS_kpc_q16_q50_q84": [
+          2.56812571660624,
+          3.755259534633365,
+          5.514286476438123
+        ]
+      },
+      "mass_KL_bits_tE_posterior_to_prior": 0.04500885839932403,
+      "reproduction_max_abs_difference_from_saved": {
+        "M_sun_q16_q50_q84": 0.0,
+        "DL_kpc_q16_q50_q84": 0.0,
+        "event_prior_M_q16_q50_q84": 0.0
+      }
+    },
+    "evolved_population": {
+      "population": "evolved_Kroupa",
+      "prior_only": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036163,
+          0.3730339479480687,
+          0.8076921345297688
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4447396642852171,
+          1.1984485287887219,
+          2.4471744139016067
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.89633588503101,
+          "white_dwarfs": 0.08556358660811211,
+          "neutron_stars": 0.009741386483209262,
+          "black_holes": 0.008359141877668706
+        },
+        "P_M_gt_1": 0.09523086106170559,
+        "DS_kpc_q16_q50_q84": [
+          2.601231933258468,
+          3.8598284457132284,
+          5.732502077103067
+        ]
+      },
+      "timescale_posterior": {
+        "M_sun_q16_q50_q84": [
+          0.135404052122276,
+          0.28816648852836885,
+          0.5899028644621446
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4444849735385788,
+          1.1026912311108716,
+          2.298092317723075
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9327837111207999,
+          "white_dwarfs": 0.06449390479619896,
+          "neutron_stars": 0.0025523757500485033,
+          "black_holes": 0.00017000833295256144
+        },
+        "P_M_gt_1": 0.026571613679907072,
+        "DS_kpc_q16_q50_q84": [
+          2.529241051552803,
+          3.7101565397060474,
+          5.464244932581002
+        ]
+      },
+      "mass_KL_bits_tE_posterior_to_prior": 0.10643188535072923,
+      "reproduction_max_abs_difference_from_saved": {
+        "M_sun_q16_q50_q84": 0.0,
+        "DL_kpc_q16_q50_q84": 0.0,
+        "event_prior_M_q16_q50_q84": 0.0
+      }
+    }
+  },
+  "empirical_source_distances": {
+    "fiducial": {
+      "selection": {
+        "n_quality_and_photometric_match": 1731,
+        "G_half_width_mag": 0.25,
+        "BP_RP_half_width_mag": 0.15,
+        "coherent_corrected_parallax_shift_mas": 0.0,
+        "median_tentative_parallax_bias_mas": -0.04991897646127904,
+        "median_parallax_error_mas": 0.031861674,
+        "median_corrected_parallax_snr": 17.538731530347448,
+        "n_corrected_parallax_snr_below_5": 118,
+        "n_corrected_parallax_nonpositive": 1,
+        "n_XP_distances": 1729,
+        "XP_distance_medians_across_stars_kpc_q16_q50_q84": [
+          1.1762645999999999,
+          1.7934924,
+          3.4919262399999997
+        ],
+        "n_XP_gravities": 1729,
+        "distance_prior": "D^2 times thin+thick disk density"
+      },
+      "field_only": {
+        "DS_kpc_q16_q50_q84": [
+          1.1758337873327396,
+          1.8001298991648331,
+          3.676437404137349
+        ],
+        "CMD_dwarf_like_fraction": 0.6027879975754626,
+        "CMD_evolved_candidate_fraction": 0.39721200242453736,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.683632157316368,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.31636784268363205,
+        "P_DS_gt_15_kpc": 0.0018983496136750597
+      },
+      "prior": {
+        "DS_kpc_q16_q50_q84": [
+          1.4347400499230947,
+          2.5272877728057384,
+          6.854971399995463
+        ],
+        "CMD_dwarf_like_fraction": 0.3889327038137876,
+        "CMD_evolved_candidate_fraction": 0.6110672961862125,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4696350517205238,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5303649482794762,
+        "P_DS_gt_15_kpc": 0.005653504054471443
+      },
+      "timescale": {
+        "DS_kpc_q16_q50_q84": [
+          1.4282603593751677,
+          2.378430200021384,
+          5.731588576642982
+        ],
+        "CMD_dwarf_like_fraction": 0.4176107036431882,
+        "CMD_evolved_candidate_fraction": 0.5823892963568118,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.5077287009872861,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.49227129901271394,
+        "P_DS_gt_15_kpc": 0.0031951142782340515
+      },
+      "timescale_blend_limit": {
+        "DS_kpc_q16_q50_q84": [
+          1.5054439289474235,
+          2.518494628824921,
+          6.082744753457478
+        ],
+        "CMD_dwarf_like_fraction": 0.3764168451235001,
+        "CMD_evolved_candidate_fraction": 0.6235831548764998,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4678970341045292,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5321029658954708,
+        "P_DS_gt_15_kpc": 0.0035125032032174014
+      },
+      "timescale_blend_limit_h100pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.505004288069869,
+          2.517747505805546,
+          6.080940575915647
+        ],
+        "CMD_dwarf_like_fraction": 0.37663369312197575,
+        "CMD_evolved_candidate_fraction": 0.6233663068780242,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4681083304869146,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5318916695130854,
+        "P_DS_gt_15_kpc": 0.003510839857018693
+      },
+      "timescale_blend_limit_h150pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.505826125067519,
+          2.519166800019074,
+          6.084366753796839
+        ],
+        "CMD_dwarf_like_fraction": 0.3762229449023003,
+        "CMD_evolved_candidate_fraction": 0.6237770550976998,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.46770733681359367,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5322926631864063,
+        "P_DS_gt_15_kpc": 0.003514034441466707
+      },
+      "timescale_blend_limit_SF11_RV3p1": {
+        "DS_kpc_q16_q50_q84": [
+          1.5064844647544229,
+          2.520840126875346,
+          6.088897119747713
+        ],
+        "CMD_dwarf_like_fraction": 0.37578591161020214,
+        "CMD_evolved_candidate_fraction": 0.6242140883897979,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.46724961112424684,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5327503888757532,
+        "P_DS_gt_15_kpc": 0.003518541065749231
+      }
+    },
+    "narrow_photometry": {
+      "selection": {
+        "n_quality_and_photometric_match": 624,
+        "G_half_width_mag": 0.15,
+        "BP_RP_half_width_mag": 0.1,
+        "coherent_corrected_parallax_shift_mas": 0.0,
+        "median_tentative_parallax_bias_mas": -0.049918819472748024,
+        "median_parallax_error_mas": 0.031676288999999996,
+        "median_corrected_parallax_snr": 19.850084847867784,
+        "n_corrected_parallax_snr_below_5": 43,
+        "n_corrected_parallax_nonpositive": 0,
+        "n_XP_distances": 623,
+        "XP_distance_medians_across_stars_kpc_q16_q50_q84": [
+          1.113396396,
+          1.557407,
+          3.704804444
+        ],
+        "n_XP_gravities": 623,
+        "distance_prior": "D^2 times thin+thick disk density"
+      },
+      "field_only": {
+        "DS_kpc_q16_q50_q84": [
+          1.112079547423055,
+          1.56705676431995,
+          3.892270101075198
+        ],
+        "CMD_dwarf_like_fraction": 0.5868649913224372,
+        "CMD_evolved_candidate_fraction": 0.4131350086775628,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.6548956661316211,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.3451043338683789,
+        "P_DS_gt_15_kpc": 0.0017551225086226848
+      },
+      "prior": {
+        "DS_kpc_q16_q50_q84": [
+          1.3101778891429143,
+          2.6835155283925727,
+          7.167753165495128
+        ],
+        "CMD_dwarf_like_fraction": 0.34384087417856457,
+        "CMD_evolved_candidate_fraction": 0.6561591258214354,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.41064745536526714,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5893525446347329,
+        "P_DS_gt_15_kpc": 0.005368558963905858
+      },
+      "timescale": {
+        "DS_kpc_q16_q50_q84": [
+          1.306087530449577,
+          2.5098505892880523,
+          6.104454331333558
+        ],
+        "CMD_dwarf_like_fraction": 0.36637109074298757,
+        "CMD_evolved_candidate_fraction": 0.6336289092570124,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.44244075202231253,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5575592479776874,
+        "P_DS_gt_15_kpc": 0.003090235411124335
+      },
+      "timescale_blend_limit": {
+        "DS_kpc_q16_q50_q84": [
+          1.3741102746682203,
+          2.6878186591386437,
+          6.467108570921959
+        ],
+        "CMD_dwarf_like_fraction": 0.3166597530709984,
+        "CMD_evolved_candidate_fraction": 0.6833402469290015,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.393637243628624,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.606362756371376,
+        "P_DS_gt_15_kpc": 0.0034216593552772933
+      },
+      "timescale_blend_limit_h100pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.3737186839312168,
+          2.6868612770498834,
+          6.465264079238061
+        ],
+        "CMD_dwarf_like_fraction": 0.3169191044940775,
+        "CMD_evolved_candidate_fraction": 0.6830808955059224,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.39389386624841893,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.6061061337515811,
+        "P_DS_gt_15_kpc": 0.003419931212543837
+      },
+      "timescale_blend_limit_h150pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.3744478681475474,
+          2.6886699496910187,
+          6.46874894774715
+        ],
+        "CMD_dwarf_like_fraction": 0.31643107468562987,
+        "CMD_evolved_candidate_fraction": 0.6835689253143702,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.39340967745892685,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.6065903225410731,
+        "P_DS_gt_15_kpc": 0.0034232324423744947
+      },
+      "timescale_blend_limit_SF11_RV3p1": {
+        "DS_kpc_q16_q50_q84": [
+          1.374998388850522,
+          2.6906798699471204,
+          6.473013884429938
+        ],
+        "CMD_dwarf_like_fraction": 0.3159708194570486,
+        "CMD_evolved_candidate_fraction": 0.6840291805429515,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.3929174164233265,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.6070825835766736,
+        "P_DS_gt_15_kpc": 0.0034275184390794296
+      }
+    },
+    "wide_photometry": {
+      "selection": {
+        "n_quality_and_photometric_match": 3749,
+        "G_half_width_mag": 0.4,
+        "BP_RP_half_width_mag": 0.2,
+        "coherent_corrected_parallax_shift_mas": 0.0,
+        "median_tentative_parallax_bias_mas": -0.049825435176721534,
+        "median_parallax_error_mas": 0.032480676,
+        "median_corrected_parallax_snr": 16.297202945391717,
+        "n_corrected_parallax_snr_below_5": 277,
+        "n_corrected_parallax_nonpositive": 1,
+        "n_XP_distances": 3745,
+        "XP_distance_medians_across_stars_kpc_q16_q50_q84": [
+          1.223184412,
+          1.9099293,
+          3.45478664
+        ],
+        "n_XP_gravities": 3745,
+        "distance_prior": "D^2 times thin+thick disk density"
+      },
+      "field_only": {
+        "DS_kpc_q16_q50_q84": [
+          1.22894554141053,
+          1.9170139956007073,
+          3.658410699498942
+        ],
+        "CMD_dwarf_like_fraction": 0.6419931482941664,
+        "CMD_evolved_candidate_fraction": 0.3580068517058336,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.7046728971962617,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.2953271028037383,
+        "P_DS_gt_15_kpc": 0.002016030410202101
+      },
+      "prior": {
+        "DS_kpc_q16_q50_q84": [
+          1.5333904608090587,
+          2.530755819623217,
+          6.989914495276074
+        ],
+        "CMD_dwarf_like_fraction": 0.4434131641077782,
+        "CMD_evolved_candidate_fraction": 0.5565868358922218,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.5068685070189294,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.4931314929810706,
+        "P_DS_gt_15_kpc": 0.005836783745818131
+      },
+      "timescale": {
+        "DS_kpc_q16_q50_q84": [
+          1.5223187210393068,
+          2.386577715321909,
+          5.752578290405621
+        ],
+        "CMD_dwarf_like_fraction": 0.4798735991475725,
+        "CMD_evolved_candidate_fraction": 0.5201264008524276,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.5497102096772788,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.4502897903227212,
+        "P_DS_gt_15_kpc": 0.0032879321539437487
+      },
+      "timescale_blend_limit": {
+        "DS_kpc_q16_q50_q84": [
+          1.6037254959622822,
+          2.5057791444085504,
+          6.121420034326635
+        ],
+        "CMD_dwarf_like_fraction": 0.44453311481871083,
+        "CMD_evolved_candidate_fraction": 0.5554668851812892,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.5154823958866164,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.4845176041133836,
+        "P_DS_gt_15_kpc": 0.003591934228243995
+      },
+      "timescale_blend_limit_h100pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.6032812505644904,
+          2.5051345578112683,
+          6.119545450508114
+        ],
+        "CMD_dwarf_like_fraction": 0.4447197151027914,
+        "CMD_evolved_candidate_fraction": 0.5552802848972086,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.5156641531976813,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.48433584680231867,
+        "P_DS_gt_15_kpc": 0.0035903449529904393
+      },
+      "timescale_blend_limit_h150pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.6041129342636304,
+          2.5063599724926773,
+          6.123111287696602
+        ],
+        "CMD_dwarf_like_fraction": 0.4443652208781338,
+        "CMD_evolved_candidate_fraction": 0.5556347791218662,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.5153183692178186,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.4846816307821814,
+        "P_DS_gt_15_kpc": 0.003593405582746271
+      },
+      "timescale_blend_limit_SF11_RV3p1": {
+        "DS_kpc_q16_q50_q84": [
+          1.6048154161175148,
+          2.5078601470657023,
+          6.12802442936009
+        ],
+        "CMD_dwarf_like_fraction": 0.44395209735934654,
+        "CMD_evolved_candidate_fraction": 0.5560479026406535,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.5148965763200072,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.4851034236799928,
+        "P_DS_gt_15_kpc": 0.0035979238630228453
+      }
+    },
+    "parallax_plus_0p02_mas": {
+      "selection": {
+        "n_quality_and_photometric_match": 1731,
+        "G_half_width_mag": 0.25,
+        "BP_RP_half_width_mag": 0.15,
+        "coherent_corrected_parallax_shift_mas": 0.02,
+        "median_tentative_parallax_bias_mas": -0.04991897646127904,
+        "median_parallax_error_mas": 0.031861674,
+        "median_corrected_parallax_snr": 18.162992546744178,
+        "n_corrected_parallax_snr_below_5": 90,
+        "n_corrected_parallax_nonpositive": 0,
+        "n_XP_distances": 1729,
+        "XP_distance_medians_across_stars_kpc_q16_q50_q84": [
+          1.1762645999999999,
+          1.7934924,
+          3.4919262399999997
+        ],
+        "n_XP_gravities": 1729,
+        "distance_prior": "D^2 times thin+thick disk density"
+      },
+      "field_only": {
+        "DS_kpc_q16_q50_q84": [
+          1.1487184448189611,
+          1.7371429706563932,
+          3.4183001017552264
+        ],
+        "CMD_dwarf_like_fraction": 0.6274897379538923,
+        "CMD_evolved_candidate_fraction": 0.3725102620461077,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.6836321573163678,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.31636784268363216,
+        "P_DS_gt_15_kpc": 0.0009360660211904766
+      },
+      "prior": {
+        "DS_kpc_q16_q50_q84": [
+          1.3887699961746722,
+          2.3893075968783952,
+          6.10975160911222
+        ],
+        "CMD_dwarf_like_fraction": 0.41639797532355133,
+        "CMD_evolved_candidate_fraction": 0.5836020246764486,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.47364104153026304,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.526358958469737,
+        "P_DS_gt_15_kpc": 0.0029072388585727736
+      },
+      "timescale": {
+        "DS_kpc_q16_q50_q84": [
+          1.3897486715034135,
+          2.280011585938669,
+          5.227561701831455
+        ],
+        "CMD_dwarf_like_fraction": 0.44095951784556375,
+        "CMD_evolved_candidate_fraction": 0.5590404821544362,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.5042699391894087,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.49573006081059134,
+        "P_DS_gt_15_kpc": 0.0016271148778917396
+      },
+      "timescale_blend_limit": {
+        "DS_kpc_q16_q50_q84": [
+          1.4649805937968174,
+          2.414549833814902,
+          5.550008287212355
+        ],
+        "CMD_dwarf_like_fraction": 0.39827089783963815,
+        "CMD_evolved_candidate_fraction": 0.6017291021603619,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4626644742021681,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5373355257978318,
+        "P_DS_gt_15_kpc": 0.0018008506651942119
+      },
+      "timescale_blend_limit_h100pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.46454888066445,
+          2.4138418741817103,
+          5.548333695529357
+        ],
+        "CMD_dwarf_like_fraction": 0.39849630618819937,
+        "CMD_evolved_candidate_fraction": 0.6015036938118006,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.46288540877023343,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5371145912297666,
+        "P_DS_gt_15_kpc": 0.0017999352609773733
+      },
+      "timescale_blend_limit_h150pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.4653522205644498,
+          2.415189465064262,
+          5.551511935903576
+        ],
+        "CMD_dwarf_like_fraction": 0.3980697128562477,
+        "CMD_evolved_candidate_fraction": 0.6019302871437523,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4624666307422595,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5375333692577404,
+        "P_DS_gt_15_kpc": 0.001801691065239557
+      },
+      "timescale_blend_limit_SF11_RV3p1": {
+        "DS_kpc_q16_q50_q84": [
+          1.465960460637812,
+          2.4167323173877673,
+          5.555634402465127
+        ],
+        "CMD_dwarf_like_fraction": 0.39762491862219485,
+        "CMD_evolved_candidate_fraction": 0.6023750813778052,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4620070206010834,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5379929793989167,
+        "P_DS_gt_15_kpc": 0.0018041218289859223
+      }
+    },
+    "parallax_minus_0p02_mas": {
+      "selection": {
+        "n_quality_and_photometric_match": 1731,
+        "G_half_width_mag": 0.25,
+        "BP_RP_half_width_mag": 0.15,
+        "coherent_corrected_parallax_shift_mas": -0.02,
+        "median_tentative_parallax_bias_mas": -0.04991897646127904,
+        "median_parallax_error_mas": 0.031861674,
+        "median_corrected_parallax_snr": 16.885900301184982,
+        "n_corrected_parallax_snr_below_5": 138,
+        "n_corrected_parallax_nonpositive": 3,
+        "n_XP_distances": 1729,
+        "XP_distance_medians_across_stars_kpc_q16_q50_q84": [
+          1.1762645999999999,
+          1.7934924,
+          3.4919262399999997
+        ],
+        "n_XP_gravities": 1729,
+        "distance_prior": "D^2 times thin+thick disk density"
+      },
+      "field_only": {
+        "DS_kpc_q16_q50_q84": [
+          1.2042669468615752,
+          1.8678913434784457,
+          3.9783279536249982
+        ],
+        "CMD_dwarf_like_fraction": 0.5756973571920694,
+        "CMD_evolved_candidate_fraction": 0.4243026428079306,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.6836321573163677,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.31636784268363227,
+        "P_DS_gt_15_kpc": 0.0035960482719154447
+      },
+      "prior": {
+        "DS_kpc_q16_q50_q84": [
+          1.48354464605571,
+          2.6797473882279372,
+          7.641871786328348
+        ],
+        "CMD_dwarf_like_fraction": 0.36071615066386226,
+        "CMD_evolved_candidate_fraction": 0.6392838493361377,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.46615757954461906,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5338424204553809,
+        "P_DS_gt_15_kpc": 0.010273259099437047
+      },
+      "timescale": {
+        "DS_kpc_q16_q50_q84": [
+          1.4683847848130733,
+          2.4834420595102835,
+          6.292169858822085
+        ],
+        "CMD_dwarf_like_fraction": 0.39289897864785,
+        "CMD_evolved_candidate_fraction": 0.6071010213521499,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.511828202836797,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.488171797163203,
+        "P_DS_gt_15_kpc": 0.005865725707600967
+      },
+      "timescale_blend_limit": {
+        "DS_kpc_q16_q50_q84": [
+          1.5475255858501118,
+          2.6295154797499527,
+          6.663583643094883
+        ],
+        "CMD_dwarf_like_fraction": 0.35335196407472114,
+        "CMD_evolved_candidate_fraction": 0.6466480359252789,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4738427513020363,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5261572486979638,
+        "P_DS_gt_15_kpc": 0.006407291490111279
+      },
+      "timescale_blend_limit_h100pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.5470755009232484,
+          2.6287529011972435,
+          6.661697076669515
+        ],
+        "CMD_dwarf_like_fraction": 0.3535594849976139,
+        "CMD_evolved_candidate_fraction": 0.6464405150023861,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4740440325205912,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5259559674794088,
+        "P_DS_gt_15_kpc": 0.006404467626629584
+      },
+      "timescale_blend_limit_h150pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.547918284455061,
+          2.630200987182385,
+          6.6652812054255595
+        ],
+        "CMD_dwarf_like_fraction": 0.35316611278929094,
+        "CMD_evolved_candidate_fraction": 0.6468338872107091,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.473661641244317,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.526338358755683,
+        "P_DS_gt_15_kpc": 0.006409898027897539
+      },
+      "timescale_blend_limit_SF11_RV3p1": {
+        "DS_kpc_q16_q50_q84": [
+          1.548624474572807,
+          2.6319619697516816,
+          6.670106171655195
+        ],
+        "CMD_dwarf_like_fraction": 0.35274000434788233,
+        "CMD_evolved_candidate_fraction": 0.6472599956521177,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.47320858150590644,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5267914184940936,
+        "P_DS_gt_15_kpc": 0.006417702106673233
+      }
+    },
+    "exponential_distance_scale_1p35_kpc": {
+      "selection": {
+        "n_quality_and_photometric_match": 1731,
+        "G_half_width_mag": 0.25,
+        "BP_RP_half_width_mag": 0.15,
+        "coherent_corrected_parallax_shift_mas": 0.0,
+        "median_tentative_parallax_bias_mas": -0.04991897646127904,
+        "median_parallax_error_mas": 0.031861674,
+        "median_corrected_parallax_snr": 17.538731530347448,
+        "n_corrected_parallax_snr_below_5": 118,
+        "n_corrected_parallax_nonpositive": 1,
+        "n_XP_distances": 1729,
+        "XP_distance_medians_across_stars_kpc_q16_q50_q84": [
+          1.1762645999999999,
+          1.7934924,
+          3.4919262399999997
+        ],
+        "n_XP_gravities": 1729,
+        "distance_prior": "D^2 exp(-D/1.35 kpc)"
+      },
+      "field_only": {
+        "DS_kpc_q16_q50_q84": [
+          1.1755864617547602,
+          1.7983241548898794,
+          3.616051537854678
+        ],
+        "CMD_dwarf_like_fraction": 0.6039189828409095,
+        "CMD_evolved_candidate_fraction": 0.3960810171590905,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.6836321573163678,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.31636784268363216,
+        "P_DS_gt_15_kpc": 0.0007156653443124335
+      },
+      "prior": {
+        "DS_kpc_q16_q50_q84": [
+          1.4285642758337953,
+          2.491423797723687,
+          6.10702184908162
+        ],
+        "CMD_dwarf_like_fraction": 0.3954144292858856,
+        "CMD_evolved_candidate_fraction": 0.6045855707141143,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4759626096084044,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5240373903915956,
+        "P_DS_gt_15_kpc": 0.002157781856754117
+      },
+      "timescale": {
+        "DS_kpc_q16_q50_q84": [
+          1.4267394980635757,
+          2.3683791762405386,
+          5.343236480131313
+        ],
+        "CMD_dwarf_like_fraction": 0.41969400946560725,
+        "CMD_evolved_candidate_fraction": 0.5803059905343928,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.5086191301412415,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.4913808698587585,
+        "P_DS_gt_15_kpc": 0.0012104074470384505
+      },
+      "timescale_blend_limit": {
+        "DS_kpc_q16_q50_q84": [
+          1.5033863138597032,
+          2.5057438875803366,
+          5.619522638501652
+        ],
+        "CMD_dwarf_like_fraction": 0.37859741986230677,
+        "CMD_evolved_candidate_fraction": 0.6214025801376932,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.46888837588911525,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5311116241108848,
+        "P_DS_gt_15_kpc": 0.0013318151201913324
+      },
+      "timescale_blend_limit_h100pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.5029497141386536,
+          2.5050185398929266,
+          5.618108370741902
+        ],
+        "CMD_dwarf_like_fraction": 0.3788138567322019,
+        "CMD_evolved_candidate_fraction": 0.6211861432677981,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.46909921009388433,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5309007899061157,
+        "P_DS_gt_15_kpc": 0.0013311782172701985
+      },
+      "timescale_blend_limit_h150pc": {
+        "DS_kpc_q16_q50_q84": [
+          1.5037649129949953,
+          2.506394502746401,
+          5.620793845217576
+        ],
+        "CMD_dwarf_like_fraction": 0.3784039010925248,
+        "CMD_evolved_candidate_fraction": 0.6215960989074751,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.46869911268989317,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5313008873101068,
+        "P_DS_gt_15_kpc": 0.0013324016403608375
+      },
+      "timescale_blend_limit_SF11_RV3p1": {
+        "DS_kpc_q16_q50_q84": [
+          1.5044112451295941,
+          2.5080060395472907,
+          5.624332259848702
+        ],
+        "CMD_dwarf_like_fraction": 0.3779691102294894,
+        "CMD_evolved_candidate_fraction": 0.6220308897705106,
+        "XP_logg_ge_4_fraction_among_stars_with_logg": 0.4682443489301594,
+        "XP_logg_lt_4_fraction_among_stars_with_logg": 0.5317556510698406,
+        "P_DS_gt_15_kpc": 0.0013341288062530888
+      }
+    }
+  },
+  "empirical_population": {
+    "prior": {
+      "fiducial": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036163,
+          0.37303394794806866,
+          0.8076921345297688
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.3403020122692735,
+          0.9039643057125052,
+          2.074727900797166
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310099,
+          "white_dwarfs": 0.08556358660811211,
+          "neutron_stars": 0.009741386483209262,
+          "black_holes": 0.008359141877668704
+        },
+        "P_M_gt_1": 0.09523086106170556
+      },
+      "narrow_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036166,
+          0.3730339479480687,
+          0.8076921345297693
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.33474035259943435,
+          0.8899599332322848,
+          2.1717230591456453
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310099,
+          "white_dwarfs": 0.08556358660811214,
+          "neutron_stars": 0.009741386483209265,
+          "black_holes": 0.008359141877668706
+        },
+        "P_M_gt_1": 0.09523086106170559
+      },
+      "wide_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036166,
+          0.3730339479480687,
+          0.8076921345297691
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.34633858745283386,
+          0.9228342287184473,
+          2.070621730923965
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310099,
+          "white_dwarfs": 0.0855635866081121,
+          "neutron_stars": 0.009741386483209264,
+          "black_holes": 0.008359141877668706
+        },
+        "P_M_gt_1": 0.09523086106170559
+      },
+      "parallax_plus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036163,
+          0.37303394794806866,
+          0.8076921345297688
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.32999763331040494,
+          0.870269577798983,
+          1.9623587187222333
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.89633588503101,
+          "white_dwarfs": 0.0855635866081121,
+          "neutron_stars": 0.009741386483209264,
+          "black_holes": 0.008359141877668709
+        },
+        "P_M_gt_1": 0.09523086106170556
+      },
+      "parallax_minus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036163,
+          0.3730339479480687,
+          0.8076921345297691
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.350989126126048,
+          0.9367103952653262,
+          2.19261873582098
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310099,
+          "white_dwarfs": 0.08556358660811211,
+          "neutron_stars": 0.00974138648320926,
+          "black_holes": 0.008359141877668707
+        },
+        "P_M_gt_1": 0.09523086106170557
+      },
+      "exponential_distance_scale_1p35_kpc": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036163,
+          0.3730339479480688,
+          0.8076921345297695
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.3359257992093295,
+          0.8899327907675464,
+          2.003354693273482
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310099,
+          "white_dwarfs": 0.08556358660811209,
+          "neutron_stars": 0.009741386483209262,
+          "black_holes": 0.008359141877668704
+        },
+        "P_M_gt_1": 0.09523086106170559
+      }
+    },
+    "timescale": {
+      "fiducial": {
+        "M_sun_q16_q50_q84": [
+          0.150278510834794,
+          0.3515031038957105,
+          0.6839311493542453
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.3643368936263901,
+          0.8363268176849278,
+          1.7587059574156632
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9104001202847373,
+          "white_dwarfs": 0.08450885379332254,
+          "neutron_stars": 0.004794462240024201,
+          "black_holes": 0.00029656368191613756
+        },
+        "P_M_gt_1": 0.04739984503061691
+      },
+      "narrow_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.14845636400560894,
+          0.3493702343862026,
+          0.6879902008327214
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.35672138183558944,
+          0.8158132388269781,
+          1.8243676501168604
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9106289175192734,
+          "white_dwarfs": 0.08400515137917057,
+          "neutron_stars": 0.005049975181067508,
+          "black_holes": 0.00031595592048843106
+        },
+        "P_M_gt_1": 0.04934266069437903
+      },
+      "wide_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.14978505506540885,
+          0.34866878097097487,
+          0.6779195575588421
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.3695058812237545,
+          0.8548498233905159,
+          1.7622622712224156
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.911393387933402,
+          "white_dwarfs": 0.08373851608270794,
+          "neutron_stars": 0.0045842700892694205,
+          "black_holes": 0.00028382589462089513
+        },
+        "P_M_gt_1": 0.045619156985496706
+      },
+      "parallax_plus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.15362161819694728,
+          0.35976828947623746,
+          0.6926687417257185
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.35731233433695087,
+          0.8176602559822445,
+          1.7059393434715688
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9081068589574832,
+          "white_dwarfs": 0.08657305708840903,
+          "neutron_stars": 0.005010370457724356,
+          "black_holes": 0.00030971349638331947
+        },
+        "P_M_gt_1": 0.04938631501293745
+      },
+      "parallax_minus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.14716951249243712,
+          0.3435146461178299,
+          0.6754066300837189
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.3688614890290883,
+          0.8545896982801576,
+          1.8101225453836676
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9126298073563169,
+          "white_dwarfs": 0.08249682726928013,
+          "neutron_stars": 0.004589119830202974,
+          "black_holes": 0.00028424554420008286
+        },
+        "P_M_gt_1": 0.0455025791192828
+      },
+      "exponential_distance_scale_1p35_kpc": {
+        "M_sun_q16_q50_q84": [
+          0.1520507834535948,
+          0.35414410265496066,
+          0.6854813863886428
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.36421764628540726,
+          0.8352026900892251,
+          1.7482252702225334
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9097937437493477,
+          "white_dwarfs": 0.08508931611258232,
+          "neutron_stars": 0.004819100728485531,
+          "black_holes": 0.00029783940958429464
+        },
+        "P_M_gt_1": 0.047653932367076414
+      }
+    },
+    "timescale_blend_limit": {
+      "fiducial": {
+        "M_sun_q16_q50_q84": [
+          0.1383849710474457,
+          0.29490915148722224,
+          0.5565087892793068
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.46842736295329124,
+          0.9466853570333243,
+          1.9080106660830087
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.893215953639909,
+          "white_dwarfs": 0.10071662361581359,
+          "neutron_stars": 0.0057139817568665555,
+          "black_holes": 0.0003534409874108076
+        },
+        "P_M_gt_1": 0.012520807486730309
+      },
+      "narrow_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.13637280726546774,
+          0.2902862628426029,
+          0.5535608315735919
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.46012336941308285,
+          0.9331874602630066,
+          2.0007598101734483
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8927312148432048,
+          "white_dwarfs": 0.10082825770068987,
+          "neutron_stars": 0.0060612973202142945,
+          "black_holes": 0.000379230135890992
+        },
+        "P_M_gt_1": 0.013159913291422192
+      },
+      "wide_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.13837063277831937,
+          0.29455022064055686,
+          0.5558989430823889
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.47471054602257623,
+          0.9652970305773061,
+          1.9004673438708546
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8950606965358241,
+          "white_dwarfs": 0.09917388043499792,
+          "neutron_stars": 0.005429280037228009,
+          "black_holes": 0.00033614299194993234
+        },
+        "P_M_gt_1": 0.011990048584400247
+      },
+      "parallax_plus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.14083814229342098,
+          0.30041821236243055,
+          0.560435246342766
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4621516838125132,
+          0.9281896419377419,
+          1.8531215449756098
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8897474143719947,
+          "white_dwarfs": 0.1038695955044329,
+          "neutron_stars": 0.0060113985837386705,
+          "black_holes": 0.0003715915398337728
+        },
+        "P_M_gt_1": 0.013097536741729955
+      },
+      "parallax_minus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.13609291994702202,
+          0.28959492618752686,
+          0.5525987823760756
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.47451589652977033,
+          0.9659498565727064,
+          1.962386400370417
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8965305314324358,
+          "white_dwarfs": 0.09769811211100381,
+          "neutron_stars": 0.005434734383160397,
+          "black_holes": 0.00033662207340007575
+        },
+        "P_M_gt_1": 0.011981327579694306
+      },
+      "exponential_distance_scale_1p35_kpc": {
+        "M_sun_q16_q50_q84": [
+          0.13991748757499234,
+          0.2973824277337482,
+          0.5578174981031326
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4680427083009964,
+          0.9448590931226981,
+          1.8977506439427057
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8924148706052099,
+          "white_dwarfs": 0.10148237455559189,
+          "neutron_stars": 0.0057475345612394355,
+          "black_holes": 0.0003552202779589651
+        },
+        "P_M_gt_1": 0.012620571812166243
+      }
+    },
+    "timescale_blend_limit_h100pc": {
+      "fiducial": {
+        "M_sun_q16_q50_q84": [
+          0.13844402841539108,
+          0.2951714259803757,
+          0.5568137366171081
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4680799197639383,
+          0.9465927216052981,
+          1.9079080690474397
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8933189357940694,
+          "white_dwarfs": 0.10061949286254787,
+          "neutron_stars": 0.0057084712132019055,
+          "black_holes": 0.00035310013018079216
+        },
+        "P_M_gt_1": 0.012509267270954348
+      },
+      "narrow_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.1364322767415435,
+          0.2905568512849049,
+          0.5538745734333181
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.45936772090978134,
+          0.9321964185871757,
+          1.9990086417972415
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8928380005057013,
+          "white_dwarfs": 0.10072788355847148,
+          "neutron_stars": 0.006055263322076063,
+          "black_holes": 0.00037885261375125197
+        },
+        "P_M_gt_1": 0.013147302895896164
+      },
+      "wide_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.13842774120950738,
+          0.2948035523352482,
+          0.5561962130003502
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4739543251146286,
+          0.9641580191426237,
+          1.9001542350118859
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8951586353735952,
+          "white_dwarfs": 0.09908132241082189,
+          "neutron_stars": 0.0054242129426387885,
+          "black_holes": 0.0003358292729440909
+        },
+        "P_M_gt_1": 0.0119794337667553
+      },
+      "parallax_plus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.14090134080560046,
+          0.3006932373940145,
+          0.5607344987098088
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.46102206104059185,
+          0.927121507972875,
+          1.8526643601592525
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8898575493942942,
+          "white_dwarfs": 0.10376583666601694,
+          "neutron_stars": 0.006005393595163573,
+          "black_holes": 0.00037122034452535645
+        },
+        "P_M_gt_1": 0.013084975892805214
+      },
+      "parallax_minus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.1361483219339288,
+          0.2898480065633148,
+          0.5528981092616057
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.47389888477485875,
+          0.9656179264587532,
+          1.9618707817026904
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8966269503989591,
+          "white_dwarfs": 0.09760707123555107,
+          "neutron_stars": 0.00542966997643436,
+          "black_holes": 0.0003363083890555488
+        },
+        "P_M_gt_1": 0.011970702349401946
+      },
+      "exponential_distance_scale_1p35_kpc": {
+        "M_sun_q16_q50_q84": [
+          0.13997779188475112,
+          0.29764680898143464,
+          0.5581180887426931
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4675300058767637,
+          0.944596071194655,
+          1.8959822625157556
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8925190576216804,
+          "white_dwarfs": 0.10138409753637213,
+          "neutron_stars": 0.005741968564513258,
+          "black_holes": 0.0003548762774343705
+        },
+        "P_M_gt_1": 0.012608891364281878
+      }
+    },
+    "timescale_blend_limit_h150pc": {
+      "fiducial": {
+        "M_sun_q16_q50_q84": [
+          0.1383333447497883,
+          0.2946783922117767,
+          0.5562094280587551
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4685797227608115,
+          0.947101108755273,
+          1.908526760153188
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8931257721731215,
+          "white_dwarfs": 0.1008016810111565,
+          "neutron_stars": 0.005718807339653464,
+          "black_holes": 0.00035373947606856147
+        },
+        "P_M_gt_1": 0.012530291986469377
+      },
+      "narrow_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.13632105484624116,
+          0.29004942051241106,
+          0.5532562368748306
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4606348755027341,
+          0.93406195266432,
+          2.001114123092361
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8926381178330018,
+          "white_dwarfs": 0.10091576507128415,
+          "neutron_stars": 0.006066557831533023,
+          "black_holes": 0.00037955926418100413
+        },
+        "P_M_gt_1": 0.01317032803896794
+      },
+      "wide_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.1383206528028852,
+          0.2943270770205682,
+          0.555606514710177
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4752954724849486,
+          0.9655421325066659,
+          1.901172662932015
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8949748379373237,
+          "white_dwarfs": 0.09925502191489068,
+          "neutron_stars": 0.0054337221324151745,
+          "black_holes": 0.0003364180153704414
+        },
+        "P_M_gt_1": 0.011998688659555851
+      },
+      "parallax_plus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.1407829914489704,
+          0.30017605345224146,
+          0.5601401101488063
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4624603582413334,
+          0.9290458127418423,
+          1.854599539027683
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8896509439645814,
+          "white_dwarfs": 0.1039604808305147,
+          "neutron_stars": 0.006016658524511883,
+          "black_holes": 0.0003719166803920182
+        },
+        "P_M_gt_1": 0.013107934776319156
+      },
+      "parallax_minus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.13604455437439308,
+          0.2893726558583223,
+          0.5523063892005389
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.47519719305322217,
+          0.9664823396418479,
+          1.9629874689226845
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8964461303439663,
+          "white_dwarfs": 0.09777780544583721,
+          "neutron_stars": 0.005439167550778168,
+          "black_holes": 0.0003368966594184556
+        },
+        "P_M_gt_1": 0.011989998405848605
+      },
+      "exponential_distance_scale_1p35_kpc": {
+        "M_sun_q16_q50_q84": [
+          0.1398647619454556,
+          0.29714971807620877,
+          0.557521932519858
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4683657114836825,
+          0.9455914042332665,
+          1.898979623395537
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8923236179307162,
+          "white_dwarfs": 0.1015684509319857,
+          "neutron_stars": 0.005752409564907769,
+          "black_holes": 0.0003555215723904583
+        },
+        "P_M_gt_1": 0.01263017287706427
+      }
+    },
+    "timescale_blend_limit_SF11_RV3p1": {
+      "fiducial": {
+        "M_sun_q16_q50_q84": [
+          0.13821634037902966,
+          0.29414385443858604,
+          0.5551756486722226
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.46873469115231026,
+          0.9473701430283143,
+          1.909504018004535
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8929208705129611,
+          "white_dwarfs": 0.10099494024873057,
+          "neutron_stars": 0.005729771565003754,
+          "black_holes": 0.00035441767330455094
+        },
+        "P_M_gt_1": 0.012493461834061049
+      },
+      "narrow_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.13620878419914373,
+          0.28952531033019535,
+          0.5522691636470167
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4610545650197326,
+          0.9343964602088188,
+          2.001791486919195
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8924356396038036,
+          "white_dwarfs": 0.10110608630073166,
+          "neutron_stars": 0.006077999004715391,
+          "black_holes": 0.0003802750907493911
+        },
+        "P_M_gt_1": 0.013134832715019695
+      },
+      "wide_photometry": {
+        "M_sun_q16_q50_q84": [
+          0.13820526190872434,
+          0.2938004874329753,
+          0.5545928070486487
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.47595430665368027,
+          0.965704784806621,
+          1.9018108858761757
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8947761216884653,
+          "white_dwarfs": 0.09944282058378023,
+          "neutron_stars": 0.005444003181815963,
+          "black_holes": 0.00033705454593844846
+        },
+        "P_M_gt_1": 0.011957563223073517
+      },
+      "parallax_plus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.14065818870657373,
+          0.2996146476029149,
+          0.5591084094203354
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4625025163514059,
+          0.9295948547886788,
+          1.856848353998466
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8894320727934713,
+          "white_dwarfs": 0.10416668062058135,
+          "neutron_stars": 0.006028592229653932,
+          "black_holes": 0.0003726543562935384
+        },
+        "P_M_gt_1": 0.013075212003905212
+      },
+      "parallax_minus_0p02_mas": {
+        "M_sun_q16_q50_q84": [
+          0.13593487545405378,
+          0.2888612292036239,
+          0.5513096765130122
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4753646709611085,
+          0.9665760755285879,
+          1.9636164020380444
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8962542608778412,
+          "white_dwarfs": 0.09795897274931013,
+          "neutron_stars": 0.005449245495500068,
+          "black_holes": 0.00033752087734866557
+        },
+        "P_M_gt_1": 0.011949518440523905
+      },
+      "exponential_distance_scale_1p35_kpc": {
+        "M_sun_q16_q50_q84": [
+          0.1397450151758067,
+          0.2966089649833561,
+          0.5564937081768563
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4684610864967383,
+          0.9458815198829899,
+          1.9003452326756616
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8921158486219057,
+          "white_dwarfs": 0.10176443454920556,
+          "neutron_stars": 0.0057635092521031136,
+          "black_holes": 0.00035620757678569547
+        },
+        "P_M_gt_1": 0.012592330296015872
+      }
+    }
+  },
+  "empirical_mass_KL_bits_tE_posterior_to_prior": 0.046524976731190056,
+  "conditional_lens_population_by_DS_kpc": {
+    "1": {
+      "prior": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036166,
+          0.3730339479480687,
+          0.8076921345297691
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.18509799389637777,
+          0.4473611501763559,
+          0.7438671547716099
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310098,
+          "white_dwarfs": 0.0855635866081121,
+          "neutron_stars": 0.009741386483209262,
+          "black_holes": 0.008359141877668704
+        },
+        "P_M_gt_1": 0.09523086106170557
+      },
+      "timescale": {
+        "M_sun_q16_q50_q84": [
+          0.25453547252281294,
+          0.5467252015852376,
+          0.9193594573172786
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.23277949147251728,
+          0.46112556728457876,
+          0.7112572249921943
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8553855531776474,
+          "white_dwarfs": 0.13025372545634506,
+          "neutron_stars": 0.013442774560644136,
+          "black_holes": 0.000917946805363336
+        },
+        "P_M_gt_1": 0.12167888734778295
+      },
+      "timescale_blend_limit": {
+        "M_sun_q16_q50_q84": [
+          0.19717665421705027,
+          0.40363633221866585,
+          0.6294921495669051
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.2971863362262728,
+          0.5101170081047779,
+          0.7289275778613906
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.7690091199927866,
+          "white_dwarfs": 0.2080526761225947,
+          "neutron_stars": 0.021471978725031617,
+          "black_holes": 0.0014662251595869834
+        },
+        "P_M_gt_1": 0.04153144058140744
+      },
+      "event_rate_relative_to_DS3p4": 0.2940585284573003
+    },
+    "2": {
+      "prior": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036163,
+          0.3730339479480687,
+          0.8076921345297691
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.31412389390615614,
+          0.7967858080884559,
+          1.404460878595486
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310099,
+          "white_dwarfs": 0.08556358660811215,
+          "neutron_stars": 0.009741386483209267,
+          "black_holes": 0.008359141877668709
+        },
+        "P_M_gt_1": 0.09523086106170556
+      },
+      "timescale": {
+        "M_sun_q16_q50_q84": [
+          0.18363899402312855,
+          0.41027111179747944,
+          0.7177203001420494
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.3647717590768433,
+          0.8164339038757444,
+          1.3931102438164975
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8946799971828112,
+          "white_dwarfs": 0.10012762306403906,
+          "neutron_stars": 0.004910976724505304,
+          "black_holes": 0.00028140302864436813
+        },
+        "P_M_gt_1": 0.05060959276912711
+      },
+      "timescale_blend_limit": {
+        "M_sun_q16_q50_q84": [
+          0.16720474796068585,
+          0.35007810610610374,
+          0.5926132706637539
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.46383530107665966,
+          0.8989478391453222,
+          1.4262133721780568
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8734354221431662,
+          "white_dwarfs": 0.12032481965372735,
+          "neutron_stars": 0.00590159209433965,
+          "black_holes": 0.0003381661087669126
+        },
+        "P_M_gt_1": 0.012748021104415358
+      },
+      "event_rate_relative_to_DS3p4": 0.6302684912829475
+    },
+    "3.4": {
+      "prior": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036166,
+          0.3730339479480687,
+          0.8076921345297688
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4372798693443098,
+          1.1626526298163522,
+          2.1991621812772135
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310098,
+          "white_dwarfs": 0.08556358660811211,
+          "neutron_stars": 0.009741386483209262,
+          "black_holes": 0.008359141877668706
+        },
+        "P_M_gt_1": 0.09523086106170559
+      },
+      "timescale": {
+        "M_sun_q16_q50_q84": [
+          0.14243239136106914,
+          0.3001270335540767,
+          0.5893933683007206
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.45291618360667285,
+          1.129409267274589,
+          2.2230741815724877
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9310613862354182,
+          "white_dwarfs": 0.06643848193905563,
+          "neutron_stars": 0.002339196807898533,
+          "black_holes": 0.00016093501762758558
+        },
+        "P_M_gt_1": 0.024729130928330175
+      },
+      "timescale_blend_limit": {
+        "M_sun_q16_q50_q84": [
+          0.1364785963821482,
+          0.273918867793173,
+          0.5242068547273889
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.5667003467251406,
+          1.2388576850732318,
+          2.2857953709788816
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9238290499594071,
+          "white_dwarfs": 0.07340852988187932,
+          "neutron_stars": 0.0025846014803549105,
+          "black_holes": 0.00017781867835861206
+        },
+        "P_M_gt_1": 0.007714288830743467
+      },
+      "event_rate_relative_to_DS3p4": 1.0
+    },
+    "5": {
+      "prior": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036166,
+          0.3730339479480687,
+          0.8076921345297691
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.5306778427712004,
+          1.4661210952367147,
+          2.968141989768582
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310099,
+          "white_dwarfs": 0.08556358660811213,
+          "neutron_stars": 0.009741386483209264,
+          "black_holes": 0.008359141877668709
+        },
+        "P_M_gt_1": 0.09523086106170556
+      },
+      "timescale": {
+        "M_sun_q16_q50_q84": [
+          0.12321143781906285,
+          0.2427192793675245,
+          0.5247705290167696
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.4915121591784988,
+          1.3036681201316724,
+          2.9564271404765536
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9506554999111285,
+          "white_dwarfs": 0.04749055166787413,
+          "neutron_stars": 0.0017250310237085231,
+          "black_holes": 0.0001289173972888351
+        },
+        "P_M_gt_1": 0.017844867292335132
+      },
+      "timescale_blend_limit": {
+        "M_sun_q16_q50_q84": [
+          0.11971814215418689,
+          0.22556856801821826,
+          0.44496743489225027
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.6082420566029308,
+          1.4258097091279889,
+          3.055342851878935
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.94650050640794,
+          "white_dwarfs": 0.051489435703328305,
+          "neutron_stars": 0.0018702851590913642,
+          "black_holes": 0.00013977272964033025
+        },
+        "P_M_gt_1": 0.005324130500891209
+      },
+      "event_rate_relative_to_DS3p4": 1.3014958078607266
+    },
+    "8": {
+      "prior": {
+        "M_sun_q16_q50_q84": [
+          0.13811379019036163,
+          0.3730339479480687,
+          0.8076921345297691
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.640917665756259,
+          1.8615909670441884,
+          4.175767429405414
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.8963358850310099,
+          "white_dwarfs": 0.08556358660811214,
+          "neutron_stars": 0.009741386483209267,
+          "black_holes": 0.008359141877668709
+        },
+        "P_M_gt_1": 0.09523086106170559
+      },
+      "timescale": {
+        "M_sun_q16_q50_q84": [
+          0.10971349548379558,
+          0.20102045422529613,
+          0.46238069815377203
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.5056204722617883,
+          1.3860730058974138,
+          3.735975077159924
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9617134075106034,
+          "white_dwarfs": 0.036700123233793715,
+          "neutron_stars": 0.0014714366762115611,
+          "black_holes": 0.00011503257939122215
+        },
+        "P_M_gt_1": 0.01502763911010262
+      },
+      "timescale_blend_limit": {
+        "M_sun_q16_q50_q84": [
+          0.10742408460646469,
+          0.18827336858559696,
+          0.38174918935954344
+        ],
+        "DL_kpc_q16_q50_q84": [
+          0.6219795386396673,
+          1.5153995445317843,
+          3.9101570622254336
+        ],
+        "component_fractions": {
+          "surviving_stars": 0.9587721941463684,
+          "white_dwarfs": 0.03951946248301531,
+          "neutron_stars": 0.0015844738763201285,
+          "black_holes": 0.00012386949429613557
+        },
+        "P_M_gt_1": 0.003882754893791146
+      },
+      "event_rate_relative_to_DS3p4": 1.6727351433765092
+    }
+  },
+  "blend_as_lens": {
+    "assumption": "All G, BP, and RP blend light is supplied by one mean-sequence dwarf.",
+    "color_search_interval_BP_RP": [
+      0.9547297,
+      1.2547297
+    ],
+    "quantile_method": "Equal weights across the bounded colour grid and paired (G_blend,tE) bootstrap draws, conditional on D_L < D_S at each D_S. These are scenario predictions.",
+    "epoch_julian_years": [
+      2027.0,
+      2030.0,
+      2031.5
+    ],
+    "elapsed_julian_yr_after_2026p26": [
+      0.7400000000000091,
+      3.740000000000009,
+      5.240000000000009
+    ],
+    "earth_apparent_correction_mas_per_mas_of_pi_rel": [
+      1.8744635116179043,
+      4.569401022536167,
+      5.475125208040292
+    ],
+    "nominal": {
+      "M_L_sun": 0.8899713464154236,
+      "D_L_kpc": 1.4845481162433316,
+      "lens_BP_RP_dereddened": 0.9665472784145509,
+      "lens_M_G": 5.446805160675738,
+      "lens_AG": 0.28308476025228213,
+      "G_source": 15.975302121971195,
+      "BP_RP_source": 1.1047301603462945
+    },
+    "nominal_source_distance_if_single_dwarf_kpc": 1.107687513930959,
+    "nominal_source_distance_if_equal_brightness_dwarf_pair_kpc": 1.585802922828389,
+    "photometric_ensemble_q16_q50_q84": {
+      "M_L_sun": [
+        0.8307769797708658,
+        0.8896862512127666,
+        0.9762268540080355
+      ],
+      "D_L_kpc": [
+        1.216965270861927,
+        1.453422903555147,
+        1.8896569322484462
+      ],
+      "lens_BP_RP_dereddened": [
+        0.8571689773847325,
+        0.9670176854989351,
+        1.0757517955155518
+      ],
+      "lens_M_G": [
+        4.843636549709199,
+        5.449841424584036,
+        5.781503591031104
+      ],
+      "lens_AG": [
+        0.2725853785666831,
+        0.28226941578917136,
+        0.29189790802873056
+      ],
+      "G_source": [
+        15.914483904519226,
+        16.02154168365569,
+        16.15259287287967
+      ],
+      "BP_RP_source": [
+        1.0439459296172273,
+        1.1047301791877793,
+        1.1644257835520833
+      ]
+    },
+    "source_distance_if_single_dwarf_kpc_q16_q50_q84": [
+      1.018730522918076,
+      1.1310959936377911,
+      1.3388567980084938
+    ],
+    "photometric_draw_fraction_with_compatible_background_single_dwarf": 0.2494535519125683,
+    "photometric_draw_fraction_with_compatible_background_equal_dwarf_pair": 0.5928415300546448,
+    "conditional_on_DS_kpc": {
+      "1": {
+        "photometric_sample_fraction_lens_in_front": 0.0021311475409836068,
+        "pi_rel_mas_q16_q50_q84": [
+          0.00494298828317472,
+          0.016241123920870626,
+          0.032892130495214
+        ],
+        "theta_E_mas_q16_q50_q84": [
+          0.18155780064141436,
+          0.32764527608632066,
+          0.46764307994003407
+        ],
+        "mu_rel_geo_mas_per_yr_q16_q50_q84": [
+          2.0935477533757134,
+          3.852278242624144,
+          5.292288398442024
+        ],
+        "separation_rectilinear_mas_q16_q50_q84": [
+          [
+            1.5493290091990213,
+            7.8298891108672795,
+            10.970204868828974
+          ],
+          [
+            2.850869380056556,
+            14.40755693216815,
+            20.185963903538184
+          ],
+          [
+            3.9165655030478823,
+            19.793212447603857,
+            27.7316296338143
+          ]
+        ],
+        "separation_sky_min_unknown_PA_mas_q16_q50_q84": [
+          [
+            1.5400635580238553,
+            7.807302615151757,
+            10.943141389076715
+          ],
+          [
+            2.8204259858792193,
+            14.333344723916987,
+            20.09704171655212
+          ],
+          [
+            3.85554169951662,
+            19.642915112885632,
+            27.551541100993802
+          ]
+        ],
+        "separation_sky_max_unknown_PA_mas_q16_q50_q84": [
+          [
+            1.5585944603741873,
+            7.852475606582802,
+            10.997268348581231
+          ],
+          [
+            2.8813127742338924,
+            14.481769140419313,
+            20.274886090524248
+          ],
+          [
+            3.978220601480536,
+            19.943509782322078,
+            27.911718166634795
+          ]
+        ],
+        "source_M_G_q16_q50_q84": [
+          6.071281220855853,
+          6.101250674851787,
+          6.198196462224675
+        ],
+        "source_mag_brighter_than_single_dwarf_q16_q50_q84": [
+          -1.7771273142097221,
+          -1.618450577815759,
+          -1.5211938478711953
+        ]
+      },
+      "2": {
+        "photometric_sample_fraction_lens_in_front": 0.8979234972677596,
+        "pi_rel_mas_q16_q50_q84": [
+          0.06981280221610327,
+          0.21041958738870753,
+          0.32882943316706315
+        ],
+        "theta_E_mas_q16_q50_q84": [
+          0.7324582268381452,
+          1.2213378261596017,
+          1.4981466416273108
+        ],
+        "mu_rel_geo_mas_per_yr_q16_q50_q84": [
+          8.768983334099197,
+          14.777472654852364,
+          17.39349947306156
+        ],
+        "separation_rectilinear_mas_q16_q50_q84": [
+          [
+            6.489415232988839,
+            32.7960703984272,
+            45.94952458026378
+          ],
+          [
+            10.935936988433863,
+            55.267867878247344,
+            77.43404246674547
+          ],
+          [
+            12.871989772048908,
+            65.0518558099069,
+            91.1420637543206
+          ]
+        ],
+        "separation_sky_min_unknown_PA_mas_q16_q50_q84": [
+          [
+            6.352491631097271,
+            32.44697764510794,
+            45.521695939565774
+          ],
+          [
+            10.537336344479854,
+            54.281480936920616,
+            76.24983970679799
+          ],
+          [
+            12.25234319768989,
+            63.55432494179966,
+            89.3526714501234
+          ]
+        ],
+        "separation_sky_max_unknown_PA_mas_q16_q50_q84": [
+          [
+            6.619262226686828,
+            33.11022177638952,
+            46.329871805465785
+          ],
+          [
+            11.334592036394223,
+            56.24328891468441,
+            78.59479299647187
+          ],
+          [
+            13.490338002537765,
+            66.55465801393399,
+            92.93834559128157
+          ]
+        ],
+        "source_M_G_q16_q50_q84": [
+          4.130859289091286,
+          4.237191379142365,
+          4.36439003986783
+        ],
+        "source_mag_brighter_than_single_dwarf_q16_q50_q84": [
+          0.8369461941158584,
+          1.16620890912719,
+          1.4091281984057225
+        ],
+        "nominal": {
+          "pi_rel_mas": 0.17360565080942814,
+          "theta_E_mas": 1.1217312611584793,
+          "mu_rel_geo_mas_per_yr": 13.733164865029462,
+          "separation_rectilinear_mas": [
+            10.16314526476842,
+            51.36215596113802,
+            71.96186908909499
+          ],
+          "separation_sky_min_unknown_PA_mas": [
+            9.837727806915469,
+            50.56888212281137,
+            71.01135641409005
+          ],
+          "separation_sky_max_unknown_PA_mas": [
+            10.488562722621372,
+            52.15542979946468,
+            72.91238176409993
+          ],
+          "source_M_G": 4.182252094743545,
+          "source_mag_brighter_than_single_dwarf": 1.2493074677832388
+        }
+      },
+      "3.4": {
+        "photometric_sample_fraction_lens_in_front": 1.0,
+        "pi_rel_mas_q16_q50_q84": [
+          0.2350789406911525,
+          0.39391334484592777,
+          0.5275984889305285
+        ],
+        "theta_E_mas_q16_q50_q84": [
+          1.3611527242296462,
+          1.6828952375237503,
+          1.8991748795208792
+        ],
+        "mu_rel_geo_mas_per_yr_q16_q50_q84": [
+          16.25623462822712,
+          20.23304612780909,
+          22.201840959545482
+        ],
+        "separation_rectilinear_mas_q16_q50_q84": [
+          [
+            12.030414575209898,
+            60.79847599144246,
+            85.18278256690715
+          ],
+          [
+            14.973373411131558,
+            75.67177441233571,
+            106.02129153513872
+          ],
+          [
+            16.430358899615406,
+            83.03508238062552,
+            116.33778737195568
+          ]
+        ],
+        "separation_sky_min_unknown_PA_mas_q16_q50_q84": [
+          [
+            11.575678821020645,
+            59.67606236619564,
+            83.8471741824184
+          ],
+          [
+            14.224453681510463,
+            73.84807100322568,
+            103.83120332872718
+          ],
+          [
+            15.467929713841645,
+            80.66940206935891,
+            113.5182359002355
+          ]
+        ],
+        "separation_sky_max_unknown_PA_mas_q16_q50_q84": [
+          [
+            12.473190585975342,
+            61.87563825768637,
+            86.46916714305539
+          ],
+          [
+            15.721354228345932,
+            77.49667022559343,
+            108.19472338601736
+          ],
+          [
+            17.402928505345646,
+            85.40023126775812,
+            119.16775968220763
+          ]
+        ],
+        "source_M_G_q16_q50_q84": [
+          2.9677538997071515,
+          3.074601066605509,
+          3.2055264375060033
+        ],
+        "source_mag_brighter_than_single_dwarf_q16_q50_q84": [
+          2.0106550441162767,
+          2.3645079840820378,
+          2.6105170979361154
+        ],
+        "nominal": {
+          "pi_rel_mas": 0.3794880037506046,
+          "theta_E_mas": 1.658463509975574,
+          "mu_rel_geo_mas_per_yr": 20.304286413135973,
+          "separation_rectilinear_mas": [
+            15.026063863810023,
+            75.93820766593325,
+            106.39458676639475
+          ],
+          "separation_sky_min_unknown_PA_mas": [
+            14.314727447682797,
+            74.20417479355503,
+            104.31684243091092
+          ],
+          "separation_sky_max_unknown_PA_mas": [
+            15.73740027993725,
+            77.67224053831147,
+            108.47233110187858
+          ],
+          "source_M_G": 3.028325015067244,
+          "source_mag_brighter_than_single_dwarf": 2.397905942856039
+        }
+      },
+      "5": {
+        "photometric_sample_fraction_lens_in_front": 1.0,
+        "pi_rel_mas_q16_q50_q84": [
+          0.329196587749976,
+          0.4880309919047513,
+          0.6217161359893522
+        ],
+        "theta_E_mas_q16_q50_q84": [
+          1.6098371119251245,
+          1.8730440709684444,
+          2.0622489122282084
+        ],
+        "mu_rel_geo_mas_per_yr_q16_q50_q84": [
+          19.225024964030858,
+          22.504889246759298,
+          24.17527739868273
+        ],
+        "separation_rectilinear_mas_q16_q50_q84": [
+          [
+            14.22748870021717,
+            71.90178534178618,
+            100.73926783287153
+          ],
+          [
+            16.654715100161418,
+            84.16850285466373,
+            117.92577458603199
+          ],
+          [
+            17.89078341106531,
+            90.41575079828516,
+            126.6786058294475
+          ]
+        ],
+        "separation_sky_min_unknown_PA_mas_q16_q50_q84": [
+          [
+            13.608066650923819,
+            70.38145548035772,
+            98.91161832003658
+          ],
+          [
+            15.696696843404958,
+            81.83766674807063,
+            115.16251356932831
+          ],
+          [
+            16.779156652275685,
+            87.68997547785352,
+            123.41138830341077
+          ]
+        ],
+        "separation_sky_max_unknown_PA_mas_q16_q50_q84": [
+          [
+            14.853541043158167,
+            73.43991630645431,
+            102.57041786502477
+          ],
+          [
+            17.59242759292144,
+            86.46078064338008,
+            120.67536326424107
+          ],
+          [
+            19.02042022205388,
+            93.1595614747059,
+            129.95910428000457
+          ]
+        ],
+        "source_M_G_q16_q50_q84": [
+          2.1302530443753636,
+          2.2370998241705147,
+          2.3680255675212387
+        ],
+        "source_mag_brighter_than_single_dwarf_q16_q50_q84": [
+          2.8480480866194875,
+          3.201872309170318,
+          3.447973250036856
+        ],
+        "nominal": {
+          "pi_rel_mas": 0.4736056508094281,
+          "theta_E_mas": 1.8527436454680815,
+          "mu_rel_geo_mas_per_yr": 22.682825037408044,
+          "separation_rectilinear_mas": [
+            16.786286929208114,
+            84.83396279449377,
+            118.85814391330415
+          ],
+          "separation_sky_min_unknown_PA_mas": [
+            15.89853041786979,
+            82.66986864940627,
+            116.26509367588712
+          ],
+          "separation_sky_max_unknown_PA_mas": [
+            17.674043440546438,
+            86.99805693958128,
+            121.45119415072118
+          ],
+          "source_M_G": 2.190823817733131,
+          "source_mag_brighter_than_single_dwarf": 3.235262204523762
+        }
+      },
+      "8": {
+        "photometric_sample_fraction_lens_in_front": 1.0,
+        "pi_rel_mas_q16_q50_q84": [
+          0.404196587749976,
+          0.5630309919047514,
+          0.6967161359893521
+        ],
+        "theta_E_mas_q16_q50_q84": [
+          1.7833905835897104,
+          2.0118491110307506,
+          2.1831331960422435
+        ],
+        "mu_rel_geo_mas_per_yr_q16_q50_q84": [
+          21.316943803069222,
+          24.132799131629053,
+          25.67119319348361
+        ],
+        "separation_rectilinear_mas_q16_q50_q84": [
+          [
+            15.775527289709617,
+            79.72556548922192,
+            111.70092518272396
+          ],
+          [
+            17.859483381739757,
+            90.25690857252499,
+            126.4560386192519
+          ],
+          [
+            18.9977734997838,
+            96.01047832420288,
+            134.51720634526492
+          ]
+        ],
+        "separation_sky_min_unknown_PA_mas_q16_q50_q84": [
+          [
+            15.006789666308235,
+            77.839153318243,
+            109.43069360982292
+          ],
+          [
+            16.729666950026925,
+            87.50930947372667,
+            123.17690883525364
+          ],
+          [
+            17.768508066289808,
+            92.9985106201177,
+            130.9077201464279
+          ]
+        ],
+        "separation_sky_max_unknown_PA_mas_q16_q50_q84": [
+          [
+            16.539705214492592,
+            81.60498424068382,
+            113.96503858468196
+          ],
+          [
+            18.955558774817067,
+            92.95054330484058,
+            129.6779282535844
+          ],
+          [
+            20.24940521178153,
+            99.05119185969573,
+            138.16024760104827
+          ]
+        ],
+        "source_M_G_q16_q50_q84": [
+          1.1096523907267057,
+          1.2164991642117022,
+          1.3474249136337233
+        ],
+        "source_mag_brighter_than_single_dwarf_q16_q50_q84": [
+          3.868646982818565,
+          4.222470900155633,
+          4.468573085607321
+        ],
+        "nominal": {
+          "pi_rel_mas": 0.5486056508094281,
+          "theta_E_mas": 1.9940545414338335,
+          "mu_rel_geo_mas_per_yr": 24.412870279722572,
+          "separation_rectilinear_mas": [
+            18.066596405215144,
+            91.30434703795801,
+            127.92359171570206
+          ],
+          "separation_sky_min_unknown_PA_mas": [
+            17.038255130505476,
+            88.79754781618028,
+            124.919907087682
+          ],
+          "separation_sky_max_unknown_PA_mas": [
+            19.09493767992481,
+            93.81114625973574,
+            130.9272763437221
+          ],
+          "source_M_G": 1.1702231585095064,
+          "source_mag_brighter_than_single_dwarf": 4.255860501161047
+        }
+      }
+    },
+    "photometric_box": {
+      "G_blend_bounds_mag": [
+        16.332758671525298,
+        16.70380880053647
+      ],
+      "tE_days": 29.83378901839577,
+      "lens_and_source_photometry_min_max": {
+        "M_L_sun": [
+          0.8106107810884727,
+          1.019764226921335
+        ],
+        "D_L_kpc": [
+          1.0722310021860721,
+          2.384508464485607
+        ],
+        "lens_BP_RP_dereddened": [
+          0.8098238487191101,
+          1.1258203520066998
+        ],
+        "lens_M_G": [
+          4.521026291420302,
+          5.916850274931627
+        ],
+        "lens_AG": [
+          0.26446659593084887,
+          0.29578816699617116
+        ],
+        "G_source": [
+          15.914483848136486,
+          16.152592872873647
+        ],
+        "BP_RP_source": [
+          0.9853236330861641,
+          1.221692929479211
+        ]
+      },
+      "conditional_on_DS_kpc": {
+        "2": {
+          "pi_rel_mas": [
+            0.0001972974530843885,
+            0.432634850103376
+          ],
+          "theta_E_mas": [
+            0.03978119647565917,
+            1.6899965592774986
+          ],
+          "mu_rel_geo_mas_per_yr": [
+            0.4870344160366335,
+            20.690340167502413
+          ],
+          "separation_rectilinear_mas": [
+            [
+              0.3604268621085505,
+              15.311760600446917
+            ],
+            [
+              1.82151294918294,
+              77.38205206276591
+            ],
+            [
+              2.552063361444023,
+              108.41751083423392
+            ]
+          ],
+          "separation_sky_min_unknown_PA_mas": [
+            [
+              0.3600570352318087,
+              14.500802360073857
+            ],
+            [
+              1.8206114179990724,
+              75.40516993631876
+            ],
+            [
+              2.5509831331851585,
+              106.04878086055619
+            ]
+          ],
+          "separation_sky_max_unknown_PA_mas": [
+            [
+              0.3607966889852923,
+              16.122718840819978
+            ],
+            [
+              1.8224144803668076,
+              79.35893418921306
+            ],
+            [
+              2.553143589702888,
+              110.78624080791165
+            ]
+          ]
+        },
+        "3.4": {
+          "pi_rel_mas": [
+            0.12525599530554643,
+            0.6385172030445525
+          ],
+          "theta_E_mas": [
+            1.0199245137478883,
+            2.0531059970979433
+          ],
+          "mu_rel_geo_mas_per_yr": [
+            12.486762188225994,
+            25.13582719840349
+          ],
+          "separation_rectilinear_mas": [
+            [
+              9.240752532485244,
+              18.601616282784185
+            ],
+            [
+              46.70059911640977,
+              94.00821219762189
+            ],
+            [
+              65.43071133034509,
+              131.71189045459295
+            ]
+          ],
+          "separation_sky_min_unknown_PA_mas": [
+            [
+              9.005964739673614,
+              17.40473908413685
+            ],
+            [
+              46.12825424338182,
+              91.09057103712317
+            ],
+            [
+              64.74491907298952,
+              128.21592882043635
+            ]
+          ],
+          "separation_sky_max_unknown_PA_mas": [
+            [
+              9.475540325296874,
+              19.79849348143152
+            ],
+            [
+              47.27294398943772,
+              96.9258533581206
+            ],
+            [
+              66.11650358770066,
+              135.20785208874955
+            ]
+          ]
+        },
+        "5": {
+          "pi_rel_mas": [
+            0.21937364236436996,
+            0.7326348501033759
+          ],
+          "theta_E_mas": [
+            1.3497737940358636,
+            2.1992209144888424
+          ],
+          "mu_rel_geo_mas_per_yr": [
+            16.525050772719755,
+            26.92468725718176
+          ],
+          "separation_rectilinear_mas": [
+            [
+              12.229263477240302,
+              19.925451306566718
+            ],
+            [
+              61.80383352241476,
+              100.69856436586718
+            ],
+            [
+              86.59136856539557,
+              141.08552826012993
+            ]
+          ],
+          "separation_sky_min_unknown_PA_mas": [
+            [
+              11.818055589217575,
+              18.552154012708286
+            ],
+            [
+              60.80142737667753,
+              97.35086193265919
+            ],
+            [
+              85.3902704061068,
+              137.07426072404013
+            ]
+          ],
+          "separation_sky_max_unknown_PA_mas": [
+            [
+              12.640471365263029,
+              21.29874860042515
+            ],
+            [
+              62.806239668151996,
+              104.04626679907518
+            ],
+            [
+              87.79246672468435,
+              145.09679579621974
+            ]
+          ]
+        },
+        "8": {
+          "pi_rel_mas": [
+            0.29437364236436997,
+            0.807634850103376
+          ],
+          "theta_E_mas": [
+            1.5635732425663729,
+            2.3090460575341454
+          ],
+          "mu_rel_geo_mas_per_yr": [
+            19.142561023516844,
+            28.269257786676437
+          ],
+          "separation_rectilinear_mas": [
+            [
+              14.166336043711246,
+              20.920492562117225
+            ],
+            [
+              71.59334461127251,
+              105.72726983291594
+            ],
+            [
+              100.30713851780268,
+              148.13108617598502
+            ]
+          ],
+          "separation_sky_min_unknown_PA_mas": [
+            [
+              13.614543392317175,
+              19.40661050488745
+            ],
+            [
+              70.24823338884507,
+              102.03686232301773
+            ],
+            [
+              98.69540596791089,
+              143.70918424929218
+            ]
+          ],
+          "separation_sky_max_unknown_PA_mas": [
+            [
+              14.718128695105316,
+              22.434374619347
+            ],
+            [
+              72.93845583369996,
+              109.41767734281414
+            ],
+            [
+              101.91887106769448,
+              152.55298810267786
+            ]
+          ]
+        }
+      },
+      "rectilinear_envelope_over_DS_2_to_8_kpc": {
+        "theta_E_mas": [
+          0.0,
+          2.3090460575341454
+        ],
+        "mu_rel_geo_mas_per_yr": [
+          0.0,
+          28.269257786676437
+        ],
+        "separation_rectilinear_mas": [
+          [
+            0.0,
+            20.920492562117225
+          ],
+          [
+            0.0,
+            105.72726983291594
+          ],
+          [
+            0.0,
+            148.13108617598502
+          ]
+        ]
+      },
+      "apparent_sky_separation_envelope_unknown_PA_over_DS_2_to_8_kpc_mas": [
+        [
+          0.0,
+          22.434374619347
+        ],
+        [
+          0.0,
+          109.41767734281414
+        ],
+        [
+          0.0,
+          152.55298810267786
+        ]
+      ]
+    }
+  },
+  "quadrature": {
+    "mass_bins": 745,
+    "fine_field_distance_bins": 1920,
+    "lens_integration_source_nodes": 130,
+    "lens_distance_order": 180,
+    "timescale_order": 9,
+    "largest_discarded_field_probability": 7.934139280699177e-18
+  }
+}

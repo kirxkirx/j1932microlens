@@ -1,0 +1,1 @@
+https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/detection.csv?objID=80802931820339288&columns=%5BobjID%2CdetectID%2CfilterID%2CobsTime%2Cra%2Cdec%2CpsfFlux%2CpsfFluxErr%2CpsfQfPerfect%2CinfoFlag%2CinfoFlag2%2CinfoFlag3%5D&pagesize=5000

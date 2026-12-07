@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="PROVIDER" value="ARI (Astronomisches Rechen Institut - Heidelberg, Germany)">ARI's TAP access to the Gaia Archive.</INFO>
+<INFO name="QUERY" value="SELECT source_id, ref_epoch, ra, dec, phot_g_mean_mag, bp_rp, parallax, parallax_error, pmra, pmdec, ruwe, phot_variable_flag FROM gaiadr4.gaia_source WHERE source_id = 6771631226280730240"/>
+<COOSYS ID="GDR4_ICRS" system="ICRS" epoch="2017.5" />
+<TIMESYS ID="J2017.5" timeorigin="2455197.5" timescale="TCB" refposition="barycenter" />
+<TABLE name="result_S1796584266484">
+<FIELD ID="source_id" datatype="long" name="source_id" ucd="meta.id;meta.main">
+<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+</FIELD>
+<FIELD ID="ref_epoch" datatype="double" name="ref_epoch" ref="J2017.5" ucd="meta.ref;time.epoch" unit="yr">
+<DESCRIPTION>Reference epoch</DESCRIPTION>
+</FIELD>
+<FIELD ID="ra" datatype="double" name="ra" ref="GDR4_ICRS" ucd="pos.eq.ra;meta.main" unit="deg">
+<DESCRIPTION>Right ascension</DESCRIPTION>
+</FIELD>
+<FIELD ID="dec" datatype="double" name="dec" ref="GDR4_ICRS" ucd="pos.eq.dec;meta.main" unit="deg">
+<DESCRIPTION>Declination</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_g_mean_mag" datatype="float" name="phot_g_mean_mag" ucd="phot.mag;em.opt" unit="mag">
+<DESCRIPTION>G-band mean magnitude</DESCRIPTION>
+</FIELD>
+<FIELD ID="bp_rp" datatype="float" name="bp_rp" ucd="phot.color;em.opt.B;em.opt.R" unit="mag">
+<DESCRIPTION>BP - RP colour</DESCRIPTION>
+</FIELD>
+<FIELD ID="parallax" datatype="double" name="parallax" ucd="pos.parallax.trig" unit="mas">
+<DESCRIPTION>Parallax</DESCRIPTION>
+</FIELD>
+<FIELD ID="parallax_error" datatype="float" name="parallax_error" ucd="stat.error;pos.parallax.trig" unit="mas">
+<DESCRIPTION>Standard error of parallax</DESCRIPTION>
+</FIELD>
+<FIELD ID="pmra" datatype="double" name="pmra" ucd="pos.pm;pos.eq.ra" unit="mas / yr">
+<DESCRIPTION>Proper motion in right ascension direction</DESCRIPTION>
+</FIELD>
+<FIELD ID="pmdec" datatype="double" name="pmdec" ucd="pos.pm;pos.eq.dec" unit="mas / yr">
+<DESCRIPTION>Proper motion in declination direction</DESCRIPTION>
+</FIELD>
+<FIELD ID="ruwe" datatype="float" name="ruwe" ucd="stat.error">
+<DESCRIPTION>Renormalised unit weight error</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_variable_flag" arraysize="*" datatype="char" name="phot_variable_flag" ucd="meta.code;src.var">
+<DESCRIPTION>Photometric variability flag</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>6771631226280730240</TD>
+    <TD>2017.5</TD>
+    <TD>293.1820345612788</TD>
+    <TD>-22.65922332755764</TD>
+    <TD>15.486368</TD>
+    <TD>1.1047297</TD>
+    <TD>0.061993001913532846</TD>
+    <TD>0.2092366</TD>
+    <TD>-4.2347571442235505</TD>
+    <TD>-13.092964518303473</TD>
+    <TD>7.0618434</TD>
+    <TD>VARIABLE</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+<RESOURCE type="meta" utype="adhoc:service" name="Datalink_Gaia_SourceID">
+<DESCRIPTION>Get all the linked data the specified Gaia source ID.</DESCRIPTION>
+<PARAM arraysize="49" datatype="char" name="accessURL" ucd="meta.ref.url" value="https://gaia.ari.uni-heidelberg.de/datalink/links">
+<DESCRIPTION>URL to invoke the service.</DESCRIPTION>
+</PARAM>
+<PARAM arraysize="37" datatype="char" name="standardID" ucd="meta.ref.ivoid" value="ivo://ivoa.net/std/DataLink#links-1.0">
+<DESCRIPTION>URI describing the IVOA standard implemented by this service.</DESCRIPTION>
+</PARAM>
+<GROUP name="inputParams">
+<PARAM name="sourceid" datatype="long" ref="source_id" value=""/>
+<PARAM name="release" datatype="char" arraysize="*" value="Gaia DR4"/>
+</GROUP>
+</RESOURCE>
+</VOTABLE>

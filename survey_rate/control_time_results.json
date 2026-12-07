@@ -1,0 +1,131 @@
+{
+  "days": 349.0,
+  "draws_per_replicate": 131072,
+  "seeds": 4,
+  "target_only": false,
+  "pair_efficiency_at_14": 0.9,
+  "pair_efficiency_at_13": 0.95,
+  "bright_baseline": 14.5846320171308,
+  "bright_peak": 12.5,
+  "disc_baseline": 15.609354242079137,
+  "disc_peak": 13.524722224948334,
+  "bright_days_above_13": 7.725444785685276,
+  "disc_days_above_14": 7.4174830172362025,
+  "native_days_above_14": 3.6772472293807974,
+  "efficiencies": {
+    "bright": {
+      "mean_detection_probability": 0.5223216333492071,
+      "full_sky_years": 0.4990835045554368,
+      "replicate_min": 0.5221481031204054,
+      "replicate_max": 0.5225008953506272
+    },
+    "bright_depth": {
+      "mean_detection_probability": 0.5216412428792682,
+      "full_sky_years": 0.4984333847087326,
+      "replicate_min": 0.5215274198686815,
+      "replicate_max": 0.5218035884211432
+    },
+    "disc13": {
+      "mean_detection_probability": 0.0,
+      "full_sky_years": 0.0,
+      "replicate_min": 0.0,
+      "replicate_max": 0.0
+    },
+    "impact_population13": {
+      "mean_detection_probability": 0.22955197207605582,
+      "full_sky_years": 0.2193391875552183,
+      "replicate_min": 0.22940645564599138,
+      "replicate_max": 0.22971411791281054
+    },
+    "disc14": {
+      "mean_detection_probability": 0.5157079778970527,
+      "full_sky_years": 0.4927640911322968,
+      "replicate_min": 0.515386424093389,
+      "replicate_max": 0.5158328387448199
+    },
+    "disc14_depth": {
+      "mean_detection_probability": 0.502243054894258,
+      "full_sky_years": 0.4798982235676825,
+      "replicate_min": 0.5019905530764873,
+      "replicate_max": 0.5023989439630336
+    },
+    "native14_depth": {
+      "mean_detection_probability": 0.39602885159287643,
+      "full_sky_years": 0.37840949816814207,
+      "replicate_min": 0.3952392831034456,
+      "replicate_max": 0.3965226551514397
+    },
+    "disc14_depth_geometric": {
+      "mean_detection_probability": 0.507537841796875,
+      "full_sky_years": 0.4849574450023528,
+      "replicate_min": 0.5072860717773438,
+      "replicate_max": 0.507720947265625
+    },
+    "disc14_depth_once_per_event": {
+      "mean_detection_probability": 0.45678405761718754,
+      "full_sky_years": 0.4364617005021176,
+      "replicate_min": 0.4565574645996094,
+      "replicate_max": 0.45694885253906253
+    },
+    "disc14_depth_inside_10deg": {
+      "mean_detection_probability": 0.49826063733969994,
+      "full_sky_years": 0.47609298406996653,
+      "replicate_min": 0.4975183298694298,
+      "replicate_max": 0.4993451554210125
+    },
+    "disc14_depth_outside_10deg": {
+      "mean_detection_probability": 0.5030801670519944,
+      "full_sky_years": 0.4806980925424943,
+      "replicate_min": 0.502739155402496,
+      "replicate_max": 0.5033049682638984
+    },
+    "bright_geometric": {
+      "mean_detection_probability": 0.5245704650878906,
+      "full_sky_years": 0.5012322856007497,
+      "replicate_min": 0.5243911743164062,
+      "replicate_max": 0.5247573852539062
+    },
+    "disc14_geometric": {
+      "mean_detection_probability": 0.5205745697021484,
+      "full_sky_years": 0.4974141679015737,
+      "replicate_min": 0.5202407836914062,
+      "replicate_max": 0.5207061767578125
+    },
+    "boo_fixed": {
+      "mean_detection_probability": 0.5870286532482069,
+      "full_sky_years": 0.5609117042672804,
+      "replicate_min": 0.5867896006078197,
+      "replicate_max": 0.5873865528556119
+    },
+    "vul_fixed": {
+      "mean_detection_probability": 0.56527166596836,
+      "full_sky_years": 0.5401226869896171,
+      "replicate_min": 0.5650218726422236,
+      "replicate_max": 0.5655627659991092
+    },
+    "boo_depth": {
+      "mean_detection_probability": 0.5328336938961881,
+      "full_sky_years": 0.5091278827372201,
+      "replicate_min": 0.5325718506292145,
+      "replicate_max": 0.5331154526290282
+    },
+    "vul_depth": {
+      "mean_detection_probability": 0.56291806004273,
+      "full_sky_years": 0.5378737931688234,
+      "replicate_min": 0.5627844272314382,
+      "replicate_max": 0.5630788297019085
+    },
+    "boo_ref": {
+      "mean_detection_probability": 0.5219904158716103,
+      "full_sky_years": 0.4987670229683559,
+      "replicate_min": 0.5217897660973699,
+      "replicate_max": 0.5222188516279749
+    },
+    "vul_ref": {
+      "mean_detection_probability": 0.5487314320268004,
+      "full_sky_years": 0.5243183293014465,
+      "replicate_min": 0.5486367479578956,
+      "replicate_max": 0.5488547341972976
+    }
+  }
+}
