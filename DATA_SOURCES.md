@@ -54,7 +54,7 @@ Retrieved on 2026 December 7 from the Gaia DataLink server,
 ## Catalog data for the blending check: `blending_inputs/`
 
 Answers of catalog services saved on 2026 December 6, one directory per request, each with the request
-(`request.json`) and the answer (`result.csv`): Gaia DR3 and DR4 (ESA archive and the ARI Heidelberg mirror),
+(`request.json`) and the answer (`result.csv`, or `result.xml` for the filter curves): Gaia DR3 and DR4 (ESA archive and the ARI Heidelberg mirror),
 Gaia DR3 synthetic photometry, Pan-STARRS1 (MAST), DELVE DR2 and NSC DR2 (NOIRLab), VHS (ESO), and the ATLAS and
 Gaia filter curves (SVO Filter Profile Service).
 
@@ -69,8 +69,10 @@ from https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt.
 
 Saved on 2026 December 6. Each directory in `dl/` holds one answer (`body`) and its address (`url.txt`):
 Pan-STARRS1 DR2 (MAST), ZTF DR24 (IRSA), NEOWISE (IRSA), ASAS-SN, the ALeRCE, ANTARES and Fink brokers, GALEX
-and TESS (MAST). `ztf_image_inventory/` lists the ZTF images of the field; `extended_asas_sn.csv` is the
-ASAS-SN Sky Patrol lightcurve from 2014.
+and TESS (MAST). For the requests sent by POST (NEOWISE, GALEX, TESS) `url.txt` gives only the service address.
+`ztf_image_inventory/` lists the ZTF images of the field; `extended_asas_sn.csv` is the ASAS-SN Sky Patrol
+lightcurve from 2014. `out/fit_replay/fit_results.json` is the result of an independent repetition of the
+lightcurve fit, which `verify_archival.py` compares with `model/fit_results.json`.
 
 ## Survey logs: `survey_rate/`
 
@@ -84,12 +86,13 @@ December 6.
 | `footprints.npz` | measured sky outline of every field and camera |
 | `injection_recovery.csv` | recovery of artificial stars in two fields |
 
-## Libraries that are downloaded, not stored
+## Libraries that are not stored
 
 - MILES stellar library v9.1 (Falcon-Barroso et al. 2011), fetched by `classify_soar_spectrum.py` from
   https://research.iac.es/proyecto/miles/ together with the stellar-parameter tables it uses from VizieR.
 - Pickles (1998) spectra, needed by `atlas_colors/atlas_dwarf_colors.py`, from
-  https://ssb.stsci.edu/trds/grid/pickles/dat_uvk/.
+  https://ssb.stsci.edu/trds/grid/pickles/dat_uvk/. This script does not fetch them: download the directory and the
+  two ATLAS filter curves by hand and pass them as arguments (see `atlas_colors/README.md`).
 
 ## Acknowledgment of the Gaia data
 

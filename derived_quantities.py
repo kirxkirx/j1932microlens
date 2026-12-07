@@ -227,8 +227,8 @@ print("  deficits at a nearly fixed scan direction (31-37 deg): "
 
 def transit_means(rows, column, need_epoch=True):
     """Per transit: epoch, scan angle, mean along-scan separation (mas), its standard error, and the
-    median flux ratio of the fits with q free.  One transit has no epoch astrometry and therefore no
-    epoch and scan angle in the table; it is dropped unless need_epoch is False."""
+    median flux ratio of the fits with q free.  For one transit the epoch astrometry gives no scan angle
+    and no sample size; it is dropped unless need_epoch is False."""
     grouped = {}
     for r in rows:
         grouped.setdefault(r["transit_id"], []).append(r)
@@ -240,7 +240,7 @@ def transit_means(rows, column, need_epoch=True):
             year = angle = float("nan")
         if need_epoch and (not (np.isfinite(year) and np.isfinite(angle)) or year <= 2014.75):
             continue
-        # separations are stored in samples; the one transit without epoch astrometry has no sample size
+        # separations are stored in samples; one transit has no sample size in the table (see above)
         s = np.array([float(r[column]) * (float(r["dw"]) if r["dw"] not in ("", "nan") else PIXEL_AL_MAS) for r in group])
         median = np.median(s)
         good = np.abs(s - median) <= max(3 * 1.4826 * np.median(np.abs(s - median)), 3.0)

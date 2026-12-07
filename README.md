@@ -66,7 +66,8 @@ analysis of the Gaia epoch images step by step.
   J1932 is the only microlensing event the survey has found since it began operating.
 - **Literature values.** The list of bright events in `literature/` was compiled by hand from the sources it cites.
 - **Downloads.** The archive queries are not repeated; their saved answers are in the repository with the query
-  and the date. The only exceptions are the MILES and Pickles spectral libraries, which the scripts download.
+  and the date. The MILES library is the exception: `classify_soar_spectrum.py` downloads it. The Pickles spectra
+  for `atlas_colors/` have to be downloaded by hand; that script is not part of `run_all.sh`.
 
 ## Use of AI tools
 

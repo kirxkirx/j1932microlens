@@ -36,7 +36,8 @@ CCDs AF2 to AF9.
 4. Tests, run with `../run_all.sh slow`:
    - `img_controls.py` fits single reference stars with two LSFs, and injects synthetic pairs made of two
      reference-star windows (`out/ctl_controls.csv`, `out/ctl_injections.csv`). It also saves the LSF of every
-     transit (`out/ctl_lsf_tables.npz`). `controls_report.py` summarizes the two tables.
+     transit (`out/ctl_lsf_tables.npz`) and the offsets of the reference-star centroids from their published
+     positions (`out/ctl_caloffsets.csv`). `controls_report.py` summarizes the two tables.
    - `img_fit_variants.py` repeats the fits with other flux ratios (`out/var_q.csv`), with the LSF built from
      half of the reference stars (`out/var_half.csv`) and from stars on the same CCD row (`out/var_row.csv`).
      `variants_fit.py` fits the motion to each variant.
@@ -60,8 +61,8 @@ fitting routines used by the scripts above.
 | `chi2_f`, `s_f`, `q_f` | the same with q free |
 | `dw` | sample size in mas; multiply `s_q` by it to get the separation in mas |
 
-One transit (2016.33) has no epoch astrometry and therefore no `psi` and `dw`; it is used for the flux ratio but
-not for the motion.
+For one transit (2016.33) the epoch astrometry gives no scan angle and no sample size, so `psi` and `dw` are
+empty; it is used for the flux ratio (with the nominal sample size of 58.933 mas) but not for the motion.
 
 ## Result
 
