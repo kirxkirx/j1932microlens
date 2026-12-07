@@ -7,7 +7,7 @@ All positions refer to Gaia DR3 6771631226280730240 = Gaia DR4 67716312262807302
 
 | File | Source | Retrieved | Notes |
 |---|---|---|---|
-| `nmw.txt` | NMW-TexasTech survey images, measured with VaST | 2026-09-12 | 16 unfiltered measurements: JD (UTC), magnitude on a V zero point, error. Not converted to standard V. |
+| `nmw.txt` | NMW-TexasTech survey images, measured with VaST | 2026-09-12 | 16 unfiltered measurements: JD (UTC), magnitude on a V zero point, error. Not converted to standard V. The two discovery images (2026 April 5; clouds in the field, faulty flat-field frame) are not among them. |
 | `export.csv` | ASAS-SN Sky Patrol, https://asas-sn.osu.edu/sky-patrol/ | 2026-09-12 | g band, nine cameras |
 | `atlas.txt` | ATLAS forced photometry server, https://fallingstar-data.com/forcedphot/ | 2026-09-10 | cyan (c) and orange (o) fluxes at the position above |
 

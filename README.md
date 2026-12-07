@@ -58,6 +58,9 @@ analysis of the Gaia epoch images step by step.
 
 - **The unfiltered photometry.** `lightcurves/nmw.txt` holds the 16 magnitudes measured with VaST on the survey
   images; the images are not here. The survey's nightly reports are at https://tau.kirx.net/unmw/uploads/.
+  The two discovery images of 2026 April 5 are not among the 16: clouds were present in the field, and the images
+  were calibrated with a faulty flat-field frame. They are available at the address given in the discovery
+  report, http://www.cbat.eps.harvard.edu/unconf/followups/J19324367-2239307.html.
 - **The reduction of the SOAR data.** The spectrum and the acquisition image were reduced by hand with IRAF.
   They are given in reduced form in `image_and_spectrum/`, and Figure 2 is given as drawn (`figures/J1932_spectrum.pdf`).
 - **The survey logs.** `survey_rate/` holds an extract of the logs frozen on 2026 December 6: every pair of

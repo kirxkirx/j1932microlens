@@ -33,7 +33,8 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else VER.parent / "figures" / "Gaia
 T0, T_EVENT, T_DR4_END = 2017.5, 2026.26, 2020.05
 FLOOR, SMIN, Q = 1.5, 40.0, 0.5            # mas, mas, adopted flux ratio B/A
 PROFILE_EPOCHS = [2015.3042, 2017.8249, 2019.7879]
-SOURCE, LENS, INK, GREY = "#354f67", "#af421e", "#191919", "0.55"   # colours of Figures 1 and 3
+SOURCE, LENS, INK = "#354f67", "#af421e", "#191919"   # colours of Figures 1 and 3
+SAMPLE_MS, SAMPLE_MEW = 2.7, 0.35           # window samples: black dots with a thin white rim (points)
 
 
 def transit_means(path, column):
@@ -128,7 +129,8 @@ for k, want in enumerate(PROFILE_EPOCHS):
         dw = float(row["dw"])
         sign = sign or (1.0 if sep_samp > 0 else -1.0)
         x = sign * (np.arange(len(samples)) - c) * dw          # mas from star A, positive toward star B
-        ax.plot(x, (samples - bkg) / (flux * (1 + Q)) * 100, ".", ms=3.0, color=GREY, mec="none", zorder=3)
+        ax.plot(x, (samples - bkg) / (flux * (1 + Q)) * 100, "o", ms=SAMPLE_MS, color=INK, mec="white", mew=SAMPLE_MEW,
+                zorder=5)                                      # the measured samples, drawn on top of the fitted LSFs
         seps.append(abs(sep_samp) * dw)
     sep = float(np.median(seps))
     pix = float(windows[tid][0]["dw"])

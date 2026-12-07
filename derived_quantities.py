@@ -412,19 +412,56 @@ show("    largest shift of the closest approach in all these fits", largest_shif
 if largest_shift > ADOPTED_DATE_ERROR:
     failures.append("a variant shifts the closest approach by more than the adopted uncertainty")
 
+# Synthetic pairs passed through the whole measurement (scripts/inject_run.py, inject_analyze.py; INJECTION_TEST.md).
+# Case S: pairs that do not move; case M: pairs with the motion measured for B.  "truth" is the motion fitted to the
+# separations actually put into the windows.
 injected = read_csv(GAIA / "out/inject_trajectories_1932.csv")
 static = np.array([float(r["fit_speed"]) for r in injected if r["case_name"] == "S"])
 moving = [r for r in injected if r["case_name"] == "M"]
 good = [r for r in moving if float(r["fit_reduced"]) <= 2]
+poor = [r for r in moving if float(r["fit_reduced"]) > 2]
 error = lambda key: np.array([float(r["fit_" + key]) - float(r["truth_" + key]) for r in good])
 wrap = lambda a: (a + 180) % 360 - 180
-print("  End-to-end injection test (INJECTION_TEST.md; not quoted in the paper):")
-print(f"    {len(static)} static pairs: recovered speed {static.mean():.2f} +/- {static.std(ddof=1):.2f} mas/yr, largest {static.max():.2f}")
-print(f"    {len(moving)} pairs moving as measured: {len(good)} with a reduced chi-square below 2; for these the rms errors are "
-      f"{np.sqrt(np.mean(error('speed') ** 2)):.2f} mas/yr, {np.sqrt(np.mean(wrap(error('PA')) ** 2)):.1f} deg, "
-      f"{np.sqrt(np.mean(error('date') ** 2)):.2f} yr and {np.sqrt(np.mean(error('miss') ** 2)):.1f} mas")
-if static.max() > 0.5 * motion["mu"][0]:
-    failures.append("a static synthetic pair is recovered with more than half of the measured speed")
+rms = lambda a: float(np.sqrt(np.mean(a ** 2)))
+print("  Synthetic pairs passed through the whole measurement (INJECTION_TEST.md):")
+show("    sets of static pairs", len(static), 20, 0, "d")
+show("    largest speed measured for a static set", float(static.max()), fmt=".2f", unit="mas/yr", note="paper: at most 5 mas/yr")
+if static.max() > 5.0:
+    failures.append("a static synthetic pair is recovered with a speed above 5 mas/yr")
+show("    median speed measured for the static sets", float(np.median(static)), 0.5, 0.05, ".2f", "mas/yr")
+show("    sets of pairs with the motion measured for B", len(moving), 20, 0, "d")
+reduced = sorted(float(r["fit_reduced"]) for r in good)
+show("    of these, fits as good as that of J1932", len(good), 13, 0, "d",
+     note=f"chi-square per degree of freedom {reduced[0]:.2f}-{reduced[-1]:.2f}; {chi2 / (n_fit - 4):.2f} for J1932")
+show("       rms error of the speed", rms(error("speed")), 0.5, 0.05, ".2f", "mas/yr")
+show("       rms error of the direction", rms(wrap(error("PA"))), 5, 0.5, ".1f", "deg")
+show("       rms error of the date of closest approach", rms(error("date")), 0.25, 0.005, ".3f", "yr")
+show("       rms error of the distance of closest approach", rms(error("miss")), 8, 0.5, ".1f", "mas")
+show("    smallest chi-square of the other fits", min(float(r["fit_chi2"]) for r in poor), 139, 0.5, ".1f",
+     note=f"{len(poor)} fits, up to {max(float(r['fit_chi2']) for r in poor):.0f}")
+# what makes these fits poor: the contribution of every transit to chi-square
+inj_transits = [x for x in read_csv(GAIA / "out/inject_transits_1932.csv") if x["case_name"] == "M" and x["fitted_selected"] == "1"]
+dominated, exchanged = 0, 0
+for r in poor:
+    dE, dN, muE, muN = (float(r["fit_" + key]) for key in ("dE", "dN", "muE", "muN"))
+    worst = (0.0, 0.0, 0.0)
+    total = 0.0
+    for x in inj_transits:
+        if x["rep"] != r["rep"]:
+            continue
+        year, rad = float(x["year"]), math.radians(float(x["psi"]))
+        model = (dE + muE * (year - T0_GAIA)) * math.sin(rad) + (dN + muN * (year - T0_GAIA)) * math.cos(rad)
+        part = ((float(x["fitted_mean"]) - model) / math.hypot(float(x["fitted_sem"]), 1.5)) ** 2
+        total += part
+        if part > worst[0]:
+            worst = (part, float(x["fitted_mean"]), float(x["injected_mean"]))
+    dominated += worst[0] > 0.8 * total
+    exchanged += worst[1] * worst[2] < 0
+show("       of these, fits in which one transit gives more than 80% of chi-square", dominated, 7, 0, "d",
+     note="paper: a single transit was fitted wrongly")
+show("       of these, with the two stars exchanged on that transit", exchanged, fmt="d", note="paper: usually")
+if exchanged <= len(poor) / 2:
+    failures.append("the poor fits of the injection test are not mostly exchanges of the two stars")
 
 # ------------------------------------------------------------------------------------------------
 print("\n4. The lens (Section 4.2)")
@@ -476,6 +513,13 @@ theta_E = MU * t_E / 365.25
 theta_hi = theta_E * math.hypot((p84[2] - t_E) / t_E, MU_ERR / MU)
 theta_lo = theta_E * math.hypot((t_E - p16[2]) / t_E, MU_ERR / MU)
 show("theta_E = mu t_E", theta_E, 1.2, 0.05, ".3f", "mas", note=f"+{theta_hi:.2f} -{theta_lo:.2f}; paper: +-0.1")
+# What the Gaia data, which end in 2019, forecast on their own (not quoted in the paper): the date of the
+# conjunction (above) and the chance that B passes close enough to A for a photometric event.
+_miss = (_draw[:, 0] * _draw[:, 3] - _draw[:, 1] * _draw[:, 2]) / np.hypot(_draw[:, 2], _draw[:, 3])
+print("  forecast from the Gaia data alone (not quoted in the paper): the last transit in the fit is %.1f yr before the peak;"
+      % (t_event - float(np.max(t[np.abs(s) > 40]))))
+print("     chance of a pass within theta_E (magnification above 1.34): %.1f %%; within u_0 theta_E, as observed: %.1f %%"
+      % (100 * np.mean(np.abs(_miss) < theta_E), 100 * np.mean(np.abs(_miss) < u_0 * theta_E)))
 angle_between = math.radians(pa_parallax - PA_MU)
 pi_E = pi_par / math.cos(angle_between)
 pi_E_err = pi_par_err / math.cos(angle_between)

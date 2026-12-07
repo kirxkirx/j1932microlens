@@ -49,10 +49,12 @@ CCDs AF2 to AF9.
    - `orientation_check.py` fits the published along-scan centroids and recovers the catalog proper motion, which
      fixes the sign convention: the window coordinate increases toward the scan position angle.
    - `inject_run.py` and `inject_analyze.py` (run with `../run_all.sh inject`, about 3 CPU-hours) pass synthetic
-     pairs through the whole procedure. For every transit of J1932 a pair is built from the windows of two
-     reference stars that are not used for the LSF of that transit, with the separation that a chosen sky
-     trajectory would show at that epoch and scan angle. The windows and the motion are then fitted as for the
-     real target. `INJECTION_TEST.md` gives the method and the results; the tables are
+     pairs through the whole procedure. On every transit of J1932 the reference stars are divided at random into
+     two halves. One half gives the LSF. From the other half a pair is made in every CCD window: the window of
+     one star plus the window of another, scaled to 49% of its flux and shifted by a whole number of samples so
+     that the separation is the one that a chosen relative motion gives at that epoch and scan angle. The
+     windows and the motion are then fitted as for the real target, for pairs that do not move and for pairs
+     with the motion measured for B, with 20 random divisions each. `INJECTION_TEST.md` gives the method and the results; the tables are
      `out/inject_trajectories_1932.csv`, `out/inject_transits_1932.csv` and `out/inject_window_errors_1932.csv`.
 5. `make_fig_gaia_pair.py` draws Figure 3 (`../figures/Gaia_epoch_images.pdf`).
 
@@ -83,10 +85,12 @@ empty; it is used for the flux ratio (with the nominal sample size of 58.933 mas
   from stars on the same CCD row) and fits to half of the CCD strips give dates between 2025.8 and 2026.5, so
   the paper adopts 0.5 yr.
 - Control pair: change of the separation 0.0 +/- 0.2 mas/yr.
-- Injection test: 20 static pairs at the geometry of J1932 come out with speeds of 0.8 +/- 1.0 mas/yr (at most
-  5.0). Of 20 pairs moving as measured, 13 give a fit as good as that of J1932 and are recovered with errors of
-  0.5 mas/yr, 5 deg, 0.25 yr and 8 mas (rms) in speed, direction, date and miss distance. In the other 7 some
-  scans are fitted with the two stars swapped, which shows as a chi-square of 140 to 5600 against 27.7 for J1932.
+- Synthetic pairs passed through the whole measurement: 20 sets of static pairs at the dates and scan
+  directions of J1932 come out with speeds of at most 5.0 mas/yr (median 0.5). Of 20 sets with the motion
+  measured for B, 13 give a fit as good as that of J1932 and return the speed, the direction, and the date and
+  distance of closest approach with rms errors of 0.5 mas/yr, 5 deg, 0.25 yr and 8 mas. In each of the other 7
+  a single transit with a separation of 40-60 mas is fitted wrongly, in 5 of them with the two stars exchanged;
+  this raises chi-square to between 139 and 5628, against 27.7 for J1932.
 
 Which star is the lens does not follow from Gaia alone; it follows from the lightcurve, in which the fainter
 star is the one that was not magnified.
