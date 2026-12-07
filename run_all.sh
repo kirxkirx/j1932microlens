@@ -54,6 +54,8 @@ if [ "$SLOW" = yes ]; then
     $PY $G/scripts/img_fit_variants.py q $G/out/imfit_allrow_windows.csv $G/out/ctl_lsf_tables.npz $G/out/var_q.csv 0.44 0.47 0.5 0.53 0.56
     $PY $G/scripts/img_fit_variants.py half $G/out/imfit_allrow_windows.csv $G/out/ctl_lsf_tables.npz $G/out/var_half.csv
     $PY $G/scripts/img_fit_variants.py row $G/out/imfit_allrow_windows.csv $G/out/ctl_lsf_tables.npz $G/out/var_row.csv
+    $PY $G/scripts/img_fit_strips.py $G/out/imfit_allrow_windows.csv $G/out/var_strips_halves.csv halves
+    $PY $G/scripts/img_fit_strips.py $G/out/imfit_allrow_windows.csv $G/out/var_strips_pairs.csv pairs
     $PY $G/scripts/pair_pipeline.py $G/downloads/control_pair/EPOCH_IMAGE_389636619892245248.csv \
         $G/downloads/control_pair/EPOCH_ASTROMETRY_389636619892245248.csv $G/downloads/control_pair_reference_stars \
         $G/out/control1 > $G/out/control1.log
@@ -61,7 +63,8 @@ else
     echo "slow control runs skipped (injections, variants, control pair); using the saved tables in $G/out/"
 fi
 $PY $G/scripts/relmotion.py $G/out/imfit_allrow_windows.csv 1.5 40
-$PY $G/scripts/variants_fit.py $G/out/imfit_allrow_windows.csv $G/out/var_q.csv $G/out/var_half.csv $G/out/var_row.csv
+$PY $G/scripts/variants_fit.py $G/out/imfit_allrow_windows.csv $G/out/var_q.csv $G/out/var_half.csv $G/out/var_row.csv \
+    $G/out/var_strips_halves.csv $G/out/var_strips_pairs.csv
 $PY $G/scripts/control_slope.py $G/out/control1_windows.csv $G/out/imfit_allrow_windows.csv
 $PY $G/scripts/orientation_check.py $G/downloads/target/EPOCH_ASTROMETRY.csv $G/out/imfit_allrow_windows.csv
 $PY $G/scripts/make_fig_gaia_pair.py

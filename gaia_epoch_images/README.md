@@ -40,7 +40,9 @@ CCDs AF2 to AF9.
      positions (`out/ctl_caloffsets.csv`). `controls_report.py` summarizes the two tables.
    - `img_fit_variants.py` repeats the fits with other flux ratios (`out/var_q.csv`), with the LSF built from
      half of the reference stars (`out/var_half.csv`) and from stars on the same CCD row (`out/var_row.csv`).
-     `variants_fit.py` fits the motion to each variant.
+     `img_fit_strips.py` builds the LSF separately for groups of CCD strips, AF2-5 and AF6-9
+     (`out/var_strips_halves.csv`) or four pairs of strips (`out/var_strips_pairs.csv`), and fits each target
+     window with the LSF of its own group. `variants_fit.py` fits the motion to each variant.
    - `pair_pipeline.py` applies the same fits to the control pair (`out/control1_windows.csv`), and
      `control_slope.py` measures the change of its separation.
    - `orientation_check.py` fits the published along-scan centroids and recovers the catalog proper motion, which
@@ -69,7 +71,10 @@ empty; it is used for the flux ratio (with the nominal sample size of 58.933 mas
 - Flux ratio B/A = 0.49 (scatter 0.01 between the 19 transits with a separation above 90 mas along the scan).
 - At 2017.5 star B lay 126.5 +/- 0.8 mas from star A at position angle 226 +/- 1 deg.
 - Relative proper motion 14.7 +/- 0.5 mas/yr toward position angle 46 +/- 4 deg.
-- Closest approach in 2026.1 +/- 0.3 at 1 +/- 7 mas; the microlensing event peaked at 2026.26.
+- Closest approach in 2026.1 at a signed miss distance of 1 +/- 7 mas; the microlensing event peaked at 2026.26.
+  The statistical uncertainty of the date is 0.3 yr. Other ways of building the LSF (per half of the CCD strips,
+  from stars on the same CCD row) and fits to half of the CCD strips give dates between 2025.8 and 2026.5, so
+  the paper adopts 0.5 yr.
 - Control pair: change of the separation 0.0 +/- 0.2 mas/yr.
 
 Which star is the lens does not follow from Gaia alone; it follows from the lightcurve, in which the fainter
