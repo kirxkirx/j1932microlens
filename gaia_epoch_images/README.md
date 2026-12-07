@@ -32,7 +32,8 @@ CCDs AF2 to AF9.
    an offset of star B from star A that changes linearly with time to the transits with |s| > 40 mas:
    `s = [dE + muE (t - 2017.5)] sin(psi) + [dN + muN (t - 2017.5)] cos(psi)`, where `psi` is the scan
    position angle. It prints the separation and position angle at 2017.5, the relative proper motion and the
-   epoch and distance of closest approach.
+   epoch and distance of closest approach. `transit_table.py` writes the separation of every transit, whether it
+   is in the fit, and its residual to `out/transit_separations.csv` (the data of the right panel of Figure 3).
 4. Tests, run with `../run_all.sh slow`:
    - `img_controls.py` fits single reference stars with two LSFs, and injects synthetic pairs made of two
      reference-star windows (`out/ctl_controls.csv`, `out/ctl_injections.csv`). It also saves the LSF of every

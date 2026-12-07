@@ -63,6 +63,7 @@ else
     echo "slow control runs skipped (injections, variants, control pair); using the saved tables in $G/out/"
 fi
 $PY $G/scripts/relmotion.py $G/out/imfit_allrow_windows.csv 1.5 40
+$PY $G/scripts/transit_table.py $G/out/imfit_allrow_windows.csv $G/out/transit_separations.csv
 $PY $G/scripts/variants_fit.py $G/out/imfit_allrow_windows.csv $G/out/var_q.csv $G/out/var_half.csv $G/out/var_row.csv \
     $G/out/var_strips_halves.csv $G/out/var_strips_pairs.csv
 $PY $G/scripts/control_slope.py $G/out/control1_windows.csv $G/out/imfit_allrow_windows.csv
