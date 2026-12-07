@@ -84,6 +84,8 @@ empty; it is used for the flux ratio (with the nominal sample size of 58.933 mas
   The statistical uncertainty of the date is 0.3 yr. Other ways of building the LSF (per half of the CCD strips,
   from stars on the same CCD row) and fits to half of the CCD strips give dates between 2025.8 and 2026.5, so
   the paper adopts 0.5 yr.
+- These observations ended 6.3 yr before the event. On their own they give a probability of 13% that B passes
+  within the Einstein radius of A (1.2 mas), and of 1% that it passes as close as it did (0.12 mas).
 - Control pair: change of the separation 0.0 +/- 0.2 mas/yr.
 - Synthetic pairs passed through the whole measurement: 20 sets of static pairs at the dates and scan
   directions of J1932 come out with speeds of at most 5.0 mas/yr (median 0.5). Of 20 sets with the motion

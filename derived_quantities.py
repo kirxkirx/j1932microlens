@@ -513,13 +513,14 @@ theta_E = MU * t_E / 365.25
 theta_hi = theta_E * math.hypot((p84[2] - t_E) / t_E, MU_ERR / MU)
 theta_lo = theta_E * math.hypot((t_E - p16[2]) / t_E, MU_ERR / MU)
 show("theta_E = mu t_E", theta_E, 1.2, 0.05, ".3f", "mas", note=f"+{theta_hi:.2f} -{theta_lo:.2f}; paper: +-0.1")
-# What the Gaia data, which end in 2019, forecast on their own (not quoted in the paper): the date of the
-# conjunction (above) and the chance that B passes close enough to A for a photometric event.
+# What the Gaia data alone predict (abstract and Section 4.2): the date of the conjunction (above) and the chance
+# that B passes close enough to A for a photometric event.  The miss distance is drawn from the motion fit.
 _miss = (_draw[:, 0] * _draw[:, 3] - _draw[:, 1] * _draw[:, 2]) / np.hypot(_draw[:, 2], _draw[:, 3])
-print("  forecast from the Gaia data alone (not quoted in the paper): the last transit in the fit is %.1f yr before the peak;"
-      % (t_event - float(np.max(t[np.abs(s) > 40]))))
-print("     chance of a pass within theta_E (magnification above 1.34): %.1f %%; within u_0 theta_E, as observed: %.1f %%"
-      % (100 * np.mean(np.abs(_miss) < theta_E), 100 * np.mean(np.abs(_miss) < u_0 * theta_E)))
+_last = float(np.max(t[np.abs(s) > 40]))
+show("last Gaia transit used in the motion fit", _last, 2019, 1.0, ".2f", "yr", note="paper: the observations used here ended in 2019")
+show("time from that transit to the peak of the event", t_event - _last, 6, 0.5, ".2f", "yr", note="paper: six years, more than six years")
+show("probability of a pass within theta_E, from the Gaia data alone", 100 * float(np.mean(np.abs(_miss) < theta_E)), 13, 0.5, ".1f", "%")
+show("probability of a pass within u_0 theta_E, as close as it was", 100 * float(np.mean(np.abs(_miss) < u_0 * theta_E)), 1, 0.5, ".1f", "%")
 angle_between = math.radians(pa_parallax - PA_MU)
 pi_E = pi_par / math.cos(angle_between)
 pi_E_err = pi_par_err / math.cos(angle_between)
