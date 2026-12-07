@@ -16,7 +16,8 @@ CCDs AF2 to AF9.
 - `reference_stars/`: 21 single stars of similar brightness within 3.9 arcmin, observed in the same scans.
 - `control_pair/` and `control_pair_reference_stars/`: a static pair of similar brightness and separation,
   Gaia DR4 389636619892245248, with 16 reference stars of its own.
-- `gost/`: predicted transits and scan angles from the Gaia Observation Forecast Tool.
+- `gost/`: predicted transits and scan angles from the Gaia Observation Forecast Tool: `gost_transits.csv` for the
+  time span of DR4 and `gost_full_mission.csv` for the whole mission, to 2025 January 15.
 
 ## Steps (`scripts/`), as run by `../run_all.sh`
 
@@ -56,7 +57,11 @@ CCDs AF2 to AF9.
      windows and the motion are then fitted as for the real target, for pairs that do not move and for pairs
      with the motion measured for B, with 20 random divisions each. `INJECTION_TEST.md` gives the method and the results; the tables are
      `out/inject_trajectories_1932.csv`, `out/inject_transits_1932.csv` and `out/inject_window_errors_1932.csv`.
-5. `make_fig_gaia_pair.py` draws Figure 3 (`../figures/Gaia_epoch_images.pdf`).
+5. `forecast_full_mission.py` estimates what the same method would give with the transits of the whole mission
+   (Gaia DR5): a Fisher forecast for J1932 and for the same pair with a later conjunction, written to
+   `out/forecast_full_mission.csv`. It is statistical only and does not include any gain from the calibrated
+   line-spread function.
+6. `make_fig_gaia_pair.py` draws Figure 3 (`../figures/Gaia_epoch_images.pdf`).
 
 `gimg.py`, `parse_astrom.py`, `img_load_all.py` and `lsf_tools.py` are the readers of the Gaia tables and the
 fitting routines used by the scripts above.
@@ -86,6 +91,11 @@ empty; it is used for the flux ratio (with the nominal sample size of 58.933 mas
   the paper adopts 0.5 yr.
 - These observations ended 6.3 yr before the event. On their own they give a probability of 13% that B passes
   within the Einstein radius of A (1.2 mas), and of 1% that it passes as close as it did (0.12 mas).
+- Forecast for the full mission (Gaia DR5, 10.5 yr): for J1932 only 17 of the 79 transits predicted after
+  2020 January have a separation above 40 mas along the scan, because the pair closes. The date of the
+  conjunction would be known 1.7 times better and its distance of closest approach to 4.4 mas instead of 6.0.
+  For the same pair with a conjunction in 2031 to 2040 the date improves by a factor of 3 and the distance of
+  closest approach goes from 4.3-4.7 to 2.5-2.6 mas, still more than the Einstein radius of 1.2 mas.
 - Control pair: change of the separation 0.0 +/- 0.2 mas/yr.
 - Synthetic pairs passed through the whole measurement: 20 sets of static pairs at the dates and scan
   directions of J1932 come out with speeds of at most 5.0 mas/yr (median 0.5). Of 20 sets with the motion

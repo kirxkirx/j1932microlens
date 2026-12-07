@@ -521,6 +521,22 @@ show("last Gaia transit used in the motion fit", _last, 2019, 1.0, ".2f", "yr", 
 show("time from that transit to the peak of the event", t_event - _last, 6, 0.5, ".2f", "yr", note="paper: six years, more than six years")
 show("probability of a pass within theta_E, from the Gaia data alone", 100 * float(np.mean(np.abs(_miss) < theta_E)), 13, 0.5, ".1f", "%")
 show("probability of a pass within u_0 theta_E, as close as it was", 100 * float(np.mean(np.abs(_miss) < u_0 * theta_E)), 1, 0.5, ".1f", "%")
+# What the full 10.5 yr of Gaia data (DR5) would add: gaia_epoch_images/scripts/forecast_full_mission.py applies the
+# method of the paper to the transits predicted for the whole mission, for J1932 and for the same pair with the
+# conjunction in 2031, 2034 and 2040.  The paper: "two to three times more precisely than DR4", "about 3 mas".
+_forecast = [r for r in read_csv(GAIA / "out/forecast_full_mission.csv") if r["case"] == "main"]
+_dr4 = {r["conjunction"]: r for r in _forecast if r["span"] == "DR4"}
+_full = {r["conjunction"]: r for r in _forecast if r["span"] == "full mission"}
+_gain = [float(_dr4[k]["sigma_date_yr"]) / float(_full[k]["sigma_date_yr"]) for k in _full]
+_approach = [float(r["sigma_closest_approach_mas"]) for r in _full.values()]
+print("  forecast for the full mission against the DR4 time span, conjunctions in " + ", ".join(sorted(_full)) + ":")
+show("   smallest gain in the precision of the date", min(_gain), 2, 0.3, ".2f", note="for J1932 itself")
+show("   largest gain in the precision of the date", max(_gain), 3, 0.3, ".2f")
+show("   uncertainty of the distance of closest approach, mean of these cases", float(np.mean(_approach)), 3, 0.5, ".2f", "mas",
+     note=f"{min(_approach):.1f} to {max(_approach):.1f} mas; with the DR4 time span "
+          f"{min(float(r['sigma_closest_approach_mas']) for r in _dr4.values()):.1f} to {max(float(r['sigma_closest_approach_mas']) for r in _dr4.values()):.1f} mas")
+if min(_approach) <= theta_E:
+    failures.append("the forecast uncertainty of the closest approach is not larger than theta_E")
 angle_between = math.radians(pa_parallax - PA_MU)
 pi_E = pi_par / math.cos(angle_between)
 pi_E_err = pi_par_err / math.cos(angle_between)

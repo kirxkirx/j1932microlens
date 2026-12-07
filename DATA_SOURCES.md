@@ -37,7 +37,7 @@ Retrieved on 2026 December 7 from the Gaia DataLink server,
 | `reference_stars/` | 21 single stars with G = 14.1-15.9 within 3.9 arcmin of J1932 | EPOCH_IMAGE, EPOCH_ASTROMETRY |
 | `control_pair/` | the 0.14 arcsec pair Gaia DR4 389636619892245248 | EPOCH_IMAGE, EPOCH_ASTROMETRY, EPOCH_PHOTOMETRY, EPOCH_PHOTOMETRY_CCD |
 | `control_pair_reference_stars/` | 16 stars near the control pair | EPOCH_IMAGE |
-| `gost/` | J1932 | transit predictions of the Gaia Observation Forecast Tool, https://gaia.esac.esa.int/gost/ |
+| `gost/` | J1932 | transit predictions of the Gaia Observation Forecast Tool, https://gaia.esac.esa.int/gost/: `gost_transits.csv` (86 transits to 2019 November) and `gost_full_mission.csv` (165 transits, 2014-07-26 to 2025-01-15, retrieved 2026-12-07 by posting the position to the form of the tool) |
 
 ## Gaia microlensing catalogs: `gaia_microlensing_catalogs/`
 
