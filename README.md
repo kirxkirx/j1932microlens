@@ -22,8 +22,9 @@ Python 3.14 with the packages in `requirements.txt` (MulensModel, NumPy, SciPy, 
 
 `run_all.sh` takes about 15 minutes. It refits the lightcurve, repeats the two-star fits of the Gaia windows,
 rebuilds the catalog comparison and the survey exposure, redraws Figures 1, 3 and 4, and ends with
-`derived_quantities.py`, which prints every number quoted in the paper next to the value it computed and reports
-any disagreement. `./run_all.sh slow` also repeats the Gaia control runs (about one hour), and
+`derived_quantities.py`. That script prints the numbers quoted in the paper next to the values it computed,
+reports any disagreement, and lists the statements that hold only approximately or under a condition. The
+quoted values are typed into the script; it does not read the manuscript. `./run_all.sh slow` also repeats the Gaia control runs (about one hour), and
 `./run_all.sh spectrum` the spectral classification, which downloads the MILES library (15 MB).
 
 The outputs of our own run are stored in the repository, so `python derived_quantities.py` works without

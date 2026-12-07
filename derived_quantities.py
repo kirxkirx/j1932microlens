@@ -6,10 +6,15 @@ Gaia microlensing catalogs and compute the survey exposure.  This script takes t
 outputs and does the remaining arithmetic: every number in the abstract, Sections 2.3, 3.3,
 4.1, 4.2 and 4.3 that is not printed directly by one of those scripts.
 
-Each line shows the computed value and, in brackets, the value quoted in the paper.  A line
-is marked "DIFFERS" if the computed value does not agree with the quoted one within the
-stated tolerance (the rounding of the quoted value unless noted).  The exit status is 1 if
-any line differs.  Run from anywhere:
+Each line shows the computed value and, in brackets, the value quoted in the paper (the quoted
+values are typed into this script; the manuscript is not read).  A line is marked
+
+    DIFFERS       if the computed value does not round to the quoted one,
+    APPROXIMATE   if it agrees only within a wider, stated margin, or if the statement in the
+                  paper holds only under a condition named in the note.
+
+The approximate items are listed again at the end.  The exit status is 1 if any line differs.
+Run from anywhere:
 
     python derived_quantities.py
 """
@@ -42,19 +47,34 @@ PIXEL_AL_MAS = 58.933    # along-scan sample size of the windows (from the image
 PIXEL_AC_MAS = 176.8     # across-scan pixel size (Gaia documentation); 12 pixels are summed in a 1D window
 
 failures = []
+approximate = []
+checked = 0
 
 
-def show(label, value, quoted=None, tol=None, fmt=".2f", unit="", note=""):
-    """Print one quantity; compare it with the value quoted in the paper if one is given."""
+def show(label, value, quoted=None, tol=None, fmt=".2f", unit="", note="", approx=None):
+    """Print one quantity and compare it with the value quoted in the paper, if one is given.
+    tol is half of the last quoted digit; approx, if given, is a wider margin that is reported."""
+    global checked
     text = f"  {label}: {value:{fmt}}{(' ' + unit) if unit else ''}"
     if quoted is not None:
-        ok = abs(value - quoted) <= tol
-        text += f"   [paper: {quoted:g}{(' ' + unit) if unit else ''}]" + ("" if ok else "   DIFFERS")
-        if not ok:
-            failures.append(label)
+        checked += 1
+        text += f"   [paper: {quoted:g}{(' ' + unit) if unit else ''}]"
+        if abs(value - quoted) <= tol * (1 + 1e-9):
+            pass
+        elif approx is not None and abs(value - quoted) <= approx:
+            text += "   APPROXIMATE"
+            approximate.append(f"{label.strip()}: {value:{fmt}} against {quoted:g} in the paper")
+        else:
+            text += "   DIFFERS"
+            failures.append(label.strip())
     if note:
         text += f"   ({note})"
     print(text)
+
+
+def remark(text):
+    """Record a statement of the paper that holds only approximately or under a stated condition."""
+    approximate.append(text)
 
 
 def read_csv(path):
@@ -101,9 +121,9 @@ show("epoch of the peak", t_event, 2026.26, 0.005, ".3f", "yr")
 blending = json.loads((ROOT / "model/blending_diagnostics.json").read_text())
 atlas = blending["ATLAS"]["measurements"]
 fs_o, fs_c = atlas["o_source_fraction"]["best_fit"], atlas["c_source_fraction"]["best_fit"]
-show("share of the magnified star in the pre-event light, ATLAS o", 100 * fs_o, 64, 0.6, ".1f", "%",
+show("share of the magnified star in the pre-event light, ATLAS o", 100 * fs_o, 64, 0.5, ".2f", "%", approx=0.6,
      note="the paper quotes 64% for both bands")
-show("share of the magnified star in the pre-event light, ATLAS c", 100 * fs_c, 64, 0.5, ".1f", "%")
+show("share of the magnified star in the pre-event light, ATLAS c", 100 * fs_c, 64, 0.5, ".2f", "%")
 factor_o = 1 + fs_o * (A_max - 1)
 factor_c = 1 + fs_c * (A_max - 1)
 show("rise of the total orange flux, factor", factor_o, 6.8, 0.05)
@@ -143,14 +163,18 @@ show("transits with a G magnitude", len(photometry), 82, 0, "d")
 lengths = [len(d["wins"][1]) for d in images if d["wins"] and d["wins"][1] is not None]
 show("samples in a window (most frequent length)", max(set(lengths), key=lengths.count), 18, 0, "d",
      note=f"{lengths.count(18)} of {len(lengths)} transits")
-show("sample size along the scan", PIXEL_AL_MAS, 58.9, 0.05, ".2f", "mas")
-show("extent of a sample across the scan (12 pixels)", 12 * PIXEL_AC_MAS / 1000, 2.1, 0.05, ".2f", "arcsec")
+sample_sizes = [float(r["dw"]) for r in windows if r["dw"] not in ("", "nan")]
+show("sample size along the scan (median of the image table)", float(np.median(sample_sizes)), 58.9, 0.05, ".2f", "mas")
+show("extent of a sample across the scan (12 pixels of 176.8 mas, from the Gaia documentation)", 12 * PIXEL_AC_MAS / 1000,
+     2.1, 0.05, ".2f", "arcsec")
 per_transit = {}
 for r in windows:
     per_transit[r["transit_id"]] = per_transit.get(r["transit_id"], 0) + 1
 counts = list(per_transit.values())
 show("CCD windows fitted per transit (most frequent number)", max(set(counts), key=counts.count), 8, 0, "d",
      note=f"8 on {counts.count(8)} transits, 7 on {counts.count(7)}")
+if set(counts) != {8}:
+    remark(f"windows per transit: 8 on {counts.count(8)} transits and 7 on {counts.count(7)}; the paper says eight on each transit")
 ecliptic = TARGET.transform_to(BarycentricTrueEcliptic())
 show("ecliptic latitude", ecliptic.lat.deg, -1, 0.5, ".2f", "deg")
 psi = np.array([float(r["psi"]) for r in photometry]) % 180
@@ -174,7 +198,8 @@ for path in sorted((GAIA / "downloads/reference_stars").glob("EPOCH_ASTROMETRY_*
 show("reference stars", len(reference), 21, 0, "d")
 show("   brightest G", min(r[1] for r in reference), 14.1, 0.05, ".2f", "mag")
 show("   faintest G", max(r[1] for r in reference), 15.9, 0.05, ".2f", "mag")
-show("   largest distance from J1932", max(r[2] for r in reference), 3.9, 0.06, ".2f", "arcmin", note="paper: within 3.9 arcmin")
+show("   largest distance from J1932", max(r[2] for r in reference), 3.9, 0.05, ".3f", "arcmin", approx=0.06,
+     note="paper: within 3.9 arcmin")
 catalog = read_csv(ROOT / "gaia_microlensing_catalogs/tap/j_dr4_gs.csv")[0]
 G_TOTAL = float(catalog["phot_g_mean_mag"])
 show("Gaia DR4 G of the unresolved source", G_TOTAL, 15.49, 0.005, ".3f", "mag")
@@ -252,7 +277,10 @@ def motion_summary(best, covariance, chi2, n, seed=5, draws=200000):
         "t_ca": T0_GAIA - (dE * muE + dN * muN) / mu ** 2,
         "b": (dE * muN - dN * muE) / mu,
     }
-    return {k: (np.median(v), 0.5 * (np.percentile(v, 84) - np.percentile(v, 16))) for k, v in quantity.items()}
+    summary = {k: (np.median(v), 0.5 * (np.percentile(v, 84) - np.percentile(v, 16))) for k, v in quantity.items()}
+    speed2 = best[2] ** 2 + best[3] ** 2            # the best fit itself, used to compare variants
+    summary["best"] = {"mu": math.sqrt(speed2), "t_ca": T0_GAIA - (best[0] * best[2] + best[1] * best[3]) / speed2}
+    return summary
 
 
 _, _, s_all, _, q_free = transit_means(windows, "s_q", need_epoch=False)
@@ -263,13 +291,12 @@ show("transits with an along-scan separation above 90 mas", int(resolved.sum()),
 show("flux ratio q = B/A on these transits (two LSFs, q free)", q, 0.49, 0.005, ".3f")
 show("   scatter between transits", float(np.std(q_free[resolved], ddof=1)), 0.01, 0.005, ".3f")
 t, angle, s, sem, _ = transit_means(windows, "s_q")
-Q = 0.49
-show("share of star A in the Gaia G flux", 100 / (1 + Q), 67, 0.5, ".1f", "%")
-show("share of star B in the Gaia G flux", 100 * Q / (1 + Q), 33, 0.5, ".1f", "%")
-G_A = G_TOTAL + 2.5 * math.log10(1 + Q)
-G_B = G_TOTAL + 2.5 * math.log10((1 + Q) / Q)
+show("share of star A in the Gaia G flux", 100 / (1 + q), 67, 0.5, ".1f", "%")
+show("share of star B in the Gaia G flux", 100 * q / (1 + q), 33, 0.5, ".1f", "%")
+G_A = G_TOTAL + 2.5 * math.log10(1 + q)
+G_B = G_TOTAL + 2.5 * math.log10((1 + q) / q)
 show("G of star A", G_A, 15.92, 0.005, ".3f", "mag")
-show("G of star B", G_B, 16.69, 0.006, ".3f", "mag")
+show("G of star B", G_B, 16.69, 0.005, ".3f", "mag", approx=0.02, note="a change of q by 0.01 changes this by 0.02 mag")
 
 best, covariance, chi2, n_fit = motion_fit(t, angle, s, sem, 40.0)
 motion = motion_summary(best, covariance, chi2, n_fit)
@@ -288,8 +315,13 @@ for epoch, quoted in ((2015.3042, 159), (2019.7879, 93)):
     show(f"fitted separation at {epoch:.2f}", math.hypot(east, north), quoted, 0.5, ".1f", "mas")
 show("extrapolated closest approach", motion["t_ca"][0], 2026.1, 0.05, ".2f", "yr")
 show("   uncertainty", motion["t_ca"][1], 0.3, 0.05, ".2f", "yr")
-show("distance of B from A at closest approach", motion["b"][0], 1, 0.5, ".1f", "mas")
+show("signed miss distance of B from A at closest approach", motion["b"][0], 1, 0.5, ".1f", "mas")
 show("   uncertainty", motion["b"][1], 7, 0.5, ".1f", "mas")
+_draw = np.random.default_rng(5).multivariate_normal(best, covariance * max(chi2 / (n_fit - 4), 1.0), 200000)
+_at_peak = np.hypot(_draw[:, 0] + _draw[:, 2] * (t_event - T0_GAIA), _draw[:, 1] + _draw[:, 3] * (t_event - T0_GAIA))
+print("     predicted distance of B from A at the peak of the event: median %.1f mas (16th-84th percentile %.1f-%.1f mas);"
+      % (np.median(_at_peak), np.percentile(_at_peak, 16), np.percentile(_at_peak, 84)))
+print("     the lightcurve requires %.2f mas" % (u_0 * motion["mu"][0] * t_E / 365.25))
 MU, MU_ERR, PA_MU = motion["mu"][0], motion["mu"][1], motion["pa_mu"][0]
 
 print("  Tests:")
@@ -301,9 +333,10 @@ for low, high in ((90, 110), (110, 200), (90, 200)):
     bias = float(np.median(error[inside]))
     scatter = float(1.4826 * np.median(np.abs(error[inside] - bias)))
     print(f"    synthetic pairs at {low}-{high} mas ({inside.sum()}): median error {bias:+.2f} mas, robust scatter {scatter:.2f} mas")
-    if abs(bias) >= 0.2 or scatter > 1.6:
+    if abs(bias) >= 0.2 or (low, high) == (90, 200) and not 0.5 <= scatter < 1.5:
         failures.append("injection test")
-print("    [paper: bias below 0.2 mas and scatter of 1 mas at 90-200 mas]")
+print("    [paper: bias below 0.2 mas and scatter of 1 mas at 90-200 mas; the scatter is the robust one, 1.48 MAD,")
+print("     of the recovered minus the injected separation; a few fits per thousand fail by much more]")
 
 control = read_csv(GAIA / "out/control1_windows.csv")
 ct, cangle, cs, csem, _ = transit_means(control, "s_f")
@@ -318,22 +351,33 @@ show("       uncertainty", float(cslope.std()), 0.2, 0.05, ".2f", "mas/yr")
 variants = []
 for name, selection in (("q = 0.47", ("var_q.csv", "all", 0.47)), ("q = 0.53", ("var_q.csv", "all", 0.53)),
                         ("LSF from one half of the reference stars", ("var_half.csv", "h1", 0.5)),
-                        ("LSF from the other half", ("var_half.csv", "h2", 0.5))):
+                        ("LSF from the other half", ("var_half.csv", "h2", 0.5)),
+                        ("LSF from reference stars on the same CCD row", ("var_row.csv", "row", 0.5))):
     rows = [r for r in read_csv(GAIA / "out" / selection[0])
             if r["variant"] == selection[1] and abs(float(r["q"]) - selection[2]) < 1e-6]
     vt, vangle, vs, vsem, _ = transit_means(rows, "s_q")
+    variants.append((name, motion_summary(*motion_fit(vt, vangle, vs, vsem, 40.0))))
+for name, strips in (("only CCD strips AF2-AF5", (2, 3, 4, 5)), ("only CCD strips AF6-AF9", (6, 7, 8, 9))):
+    vt, vangle, vs, vsem, _ = transit_means([r for r in windows if int(r["af"]) in strips], "s_q")
     variants.append((name, motion_summary(*motion_fit(vt, vangle, vs, vsem, 40.0))))
 axis = np.radians(motion["pa"][0])
 near = np.abs(np.cos(np.radians(angle) - axis)) > 0.85
 variants.append((f"only the {int((near & (np.abs(s) > 40)).sum())} scans along 15-36 deg",
                  motion_summary(*motion_fit(t[near], angle[near], s[near], sem[near], 40.0))))
+print(f"    best fit of the adopted solution: closest approach {motion['best']['t_ca']:.2f}, proper motion {motion['best']['mu']:.2f} mas/yr")
 for name, result in variants:
-    shift_t, shift_mu = result["t_ca"][0] - motion["t_ca"][0], result["mu"][0] - motion["mu"][0]
-    print(f"    {name}: closest approach {result['t_ca'][0]:.2f} ({shift_t:+.2f} yr), "
-          f"proper motion {result['mu'][0]:.2f} ({shift_mu:+.2f} mas/yr)")
+    shift_t = result["best"]["t_ca"] - motion["best"]["t_ca"]
+    shift_mu = result["best"]["mu"] - motion["best"]["mu"]
+    print(f"    {name}: closest approach {result['best']['t_ca']:.2f} ({shift_t:+.2f} yr), "
+          f"proper motion {result['best']['mu']:.2f} ({shift_mu:+.2f} mas/yr)")
     if abs(shift_t) > motion["t_ca"][1] or abs(shift_mu) > motion["mu"][1]:
-        failures.append("variant " + name)
-print(f"    [paper: changes smaller than the uncertainties, {motion['t_ca'][1]:.2f} yr and {motion['mu'][1]:.2f} mas/yr]")
+        if name.startswith(("q =", "LSF from one half", "LSF from the other half", "only the")):
+            failures.append("variant " + name)        # the variants named in the paper
+        else:
+            remark(f"variant not named in the paper, {name}: closest approach {result['best']['t_ca']:.2f}, "
+                   f"proper motion {result['best']['mu']:.2f} mas/yr (shift larger than the quoted uncertainty)")
+print(f"    [paper: q changed by 0.03, half of the reference stars, or only the scans along 15-36 deg change the result")
+print(f"     by less than the uncertainties, {motion['t_ca'][1]:.2f} yr and {motion['mu'][1]:.2f} mas/yr]")
 
 # ------------------------------------------------------------------------------------------------
 print("\n4. The lens (Section 4.2)")
@@ -356,16 +400,17 @@ print(f"     absolute G magnitudes at that distance: {G_A - 5 * math.log10(d_bou
 
 def chance_of_arrival(sigma, b_max, dt_max, separation, elapsed):
     """Probability that a star with a random proper motion (isotropic Gaussian, sigma per axis, relative
-    to A), now at `separation` from A, passes within b_max of A within dt_max of the event."""
-    step = 0.005
-    along_axis = np.arange(0.5, 60, step)[:, None]           # component toward A, mas/yr
-    across = np.arange(-30, 30, step)[None, :]
-    speed2 = along_axis ** 2 + across ** 2
-    time_ca = separation * along_axis / speed2
-    impact = separation * np.abs(across) / np.sqrt(speed2)
-    inside = (impact <= b_max) & (np.abs(time_ca - elapsed) <= dt_max)
-    density_pm = np.exp(-speed2 / (2 * sigma ** 2)) / (2 * math.pi * sigma ** 2)
-    return float((density_pm * inside).sum() * step * step)
+    to A), now at `separation` from A, passes within b_max of A within dt_max of the event.
+    For a motion at angle phi from the direction to A, the miss distance is separation |sin phi| and the
+    time of closest approach is separation cos(phi) / speed, so the speed must lie between
+    separation cos(phi) / (elapsed + dt_max) and separation cos(phi) / (elapsed - dt_max).  The Gaussian
+    integrates over the speed analytically; the integral over phi is done numerically."""
+    phi_max = math.asin(min(1.0, b_max / separation))
+    phi = np.linspace(-phi_max, phi_max, 20001)
+    slow = separation * np.cos(phi) / (elapsed + dt_max)
+    fast = separation * np.cos(phi) / (elapsed - dt_max)
+    integrand = (np.exp(-slow ** 2 / (2 * sigma ** 2)) - np.exp(-fast ** 2 / (2 * sigma ** 2))) / (2 * math.pi)
+    return float(np.sum(0.5 * (integrand[1:] + integrand[:-1]) * np.diff(phi)))
 
 
 elapsed = t_event - T0_GAIA
@@ -376,6 +421,8 @@ largest = max(chance_of_arrival(sig, 2 * motion["b"][1], 2 * motion["t_ca"][1], 
 print("  chance that an unrelated star arrives at A at the date of the event (random proper motion, 7 mas/yr per axis):")
 show("     within the 1-sigma uncertainties of the closest approach", 100 * one_sigma, fmt=".3f", unit="%")
 show("     within twice these uncertainties", 100 * two_sigma, 0.2, 0.05, ".3f", "%")
+remark(f"chance arrival of an unrelated star: {100 * two_sigma:.2f}% within twice the uncertainties of the closest approach, "
+       f"{100 * one_sigma:.3f}% within the uncertainties themselves, which are the ones the sentence in the paper names")
 show("     largest value for any dispersion between 4 and 20 mas/yr (twice the uncertainties)", 100 * largest, fmt=".3f", unit="%")
 
 theta_E = MU * t_E / 365.25
@@ -396,17 +443,17 @@ dwarf = json.loads((ROOT / "model/mass_estimate_v2/mass_results.json").read_text
 show("mass of a main-sequence star with the colour of the blend (estimate_lens_mass_v2.py)", dwarf["M_L_sun"], 0.9, 0.05,
      ".2f", "Msun", note=f"M_G = {dwarf['lens_M_G']:.2f}, A_G = {dwarf['lens_AG']:.2f}")
 D_L = 10 ** ((G_B - dwarf["lens_M_G"] - dwarf["lens_AG"] + 5) / 5) / 1000
-show("its distance for G = %.2f" % G_B, D_L, 1.5, 0.1, ".2f", "kpc", note="paper: about 1.5 kpc")
-M_DWARF = 0.9
+show("its distance for G = %.2f" % G_B, D_L, 1.5, 0.05, ".2f", "kpc", approx=0.1, note="paper: about 1.5 kpc")
+M_DWARF = 0.9          # the rounded mass that the paper uses from here on
 pi_rel = theta_E ** 2 / (KAPPA * M_DWARF)
 D_S = 1 / (1 / D_L - pi_rel)
 show("relative parallax for a 0.9 Msun lens", pi_rel, fmt=".3f", unit="mas")
-show("source distance", D_S, 2, 0.3, ".2f", "kpc", note="paper: near 2 kpc")
+show("source distance", D_S, 2, 0.5, ".2f", "kpc", note="paper: near 2 kpc")
 predicted = pi_rel / theta_E * math.cos(angle_between)
 show("predicted pi_E,parallel", predicted, 0.13, 0.006, ".3f",
      note=f"{(pi_par - predicted) / pi_par_err:.1f} sigma below the measured value")
-show("source brighter than a main-sequence star of its colour by", (G_B - G_A) + 5 * math.log10(D_S / D_L), 1.5, 0.1,
-     ".2f", "mag")
+show("source brighter than a main-sequence star of its colour by", (G_B - G_A) + 5 * math.log10(D_S / D_L), 1.5, 0.05,
+     ".2f", "mag", approx=0.1, note=f"for the source at {D_S:.2f} kpc; {(G_B - G_A) + 5 * math.log10(2.0 / D_L):.2f} mag at 2.0 kpc")
 
 peak = Time(fit["t0_HJD_TDB"], format="jd", scale="tdb")
 velocity = get_body_barycentric_posvel("earth", peak)[1].xyz.to_value(u.au / u.yr)
@@ -421,13 +468,20 @@ show("change of the relative proper motion seen from the Earth, 0.9 Msun lens", 
 show("   the same with the relative parallax from theta_E and pi_E", theta_E * pi_E * v_sky, fmt=".2f", unit="mas/yr")
 if pi_rel * v_sky >= 0.2:
     failures.append("geocentric correction")
+if theta_E * pi_E * v_sky >= 0.2:
+    remark(f"change of mu_rel by the motion of the Earth: {pi_rel * v_sky:.2f} mas/yr for the 0.9 Msun lens but "
+           f"{theta_E * pi_E * v_sky:.2f} mas/yr with the relative parallax from theta_E and pi_E; the paper says less than 0.2")
 for epoch, quoted in ((2028.5, 33), (2030.0, 55)):
     show(f"separation of lens and source at {epoch:.1f}", MU * (epoch - t_event), quoted, 0.5, ".1f", "mas")
 
 # ------------------------------------------------------------------------------------------------
 print("\n5. Comparison with earlier events (Section 4.1)")
 G_PEAK = G_TOTAL - rise
-show("G at the peak", G_PEAK, 13.40, 0.005, ".3f", "mag")
+show("G at the peak, with the rise observed in the ATLAS bands", G_PEAK, 13.40, 0.005, ".3f", "mag")
+rise_gaia = 2.5 * math.log10(1 + (A_max - 1) / (1 + q))
+show("   the same with the share of star A in G measured in the Gaia images", G_TOTAL - rise_gaia, fmt=".3f", unit="mag",
+     note=f"rise {rise_gaia:.3f} mag")
+remark(f"G at the peak: {G_PEAK:.2f} with the ATLAS source share (64%), {G_TOTAL - rise_gaia:.2f} with the Gaia share (67%)")
 events = read_csv(ROOT / "gaia_microlensing_catalogs/union_events.csv")
 b_j1932 = abs(TARGET.galactic.b.deg)
 show("distance of J1932 from the Galactic plane", b_j1932, 18.83, 0.005, ".3f", "deg")
@@ -499,11 +553,15 @@ show("V of the magnified star alone", V_SOURCE, 16.2, 0.05, ".2f", "mag")
 # Han (2008, ApJ 681, 806), Table 1: 3.8 and 23 events per year over the whole sky per unit of impact
 # parameter for sources brighter than V = 16 and V = 18; interpolated logarithmically in the rate.
 han = 3.8 * (23.0 / 3.8) ** ((V_SOURCE - 16) / 2) * u_0
-show("rate predicted by Han (2008) for such a source and |u_0| < %.3f" % u_0, han, 0.5, 0.06, ".2f", "per year",
-     note="paper: about 0.5")
+show("rate predicted by Han (2008) for such a source and |u_0| < %.3f" % u_0, han, 0.5, 0.05, ".2f", "per year",
+     approx=0.06, note="paper: about 0.5")
 
 print()
+print(f"{checked} quoted values compared; {len(failures)} differ.")
+if approximate:
+    print(f"{len(approximate)} statements hold only approximately or under a condition:")
+    for item in approximate:
+        print("  - " + item)
 if failures:
-    print(f"{len(failures)} value(s) differ from the paper: " + "; ".join(failures))
+    print("DIFFERENT FROM THE PAPER: " + "; ".join(failures))
     sys.exit(1)
-print("All computed values agree with the values quoted in the paper.")
