@@ -412,6 +412,20 @@ show("    largest shift of the closest approach in all these fits", largest_shif
 if largest_shift > ADOPTED_DATE_ERROR:
     failures.append("a variant shifts the closest approach by more than the adopted uncertainty")
 
+injected = read_csv(GAIA / "out/inject_trajectories_1932.csv")
+static = np.array([float(r["fit_speed"]) for r in injected if r["case_name"] == "S"])
+moving = [r for r in injected if r["case_name"] == "M"]
+good = [r for r in moving if float(r["fit_reduced"]) <= 2]
+error = lambda key: np.array([float(r["fit_" + key]) - float(r["truth_" + key]) for r in good])
+wrap = lambda a: (a + 180) % 360 - 180
+print("  End-to-end injection test (INJECTION_TEST.md; not quoted in the paper):")
+print(f"    {len(static)} static pairs: recovered speed {static.mean():.2f} +/- {static.std(ddof=1):.2f} mas/yr, largest {static.max():.2f}")
+print(f"    {len(moving)} pairs moving as measured: {len(good)} with a reduced chi-square below 2; for these the rms errors are "
+      f"{np.sqrt(np.mean(error('speed') ** 2)):.2f} mas/yr, {np.sqrt(np.mean(wrap(error('PA')) ** 2)):.1f} deg, "
+      f"{np.sqrt(np.mean(error('date') ** 2)):.2f} yr and {np.sqrt(np.mean(error('miss') ** 2)):.1f} mas")
+if static.max() > 0.5 * motion["mu"][0]:
+    failures.append("a static synthetic pair is recovered with more than half of the measured speed")
+
 # ------------------------------------------------------------------------------------------------
 print("\n4. The lens (Section 4.2)")
 show("share of the blend in the lightcurve fit (ATLAS o)", 100 * (1 - fs_o), 36, 0.6, ".1f", "%")

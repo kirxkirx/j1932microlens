@@ -48,6 +48,12 @@ CCDs AF2 to AF9.
      `control_slope.py` measures the change of its separation.
    - `orientation_check.py` fits the published along-scan centroids and recovers the catalog proper motion, which
      fixes the sign convention: the window coordinate increases toward the scan position angle.
+   - `inject_run.py` and `inject_analyze.py` (run with `../run_all.sh inject`, about 3 CPU-hours) pass synthetic
+     pairs through the whole procedure. For every transit of J1932 a pair is built from the windows of two
+     reference stars that are not used for the LSF of that transit, with the separation that a chosen sky
+     trajectory would show at that epoch and scan angle. The windows and the motion are then fitted as for the
+     real target. `INJECTION_TEST.md` gives the method and the results; the tables are
+     `out/inject_trajectories_1932.csv`, `out/inject_transits_1932.csv` and `out/inject_window_errors_1932.csv`.
 5. `make_fig_gaia_pair.py` draws Figure 3 (`../figures/Gaia_epoch_images.pdf`).
 
 `gimg.py`, `parse_astrom.py`, `img_load_all.py` and `lsf_tools.py` are the readers of the Gaia tables and the
@@ -77,6 +83,10 @@ empty; it is used for the flux ratio (with the nominal sample size of 58.933 mas
   from stars on the same CCD row) and fits to half of the CCD strips give dates between 2025.8 and 2026.5, so
   the paper adopts 0.5 yr.
 - Control pair: change of the separation 0.0 +/- 0.2 mas/yr.
+- Injection test: 20 static pairs at the geometry of J1932 come out with speeds of 0.8 +/- 1.0 mas/yr (at most
+  5.0). Of 20 pairs moving as measured, 13 give a fit as good as that of J1932 and are recovered with errors of
+  0.5 mas/yr, 5 deg, 0.25 yr and 8 mas (rms) in speed, direction, date and miss distance. In the other 7 some
+  scans are fitted with the two stars swapped, which shows as a chi-square of 140 to 5600 against 27.7 for J1932.
 
 Which star is the lens does not follow from Gaia alone; it follows from the lightcurve, in which the fainter
 star is the one that was not magnified.

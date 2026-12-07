@@ -4,3 +4,6 @@ venv/
 .venv/
 # libraries fetched by classify_soar_spectrum.py and atlas_colors/
 model/spectral_classification/downloads/
+# checkpoint of the injection test (rebuilt by inject_run.py)
+gaia_epoch_images/out/inject_seed*.sqlite
+gaia_epoch_images/out/inject_run.log

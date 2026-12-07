@@ -4,7 +4,8 @@
 #   ./run_all.sh            everything except the steps marked "slow" and the spectral classification
 #   ./run_all.sh slow       also the slow Gaia control runs (about one hour on one core)
 #   ./run_all.sh spectrum   also the spectral classification (downloads the MILES library, 15 MB)
-#   ./run_all.sh slow spectrum
+#   ./run_all.sh inject     also the end-to-end injection test of the Gaia analysis (about 3 CPU-hours)
+#   ./run_all.sh slow spectrum inject
 #
 # Set PYTHON to choose the interpreter (default: python3).  The outputs replace the saved ones in
 # model/, gaia_epoch_images/out/, gaia_microlensing_catalogs/, survey_rate/, archival_photometry/ and
@@ -13,11 +14,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=${PYTHON:-python3}
-SLOW=no; SPECTRUM=no
+SLOW=no; SPECTRUM=no; INJECT=no
 for arg in "$@"; do
     case "$arg" in
         slow) SLOW=yes ;;
         spectrum) SPECTRUM=yes ;;
+        inject) INJECT=yes ;;
         *) echo "unknown argument: $arg" >&2; exit 2 ;;
     esac
 done
@@ -61,6 +63,12 @@ if [ "$SLOW" = yes ]; then
         $G/out/control1 > $G/out/control1.log
 else
     echo "slow control runs skipped (injections, variants, control pair); using the saved tables in $G/out/"
+fi
+if [ "$INJECT" = yes ]; then
+    $PY $G/scripts/inject_run.py --seed 1932 --realizations 20 --workers 9
+    $PY $G/scripts/inject_analyze.py --seed 1932 --realizations 20
+else
+    echo "injection test skipped; its saved results are in $G/INJECTION_TEST.md"
 fi
 $PY $G/scripts/relmotion.py $G/out/imfit_allrow_windows.csv 1.5 40
 $PY $G/scripts/transit_table.py $G/out/imfit_allrow_windows.csv $G/out/transit_separations.csv
