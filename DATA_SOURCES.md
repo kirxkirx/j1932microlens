@@ -71,7 +71,8 @@ Saved on 2026 December 6. Each directory in `dl/` holds one answer (`body`) and 
 Pan-STARRS1 DR2 (MAST), ZTF DR24 (IRSA), NEOWISE (IRSA), ASAS-SN, the ALeRCE, ANTARES and Fink brokers, GALEX
 and TESS (MAST). For the requests sent by POST (NEOWISE, GALEX, TESS) `url.txt` gives only the service address.
 `ztf_image_inventory/` lists the ZTF images of the field; `extended_asas_sn.csv` is the ASAS-SN Sky Patrol
-lightcurve from 2014. `out/fit_replay/fit_results.json` is the result of an independent repetition of the
+lightcurve from 2014. The five ZTF alert magnitudes of 2026 March (`dl/alerce_detections/`) and the median r
+magnitude of the ZTF DR24 lightcurve (`dl/ztf_dr24/`) are also drawn in Figure 1; they are not fitted. `out/fit_replay/fit_results.json` is the result of an independent repetition of the
 lightcurve fit, which `verify_archival.py` compares with `model/fit_results.json`.
 
 ## Survey logs: `survey_rate/`

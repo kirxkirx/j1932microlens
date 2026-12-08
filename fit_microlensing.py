@@ -37,6 +37,16 @@ REFERENCE_HJD = 2461135.5
 COORDS = SkyCoord(293.18203794792 * units.deg, -22.65921630953 * units.deg)
 COLORS = {"ASAS-SN g": "#2864b4", "ATLAS o": "#d77b14",
           "ATLAS c": "#168b85", "NMW": "#a52b82"}
+# ZTF is shown in the lightcurve figure as an independent check and is not fitted.  Its public data
+# release (DR24) ends in 2025, so for 2026 only the five r-band alert magnitudes of March 22-30 exist;
+# with no point at the peak or on the decline they cannot fix a source and a blend flux of their own.
+# The curve drawn for them is a prediction: the fitted magnification, the r baseline of 2018-2025 and
+# the share of the magnified star measured in the ATLAS bands (Section 3.1 of the paper).
+ZTF_ALERTS = ROOT / "archival_photometry/dl/alerce_detections/body"
+ZTF_RELEASE = ROOT / "archival_photometry/dl/ztf_dr24/body"
+ZTF_SOURCE_FRACTION = 0.64
+ZTF_COLOR = "0.1"
+ZTF_LABEL = "ZTF r (not fitted)"
 
 
 @dataclass
@@ -134,6 +144,25 @@ def load_data(data_dir, atlas_start, atlas_floor):
                "mad_mJy": float(1.4826 * np.median(abs(np.asarray(f) - np.median(f))))}
                for name, f in historic.items()}
     return data, rejected, history
+
+
+def load_ztf_check():
+    """ZTF r-band alert magnitudes of the event and the median r magnitude before it."""
+    alerts = sorted((row for row in json.loads(ZTF_ALERTS.read_text()) if row["fid"] == 2),
+                    key=lambda row: row["mjd"])
+    mjd = np.array([row["mjd"] for row in alerts])
+    # magpsf_corr is the total brightness: the reference-image flux plus the flux of the difference image.
+    mag = np.array([row["magpsf_corr"] for row in alerts])
+    error = np.array([row["sigmapsf_corr"] for row in alerts])
+    with ZTF_RELEASE.open(newline="") as stream:
+        baseline = [float(row["mag"]) for row in csv.DictReader(stream)
+                    if row["filtercode"] == "zr" and int(row["catflags"]) == 0]
+    return mjd, mag, error, float(np.median(baseline)), len(baseline)
+
+
+def ztf_prediction(magnification, baseline):
+    """Predicted r magnitude for the share of the magnified star measured in the ATLAS bands."""
+    return baseline - 2.5 * np.log10(ZTF_SOURCE_FRACTION * magnification + 1 - ZTF_SOURCE_FRACTION)
 
 
 class Problem:
@@ -369,48 +398,66 @@ def save_plots(output, data, result, p, samples):
         "NMW": "Unfiltered with V zero-point; its independent relative flux has 1 at reported mag 16. It is not converted to standard V-band flux.",
         "datasets": {},
     }
-    fig, ax = plt.subplots(figsize=(12, 6.8))
-    for band in COLORS:
-        reference = result["datasets"][references[band]]
-        zero = 16. if band == "NMW" else 16.4
-        label_used = False
-        for d in [d for d in data if d.band == band]:
-            fit = result["datasets"][d.name]
-            if min(fit["source_flux"], reference["source_flux"]) <= 0:
-                raise ValueError(f"Cannot place {d.name} on a reference camera with nonpositive source flux")
-            scale = reference["source_flux"] / fit["source_flux"]
-            offset = reference["blend_flux"] - scale * fit["blend_flux"]
-            flux = scale*d.flux + offset
-            valid = (d.flux > 0) & (d.flux/d.quoted_error >= 3) & (flux > 0)
-            mag = zero-2.5*np.log10(flux[valid])
-            error = 2.5/np.log(10)*scale*d.error[valid]/flux[valid]
-            ax.errorbar(mjd_to_plot_jd(d.mjd[valid]), mag, error, fmt=".", ms=5.5,
-                        color=COLORS[band], alpha=.65, elinewidth=.75,
-                        label=(NMW_LABEL if band == "NMW" else band) if not label_used else None)
-            label_used = True
-            metadata["datasets"][d.name] = {
-                "reference_dataset": references[band], "scale": float(scale),
-                "offset": float(offset), "native_flux_unit": fit["flux_unit"],
-                "native_source_flux": fit["source_flux"], "native_blend_flux": fit["blend_flux"],
-                "reference_source_flux": reference["source_flux"],
-                "reference_blend_flux": reference["blend_flux"],
-                "retained_fit_measurements": len(d.flux),
-                "passes_magnitude_display_selection": int(valid.sum()),
-            }
-        mf = reference["source_flux"]*magnification + reference["blend_flux"]
-        ax.plot(grid_x, zero-2.5*np.log10(mf), color=COLORS[band], lw=1.7)
-    center = float(mjd_to_plot_jd(hjd_to_utc_mjd(result["t0_HJD_TDB"])))
-    ax.set_xlim(center-100, center+100)
-    ax.set_ylim(17.2, 12.7)
-    ax.set_xlabel(JD_AXIS_LABEL)
-    ax.set_ylabel("Magnitude")
-    ax.ticklabel_format(axis="x", style="plain", useOffset=False)
-    ax.axvline(center, color="0.5", linestyle="--", lw=.8)
-    ax.legend(loc="upper left", fontsize=16, markerscale=1.25)
-    fig.tight_layout()
-    for suffix in ("png", "pdf"):
-        fig.savefig(output/f"model_lightcurve.{suffix}", dpi=180)
-    plt.close(fig)
+    ztf_mjd, ztf_mag, ztf_error, ztf_baseline, ztf_n_baseline = load_ztf_check()
+    ztf_model = ztf_prediction(model.get_magnification(heliocentric_jd(ztf_mjd)), ztf_baseline)
+    metadata["ZTF_check"] = {
+        "role": "Shown for comparison only; not fitted and without influence on any fitted parameter.",
+        "points": "ALeRCE magpsf_corr and sigmapsf_corr of the r-band alerts of ZTF26aaoytwi",
+        "baseline_r_mag": ztf_baseline, "baseline_measurements_DR24_2018_2025": ztf_n_baseline,
+        "assumed_source_fraction": ZTF_SOURCE_FRACTION,
+        "curve": "baseline - 2.5 log10(fs A(t) + 1 - fs) with the fitted A(t)",
+        "mjd_utc": ztf_mjd.tolist(), "mag": ztf_mag.tolist(), "mag_error": ztf_error.tolist(),
+        "observed_minus_predicted_mag": (ztf_mag - ztf_model).tolist(),
+    }
+    # The figure of the paper shows the ZTF points; the version without them is kept as well.
+    for with_ztf, stem in ((True, "model_lightcurve"), (False, "model_lightcurve_without_ZTF")):
+        fig, ax = plt.subplots(figsize=(12, 6.8))
+        for band in COLORS:
+            reference = result["datasets"][references[band]]
+            zero = 16. if band == "NMW" else 16.4
+            label_used = False
+            for d in [d for d in data if d.band == band]:
+                fit = result["datasets"][d.name]
+                if min(fit["source_flux"], reference["source_flux"]) <= 0:
+                    raise ValueError(f"Cannot place {d.name} on a reference camera with nonpositive source flux")
+                scale = reference["source_flux"] / fit["source_flux"]
+                offset = reference["blend_flux"] - scale * fit["blend_flux"]
+                flux = scale*d.flux + offset
+                valid = (d.flux > 0) & (d.flux/d.quoted_error >= 3) & (flux > 0)
+                mag = zero-2.5*np.log10(flux[valid])
+                error = 2.5/np.log(10)*scale*d.error[valid]/flux[valid]
+                ax.errorbar(mjd_to_plot_jd(d.mjd[valid]), mag, error, fmt=".", ms=5.5,
+                            color=COLORS[band], alpha=.65, elinewidth=.75,
+                            label=(NMW_LABEL if band == "NMW" else band) if not label_used else None)
+                label_used = True
+                metadata["datasets"][d.name] = {
+                    "reference_dataset": references[band], "scale": float(scale),
+                    "offset": float(offset), "native_flux_unit": fit["flux_unit"],
+                    "native_source_flux": fit["source_flux"], "native_blend_flux": fit["blend_flux"],
+                    "reference_source_flux": reference["source_flux"],
+                    "reference_blend_flux": reference["blend_flux"],
+                    "retained_fit_measurements": len(d.flux),
+                    "passes_magnitude_display_selection": int(valid.sum()),
+                }
+            mf = reference["source_flux"]*magnification + reference["blend_flux"]
+            ax.plot(grid_x, zero-2.5*np.log10(mf), color=COLORS[band], lw=1.7)
+        if with_ztf:
+            ax.plot(grid_x, ztf_prediction(magnification, ztf_baseline), color=ZTF_COLOR, lw=1.1,
+                    linestyle=(0, (4, 2.5)), zorder=5)
+            ax.errorbar(mjd_to_plot_jd(ztf_mjd), ztf_mag, ztf_error, fmt="s", ms=6.5, color=ZTF_COLOR,
+                        markeredgecolor="white", markeredgewidth=.8, elinewidth=.9, zorder=6, label=ZTF_LABEL)
+        center = float(mjd_to_plot_jd(hjd_to_utc_mjd(result["t0_HJD_TDB"])))
+        ax.set_xlim(center-100, center+100)
+        ax.set_ylim(17.2, 12.7)
+        ax.set_xlabel(JD_AXIS_LABEL)
+        ax.set_ylabel("Magnitude")
+        ax.ticklabel_format(axis="x", style="plain", useOffset=False)
+        ax.axvline(center, color="0.5", linestyle="--", lw=.8)
+        ax.legend(loc="upper left", fontsize=16, markerscale=1.25)
+        fig.tight_layout()
+        for suffix in ("png", "pdf"):
+            fig.savefig(output/f"{stem}.{suffix}", dpi=180)
+        plt.close(fig)
     (output/"model_plot_metadata.json").write_text(json.dumps(metadata, indent=2)+"\n")
     if len(samples):
         fig, ax = plt.subplots(figsize=(8, 6.5))

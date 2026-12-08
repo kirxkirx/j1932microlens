@@ -3,8 +3,8 @@
 
 The other scripts fit the lightcurve, fit two stars to the Gaia epoch images, compare the
 Gaia microlensing catalogs and compute the survey exposure.  This script takes their saved
-outputs and does the remaining arithmetic: every number in the abstract, Sections 2.3, 3.3,
-4.1, 4.2 and 4.3 that is not printed directly by one of those scripts.
+outputs and does the remaining arithmetic: every number in the abstract and in Sections 2.1,
+2.3, 3.1, 3.3 and 4.1 to 4.4 that is not printed directly by one of those scripts.
 
 Each line shows the computed value and, in brackets, the value quoted in the paper (the quoted
 values are typed into this script; the manuscript is not read).  A line is marked
@@ -149,6 +149,19 @@ show("pi_E,parallel (mean of the two signs of u_0)", pi_par, 0.20, 0.005, ".3f")
 show("   half-width of the interval with delta chi-square < 1", pi_par_err, 0.06, 0.005, ".3f")
 show("position angle of the constrained direction", pa_parallax, 81, 0.5, ".1f", "deg")
 
+nights = {math.floor(float(r["mjd_utc"])) for r in read_csv(ROOT / "model/fitted_photometry.csv")}
+show("nights with measurements in the fit, resampled in the bootstrap", len(nights), 157, 0, "d")
+show("resampled data sets", fit_file["bootstrap"]["successful"], 300, 0, "d")
+# The five ZTF r-band alert magnitudes are drawn in Figure 1 and are not fitted (fit_microlensing.py).
+ztf = json.loads((ROOT / "model/model_plot_metadata.json").read_text())["ZTF_check"]
+ztf_residuals = sorted(abs(x) for x in ztf["observed_minus_predicted_mag"])
+show("ZTF alert magnitudes compared with the model", len(ztf_residuals), 5, 0, "d",
+     note=f"share of the magnified star assumed in r: {100 * ztf['assumed_source_fraction']:.0f}%, baseline r = {ztf['baseline_r_mag']:.3f}")
+print("     observed minus predicted: " + ", ".join(f"{x:+.3f}" for x in ztf["observed_minus_predicted_mag"])
+      + " mag   [paper: four within 0.02 mag and the fifth within 0.07 mag]")
+if ztf["assumed_source_fraction"] != 0.64 or ztf_residuals[3] > 0.02 or ztf_residuals[4] > 0.07:
+    failures.append("ZTF alert magnitudes")
+
 # ------------------------------------------------------------------------------------------------
 print("\n2. Gaia observations before the event (Section 2.3)")
 images = load_image(str(GAIA / "downloads/target/EPOCH_IMAGE.csv"))
@@ -186,6 +199,13 @@ show("transits scanned along position angles 15-36 deg", int(along.sum()), 18, 0
      note=f"{psi[along].min():.1f} to {psi[along].max():.1f} deg")
 show("transits scanned along position angles 126-175 deg", int((~along).sum()), 64, 0, "d",
      note=f"{psi[~along].min():.1f} to {psi[~along].max():.1f} deg")
+# Near the ecliptic the scanning law admits only scans inclined by more than 45 deg to the ecliptic.
+ecliptic_pole = SkyCoord(0 * u.deg, 90 * u.deg, frame=BarycentricTrueEcliptic()).icrs
+pa_ecliptic = (TARGET.position_angle(ecliptic_pole).deg + 90) % 180        # direction of the ecliptic at J1932
+inclination = np.abs((psi - pa_ecliptic + 90) % 180 - 90)
+show("smallest angle between a scan of J1932 and the ecliptic", float(inclination.min()), 45, 0.5, ".1f", "deg",
+     note=f"the ecliptic runs along position angle {pa_ecliptic:.0f} deg; excluded scan directions "
+          f"{(pa_ecliptic - 45) % 180:.0f}-{(pa_ecliptic + 45) % 180:.0f} deg")
 
 field = {r["source_id"]: float(r["phot_g_mean_mag"])
          for r in read_csv(ROOT / "blending_inputs/dr4_field_esa_7goav1e2/result.csv")}
@@ -200,6 +220,12 @@ show("   brightest G", min(r[1] for r in reference), 14.1, 0.05, ".2f", "mag")
 show("   faintest G", max(r[1] for r in reference), 15.9, 0.05, ".2f", "mag")
 show("   largest distance from J1932", max(r[2] for r in reference), 3.9, 0.05, ".3f", "arcmin", approx=0.06,
      note="paper: within 3.9 arcmin")
+with open(GAIA / "downloads/control_pair/EPOCH_ASTROMETRY_389636619892245248.csv", newline="") as stream:
+    first = next(csv.DictReader(stream))
+control_position = SkyCoord(float(first["ra0"]) * u.deg, float(first["dec0"]) * u.deg)
+show("distance of the control pair from J1932", TARGET.separation(control_position).deg, 98, 0.5, ".1f", "deg")
+show("reference stars of the control pair", len(list((GAIA / "downloads/control_pair_reference_stars").glob("EPOCH_IMAGE_*.csv"))),
+     16, 0, "d")
 catalog = read_csv(ROOT / "gaia_microlensing_catalogs/tap/j_dr4_gs.csv")[0]
 G_TOTAL = float(catalog["phot_g_mean_mag"])
 show("Gaia DR4 G of the unresolved source", G_TOTAL, 15.49, 0.005, ".3f", "mag")
@@ -464,8 +490,17 @@ if exchanged <= len(poor) / 2:
     failures.append("the poor fits of the injection test are not mostly exchanges of the two stars")
 
 # ------------------------------------------------------------------------------------------------
-print("\n4. The lens (Section 4.2)")
+print("\n4. The lens (Sections 4.2 and 4.3)")
 show("share of the blend in the lightcurve fit (ATLAS o)", 100 * (1 - fs_o), 36, 0.6, ".1f", "%")
+# Could the fainter star be the magnified one?  (check_source_star.py)
+source_test = json.loads((ROOT / "model/source_star_test.json").read_text())
+show("share of star B, tried as the share of the magnified star", 100 * source_test["share_of_B"], 33, 0.5, ".1f", "%")
+show("   increase of chi-square of such a fit", source_test["fit_with_the_share_of_B"]["delta_chi2"], 296, 0.5, ".1f")
+for name, quoted, plus, minus in (("source", 0.40, 0.02, 0.05), ("blend", 0.42, 0.08, 0.03)):
+    colour = atlas[f"{name}_c_minus_o"]
+    show(f"c-o of the {name}: upper error (84th percentile of the night bootstrap minus best fit)",
+         colour["p84"] - colour["best_fit"], plus, 0.005, ".3f", "mag")
+    show(f"c-o of the {name}: lower error", colour["best_fit"] - colour["p16"], minus, 0.005, ".3f", "mag")
 bright = sum(1 for sid, g in field.items() if g <= G_B and sid != SOURCE_ID)
 density = bright / math.pi                                   # the list covers a circle of radius 1 deg
 probability = density * math.pi * (0.16 / 3600) ** 2
@@ -547,7 +582,16 @@ show("lens mass from theta_E and pi_E", mass, 0.6, 0.05, ".2f", "Msun")
 show("   upper error", theta_E / (KAPPA * (pi_E - pi_E_err)) - mass, 0.3, 0.05, ".2f", "Msun")
 show("   lower error", mass - theta_E / (KAPPA * (pi_E + pi_E_err)), 0.1, 0.05, ".2f", "Msun")
 
-dwarf = json.loads((ROOT / "model/mass_estimate_v2/mass_results.json").read_text())["blend_as_lens"]["nominal"]
+mass_file = json.loads((ROOT / "model/mass_estimate_v2/mass_results.json").read_text())
+dwarf = mass_file["blend_as_lens"]["nominal"]
+colour_total = mass_file["photometry"]["gaia_dr4_BP_RP_total"]
+show("Gaia BP-RP of the combined light, assigned to the lens", colour_total, 1.10, 0.005, ".3f", "mag")
+show("total Galactic extinction A_0 in this direction (Gaia DR4 map)", mass_file["dust_column"]["DR4_total_A0_median_mag"],
+     0.34, 0.005, ".3f", "mag")
+show("reddening of BP-RP", colour_total - dwarf["lens_BP_RP_dereddened"], 0.14, 0.005, ".3f", "mag")
+show("extinction in G", dwarf["lens_AG"], 0.28, 0.005, ".3f", "mag")
+show("corrected BP-RP", dwarf["lens_BP_RP_dereddened"], 0.97, 0.005, ".3f", "mag")
+show("absolute G magnitude of a main-sequence star of this colour", dwarf["lens_M_G"], 5.4, 0.05, ".2f", "mag")
 show("mass of a main-sequence star with the colour of the blend (estimate_lens_mass_v2.py)", dwarf["M_L_sun"], 0.9, 0.05,
      ".2f", "Msun", note=f"M_G = {dwarf['lens_M_G']:.2f}, A_G = {dwarf['lens_AG']:.2f}")
 D_L = 10 ** ((G_B - dwarf["lens_M_G"] - dwarf["lens_AG"] + 5) / 5) / 1000
@@ -634,7 +678,7 @@ show("V at the peak", V_BASE - rise, 13.6, 0.05, ".2f", "mag")
 show("I at the peak (Gaia synthetic photometry and the same rise)", float(gspc["i_jkc_mag"]) - rise, 12.7, 0.06, ".2f", "mag")
 
 # ------------------------------------------------------------------------------------------------
-print("\n6. How often such events occur (Section 4.3)")
+print("\n6. How often such events occur (Section 4.4)")
 rate_file = json.loads((ROOT / "survey_rate/control_time_results.json").read_text())
 exposure = rate_file["efficiencies"]["disc14_depth"]
 pairs = read_csv(ROOT / "survey_rate/visits.csv.gz")
@@ -662,6 +706,23 @@ show("V of the magnified star alone", V_SOURCE, 16.2, 0.05, ".2f", "mag")
 han = 3.8 * (23.0 / 3.8) ** ((V_SOURCE - 16) / 2) * u_0
 show("rate predicted by Han (2008) for such a source and |u_0| < %.3f" % u_0, han, 0.5, 0.05, ".2f", "per year",
      approx=0.06, note="paper: about 0.5")
+
+# ------------------------------------------------------------------------------------------------
+print("\n7. The survey and the brightness before the event (Section 2.1)")
+limits = np.array([float(r["limiting_magnitude"]) for r in pairs])
+show("median limiting magnitude of the pairs of survey images", float(np.median(limits)), 14.7, 0.05, ".2f", "mag",
+     note=f"16th-84th percentile {np.percentile(limits, 16):.1f}-{np.percentile(limits, 84):.1f}")
+footprints = np.load(ROOT / "survey_rate/footprints.npz", allow_pickle=True)["boundary"]
+used = sorted({int(r["footprint"]) for r in pairs})
+show("southern limit of the imaged area (declination)", float(np.nanmin(footprints[used][..., 1])), -39, 0.5, ".1f", "deg",
+     note=f"southernmost field centers near {np.nanmean(footprints[used][..., 1], axis=1).min():.0f} deg")
+neowise = json.loads((ROOT / "archival_photometry/archival_verification_tables_2026-12-06.json").read_text())["neowise"]["samples"]["standard"]
+visits = neowise["visit_medians_summary"]
+show("NEOWISE exposures that pass the quality and contamination flags", neowise["n_exposures"], 182, 0, "d")
+show("NEOWISE visits", visits["n"], 20, 0, "d")
+show("median of the visit medians, W1", float(visits["median"]), 13.48, 0.005, ".3f", "mag")
+show("scatter of the visit medians (1.4826 times the median absolute deviation)", float(visits["robust_rms"]), 0.016, 0.0005,
+     ".4f", "mag")
 
 print()
 print(f"{checked} quoted values compared; {len(failures)} differ.")

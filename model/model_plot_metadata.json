@@ -221,5 +221,41 @@
       "retained_fit_measurements": 16,
       "passes_magnitude_display_selection": 16
     }
+  },
+  "ZTF_check": {
+    "role": "Shown for comparison only; not fitted and without influence on any fitted parameter.",
+    "points": "ALeRCE magpsf_corr and sigmapsf_corr of the r-band alerts of ZTF26aaoytwi",
+    "baseline_r_mag": 15.3961096,
+    "baseline_measurements_DR24_2018_2025": 433,
+    "assumed_source_fraction": 0.64,
+    "curve": "baseline - 2.5 log10(fs A(t) + 1 - fs) with the fitted A(t)",
+    "mjd_utc": [
+      61121.52369209984,
+      61122.52230319986,
+      61123.52127309982,
+      61127.51530090021,
+      61129.51413189992
+    ],
+    "mag": [
+      14.701559,
+      14.561772,
+      14.561464,
+      14.19354,
+      13.941918
+    ],
+    "mag_error": [
+      0.014335938,
+      0.009569778,
+      0.017974157,
+      0.011842691,
+      0.01701909
+    ],
+    "observed_minus_predicted_mag": [
+      0.017925775238234465,
+      -0.061367315985295434,
+      0.005627762046234608,
+      -0.0007336100053816352,
+      0.007383166482304304
+    ]
   }
 }

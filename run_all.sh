@@ -29,11 +29,12 @@ step "1. Lightcurve fit (Section 3.1, Figure 1)"
 $PY fit_microlensing.py --bootstrap 300 --higher-order
 $PY check_model_sensitivity.py
 
-step "2. Blending and parallax checks (Section 3.1)"
+step "2. Blending and parallax checks (Section 3.1); which of the two stars was magnified (Section 4.2)"
 $PY check_blending.py --download-dir blending_inputs --cached-only
 $PY check_parallax_diagnostics.py
+$PY check_source_star.py
 
-step "3. Main-sequence estimate for the lens (Section 4.2)"
+step "3. Main-sequence estimate for the lens (Section 4.3)"
 $PY estimate_lens_mass.py          # earlier version; its output is an input of the next script
 $PY estimate_lens_mass_v2.py
 
@@ -83,7 +84,7 @@ step "6. Gaia DR3 and DR4 microlensing catalogs (Section 4.1, Figure 4)"
 $PY gaia_microlensing_catalogs/build_comparison.py
 $PY gaia_microlensing_catalogs/plot_gaia_comparison_dr3dr4.py
 
-step "7. Survey exposure and event rate (Section 4.3)"
+step "7. Survey exposure and event rate (Section 4.4)"
 $PY survey_rate/control_time.py > survey_rate/control_time_results.json
 $PY survey_rate/verify_exposure.py > survey_rate/verification.txt
 cat survey_rate/verification.txt
@@ -94,6 +95,7 @@ $PY archival_photometry/scripts/verify_asas_excursions.py
 
 step "9. Figures"
 cp model/model_lightcurve.pdf figures/model_lightcurve.pdf
+cp model/model_lightcurve_without_ZTF.pdf figures/model_lightcurve_without_ZTF.pdf
 ls -l figures
 
 step "10. Numbers quoted in the paper"

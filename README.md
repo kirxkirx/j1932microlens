@@ -39,16 +39,18 @@ pins the package versions of the stored outputs.
 
 | Paper | Code | Input | Output |
 |---|---|---|---|
-| Lightcurve fit, Section 3.1, Figure 1 | `fit_microlensing.py`, `plot_lightcurve.py` | `lightcurves/` | `model/fit_results.json`, `model/model_lightcurve.pdf` |
+| Lightcurve fit, Section 3.1, Figure 1 | `fit_microlensing.py`, `plot_lightcurve.py` | `lightcurves/`; for the ZTF points of Figure 1, which are drawn and not fitted, `archival_photometry/dl/alerce_detections/` and `ztf_dr24/` | `model/fit_results.json`, `model/model_lightcurve.pdf`; `model/model_lightcurve_without_ZTF.pdf` is the figure as it was before the ZTF points were added |
 | Blend and parallax, Section 3.1 | `check_blending.py`, `check_parallax_diagnostics.py`, `check_model_sensitivity.py` | `lightcurves/`, `blending_inputs/` | `model/blending_diagnostics.*`, `model/parallax_diagnostics.*`, `model/sensitivity_checks.json` |
 | Spectrum, Section 3.2, Figure 2 | `classify_soar_spectrum.py` | `image_and_spectrum/tcpj1932.fits` | `model/spectral_classification/`; the figure itself is `figures/J1932_spectrum.pdf` |
 | Gaia epoch images, Sections 2.3 and 3.3, Figure 3 | `gaia_epoch_images/scripts/` | `gaia_epoch_images/downloads/` | `gaia_epoch_images/out/`, `figures/Gaia_epoch_images.pdf` |
 | Gaia microlensing catalogs, Section 4.1, Figure 4 | `gaia_microlensing_catalogs/build_comparison.py`, `plot_gaia_comparison_dr3dr4.py` | `gaia_microlensing_catalogs/` | `union_events.csv`, `figures/Gaia_comparison.pdf` |
 | Brightest events, Sections 1 and 4.1 | none (literature) | `literature/bright_microlensing_events.md` | |
-| Lens mass and distance, Section 4.2 | `derived_quantities.py`; `estimate_lens_mass.py` and `estimate_lens_mass_v2.py` for the main-sequence estimate | outputs above, `model/mass_estimate_v2/inputs/` | printed; `model/mass_estimate_v2/mass_results.json` |
-| Event rate, Section 4.3 | `survey_rate/control_time.py`, `verify_exposure.py` | `survey_rate/*.csv.gz`, `footprints.npz` | `survey_rate/control_time_results.json`, `verification.txt` |
+| Which star was magnified, Section 4.2 | `check_source_star.py` | `lightcurves/`, `model/fit_results.json` | `model/source_star_test.json` |
+| Lens mass and distance, Section 4.3 | `derived_quantities.py`; `estimate_lens_mass.py` and `estimate_lens_mass_v2.py` for the main-sequence estimate | outputs above, `model/mass_estimate_v2/inputs/` | printed; `model/mass_estimate_v2/mass_results.json` |
+| Event rate, Section 4.4 | `survey_rate/control_time.py`, `verify_exposure.py` | `survey_rate/*.csv.gz`, `footprints.npz` | `survey_rate/control_time_results.json`, `verification.txt` |
 | Brightness before the event, Section 2.1 | `archival_photometry/scripts/` | `archival_photometry/dl/` | `archival_photometry/*.json` |
-| Colors of dwarfs in the ATLAS bands, Section 4.2 | `atlas_colors/atlas_dwarf_colors.py` | Pickles spectra (not included) | `atlas_colors/atlas_dwarf_colors.csv` |
+| Limiting magnitude and southern limit of the survey, Section 2.1 | `derived_quantities.py` | `survey_rate/visits.csv.gz`, `footprints.npz` | printed |
+| Colors of dwarfs in the ATLAS bands, Section 4.2 (not quoted in the current text) | `atlas_colors/atlas_dwarf_colors.py` | Pickles spectra (not included) | `atlas_colors/atlas_dwarf_colors.csv` |
 | All other numbers in the text | `derived_quantities.py` | outputs above | printed |
 
 `DATA_SOURCES.md` says where each input file came from and when. `gaia_epoch_images/README.md` describes the

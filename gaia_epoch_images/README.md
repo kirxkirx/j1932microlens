@@ -15,7 +15,9 @@ CCDs AF2 to AF9.
 - `target/`: J1932, 83 transits from 2014 September 16 to 2019 November 29.
 - `reference_stars/`: 21 single stars of similar brightness within 3.9 arcmin, observed in the same scans.
 - `control_pair/` and `control_pair_reference_stars/`: a static pair of similar brightness and separation,
-  Gaia DR4 389636619892245248, with 16 reference stars of its own.
+  Gaia DR4 389636619892245248, with 16 reference stars of its own. Holl et al. (2023, A&A 674, A25, Figure 7)
+  present it as an example of two stars of similar brightness, about 0.13 arcsec apart, that Gaia partially
+  resolves. It lies 98 deg from J1932, which is why it needs its own reference stars.
 - `gost/`: predicted transits and scan angles from the Gaia Observation Forecast Tool: `gost_transits.csv` for the
   time span of DR4 and `gost_full_mission.csv` for the whole mission, to 2025 January 15.
 
@@ -28,8 +30,14 @@ CCDs AF2 to AF9.
 2. `img_fit_target.py` builds, for every transit, a spline LSF from the windows of the reference stars that
    crossed the same field of view within 30 s (63 to 158 windows). It then fits every window of J1932 with one
    LSF and with two LSFs separated by `s` with a flux ratio `q`. Output: `out/imfit_allrow_windows.csv` (one row
-   per window) and `out/imfit_allrow_lsf.csv` (one row per transit).
-3. `relmotion.py` averages the separations over the CCDs of each transit, adds a 1.5 mas error floor, and fits
+   per window) and `out/imfit_allrow_lsf.csv` (one row per transit). The fits with `q` free give 0.49 on the 19
+   best resolved transits. On the less well resolved transits `s` and `q` are not determined independently, so
+   the separations used below come from a second fit of every window with `q` fixed at 0.5, the measured value
+   rounded. Fits with `q` = 0.47 and 0.53 move the closest approach by +0.20 and -0.17 yr and the proper motion
+   by -0.23 and +0.24 mas/yr (`derived_quantities.py`), so the rounding changes them by about a third of that.
+3. `relmotion.py` takes, for each transit, the mean of the separations measured in its seven or eight CCD
+   windows (windows farther than three robust standard deviations, or 3 mas, from the median are left out) with
+   the standard error of that mean, adds a 1.5 mas error floor in quadrature, and fits
    an offset of star B from star A that changes linearly with time to the transits with |s| > 40 mas:
    `s = [dE + muE (t - 2017.5)] sin(psi) + [dN + muN (t - 2017.5)] cos(psi)`, where `psi` is the scan
    position angle. It prints the separation and position angle at 2017.5, the relative proper motion and the

@@ -1,0 +1,330 @@
+{
+ "question": "How much worse is the fit if the magnified star supplies only the share of star B?",
+ "method": "u0 fixed on a grid; t0, tE and all nonnegative source and blend fluxes refitted; share of the magnified star = mean of the ATLAS o and c source fractions defined as in check_blending.py; delta chi-square interpolated linearly at the share of B.",
+ "flux_ratio_B_over_A_in_Gaia_images": 0.49,
+ "share_of_B": 0.32885906040268453,
+ "best_fit": {
+  "u0": 0.0987160419199822,
+  "tE_days": 29.83378901839577,
+  "chi2": 1378.102305773499,
+  "mean_source_fraction": 0.6368186997647248
+ },
+ "fit_with_the_share_of_B": {
+  "u0": 0.04688381400335075,
+  "tE_days": 47.1817550831073,
+  "delta_chi2": 295.7487424896391,
+  "peak_magnification": 21.346900142811442
+ },
+ "rows": [
+  {
+   "u0": 0.04,
+   "tE_days": 52.50831128672118,
+   "t0_HJD_TDB": 2461134.457825403,
+   "chi2": 1804.1168642591008,
+   "delta_chi2": 426.0145584856018,
+   "o_source_fraction": 0.2754001996018022,
+   "c_source_fraction": 0.2971402959279214,
+   "mean_source_fraction": 0.28627024776486176
+  },
+  {
+   "u0": 0.042,
+   "tE_days": 50.78160494579752,
+   "t0_HJD_TDB": 2461134.4691817015,
+   "chi2": 1761.9770162399266,
+   "delta_chi2": 383.8747104664276,
+   "o_source_fraction": 0.28776003057121236,
+   "c_source_fraction": 0.3097624266040455,
+   "mean_source_fraction": 0.29876122858762894
+  },
+  {
+   "u0": 0.044,
+   "tE_days": 49.20835108466379,
+   "t0_HJD_TDB": 2461134.4803592833,
+   "chi2": 1723.4080098591958,
+   "delta_chi2": 345.3057040856968,
+   "o_source_fraction": 0.3000632374983752,
+   "c_source_fraction": 0.32224201697444993,
+   "mean_source_fraction": 0.31115262723641257
+  },
+  {
+   "u0": 0.046,
+   "tE_days": 47.7675513056893,
+   "t0_HJD_TDB": 2461134.4913529623,
+   "chi2": 1688.1165901978222,
+   "delta_chi2": 310.01428442432325,
+   "o_source_fraction": 0.3123195698693074,
+   "c_source_fraction": 0.3345928110475489,
+   "mean_source_fraction": 0.32345619045842816
+  },
+  {
+   "u0": 0.048,
+   "tE_days": 46.44194157250763,
+   "t0_HJD_TDB": 2461134.502161371,
+   "chi2": 1655.8348162485522,
+   "delta_chi2": 277.73251047505323,
+   "o_source_fraction": 0.3245376465057375,
+   "c_source_fraction": 0.3468272546190938,
+   "mean_source_fraction": 0.33568245056241564
+  },
+  {
+   "u0": 0.05,
+   "tE_days": 45.21721438997825,
+   "t0_HJD_TDB": 2461134.5127859875,
+   "chi2": 1626.3184845861224,
+   "delta_chi2": 248.2161788126234,
+   "o_source_fraction": 0.33672502219324124,
+   "c_source_fraction": 0.3589564690030689,
+   "mean_source_fraction": 0.34784074559815503
+  },
+  {
+   "u0": 0.052,
+   "tE_days": 44.08139535076023,
+   "t0_HJD_TDB": 2461134.5232251673,
+   "chi2": 1599.345339483465,
+   "delta_chi2": 221.24303370996608,
+   "o_source_fraction": 0.34888843171495193,
+   "c_source_fraction": 0.37099026779433775,
+   "mean_source_fraction": 0.3599393497546448
+  },
+  {
+   "u0": 0.054,
+   "tE_days": 43.02438195116124,
+   "t0_HJD_TDB": 2461134.5334822284,
+   "chi2": 1574.7132293194459,
+   "delta_chi2": 196.6109235459469,
+   "o_source_fraction": 0.3610338376950897,
+   "c_source_fraction": 0.3829376921115141,
+   "mean_source_fraction": 0.37198576490330193
+  },
+  {
+   "u0": 0.056,
+   "tE_days": 42.03759344313459,
+   "t0_HJD_TDB": 2461134.543558553,
+   "chi2": 1552.2383035398493,
+   "delta_chi2": 174.13599776635033,
+   "o_source_fraction": 0.3731665563766528,
+   "c_source_fraction": 0.3948067506042903,
+   "mean_source_fraction": 0.38398665349047156
+  },
+  {
+   "u0": 0.058,
+   "tE_days": 41.11368335150752,
+   "t0_HJD_TDB": 2461134.5534605747,
+   "chi2": 1531.7533029551703,
+   "delta_chi2": 153.6509971816713,
+   "o_source_fraction": 0.3852913334360821,
+   "c_source_fraction": 0.40660499198036143,
+   "mean_source_fraction": 0.39594816270822175
+  },
+  {
+   "u0": 0.06,
+   "tE_days": 40.24633595266715,
+   "t0_HJD_TDB": 2461134.563187653,
+   "chi2": 1513.1059701733507,
+   "delta_chi2": 135.0036643998517,
+   "o_source_fraction": 0.3974124295029754,
+   "c_source_fraction": 0.41833879011720754,
+   "mean_source_fraction": 0.40787560981009147
+  },
+  {
+   "u0": 0.062,
+   "tE_days": 39.43007567357814,
+   "t0_HJD_TDB": 2461134.5727448673,
+   "chi2": 1496.1575908728437,
+   "delta_chi2": 118.0552850993447,
+   "o_source_fraction": 0.4095336703167916,
+   "c_source_fraction": 0.43001429213910647,
+   "mean_source_fraction": 0.41977398122794907
+  },
+  {
+   "u0": 0.064,
+   "tE_days": 38.66013695427498,
+   "t0_HJD_TDB": 2461134.582135743,
+   "chi2": 1480.7816669112603,
+   "delta_chi2": 102.67936113776136,
+   "o_source_fraction": 0.42165850741466115,
+   "c_source_fraction": 0.4416370018425771,
+   "mean_source_fraction": 0.43164775462861915
+  },
+  {
+   "u0": 0.066,
+   "tE_days": 37.93234981642106,
+   "t0_HJD_TDB": 2461134.5913635935,
+   "chi2": 1466.862716582779,
+   "delta_chi2": 88.76041080928007,
+   "o_source_fraction": 0.4337900620900198,
+   "c_source_fraction": 0.4532119300134301,
+   "mean_source_fraction": 0.44350099605172494
+  },
+  {
+   "u0": 0.068,
+   "tE_days": 37.2430468729791,
+   "t0_HJD_TDB": 2461134.6004326297,
+   "chi2": 1454.2951942399457,
+   "delta_chi2": 76.19288846644668,
+   "o_source_fraction": 0.4459311664664415,
+   "c_source_fraction": 0.46474373581975026,
+   "mean_source_fraction": 0.4553374511430959
+  },
+  {
+   "u0": 0.07,
+   "tE_days": 36.58899013168971,
+   "t0_HJD_TDB": 2461134.609346342,
+   "chi2": 1442.9825200126522,
+   "delta_chi2": 64.88021423915325,
+   "o_source_fraction": 0.4580843962328012,
+   "c_source_fraction": 0.4762366510569803,
+   "mean_source_fraction": 0.4671605236448908
+  },
+  {
+   "u0": 0.072,
+   "tE_days": 35.96730906200747,
+   "t0_HJD_TDB": 2461134.618107337,
+   "chi2": 1432.8362098695584,
+   "delta_chi2": 54.733904096059405,
+   "o_source_fraction": 0.470252098609609,
+   "c_source_fraction": 0.4876945017173433,
+   "mean_source_fraction": 0.47897330016347617
+  },
+  {
+   "u0": 0.074,
+   "tE_days": 35.37595957621161,
+   "t0_HJD_TDB": 2461134.6267161737,
+   "chi2": 1423.7776911235487,
+   "delta_chi2": 45.67538535004974,
+   "o_source_fraction": 0.48243274376348894,
+   "c_source_fraction": 0.49911244039455166,
+   "mean_source_fraction": 0.4907725920790203
+  },
+  {
+   "u0": 0.076,
+   "tE_days": 34.812301795369855,
+   "t0_HJD_TDB": 2461134.6351780016,
+   "chi2": 1415.7397799548285,
+   "delta_chi2": 37.63747418132948,
+   "o_source_fraction": 0.4946305401312577,
+   "c_source_fraction": 0.5104988391432962,
+   "mean_source_fraction": 0.502564689637277
+  },
+  {
+   "u0": 0.078,
+   "tE_days": 34.274040470578505,
+   "t0_HJD_TDB": 2461134.64349779,
+   "chi2": 1408.653107733824,
+   "delta_chi2": 30.55080196032509,
+   "o_source_fraction": 0.5068490746288475,
+   "c_source_fraction": 0.521860877607525,
+   "mean_source_fraction": 0.5143549761181863
+  },
+  {
+   "u0": 0.08,
+   "tE_days": 33.75934523750493,
+   "t0_HJD_TDB": 2461134.6516787293,
+   "chi2": 1402.453308550062,
+   "delta_chi2": 24.351002776563064,
+   "o_source_fraction": 0.5190899916481673,
+   "c_source_fraction": 0.5332013784443366,
+   "mean_source_fraction": 0.5261456850462519
+  },
+  {
+   "u0": 0.082,
+   "tE_days": 33.26656420715783,
+   "t0_HJD_TDB": 2461134.6597239566,
+   "chi2": 1397.0811037851292,
+   "delta_chi2": 18.97879801163026,
+   "o_source_fraction": 0.5313548106794156,
+   "c_source_fraction": 0.5445229718286614,
+   "mean_source_fraction": 0.5379388912540385
+  },
+  {
+   "u0": 0.084,
+   "tE_days": 32.79420251453153,
+   "t0_HJD_TDB": 2461134.6676364667,
+   "chi2": 1392.4818323653767,
+   "delta_chi2": 14.37952659187772,
+   "o_source_fraction": 0.5436449374136902,
+   "c_source_fraction": 0.5558281024190278,
+   "mean_source_fraction": 0.5497365199163591
+  },
+  {
+   "u0": 0.086,
+   "tE_days": 32.34090343995681,
+   "t0_HJD_TDB": 2461134.6754192216,
+   "chi2": 1388.605029830967,
+   "delta_chi2": 10.502724057467958,
+   "o_source_fraction": 0.5559616771443464,
+   "c_source_fraction": 0.5671190593275961,
+   "mean_source_fraction": 0.5615403682359712
+  },
+  {
+   "u0": 0.088,
+   "tE_days": 31.905432708894644,
+   "t0_HJD_TDB": 2461134.683075001,
+   "chi2": 1385.4040507338893,
+   "delta_chi2": 7.3017449603903515,
+   "o_source_fraction": 0.5683062429042776,
+   "c_source_fraction": 0.578397973772924,
+   "mean_source_fraction": 0.5733521083386008
+  },
+  {
+   "u0": 0.09,
+   "tE_days": 31.486664381606786,
+   "t0_HJD_TDB": 2461134.690606617,
+   "chi2": 1382.8357295111045,
+   "delta_chi2": 4.733423737605563,
+   "o_source_fraction": 0.5806797667768308,
+   "c_source_fraction": 0.589666855500162,
+   "mean_source_fraction": 0.5851733111384964
+  },
+  {
+   "u0": 0.092,
+   "tE_days": 31.083569238020598,
+   "t0_HJD_TDB": 2461134.698016713,
+   "chi2": 1380.8600755446398,
+   "delta_chi2": 2.757769771140829,
+   "o_source_fraction": 0.5930833053994816,
+   "c_source_fraction": 0.6009275818891346,
+   "mean_source_fraction": 0.5970054436443082
+  },
+  {
+   "u0": 0.094,
+   "tE_days": 30.695204253557478,
+   "t0_HJD_TDB": 2461134.705307884,
+   "chi2": 1379.4399986228495,
+   "delta_chi2": 1.3376928493505602,
+   "o_source_fraction": 0.6055178480662542,
+   "c_source_fraction": 0.6121819207918228,
+   "mean_source_fraction": 0.6088498844290384
+  },
+  {
+   "u0": 0.096,
+   "tE_days": 30.320703493776243,
+   "t0_HJD_TDB": 2461134.712482653,
+   "chi2": 1378.5410614613172,
+   "delta_chi2": 0.4387556878182295,
+   "o_source_fraction": 0.6179843236878076,
+   "c_source_fraction": 0.6234315393399911,
+   "mean_source_fraction": 0.6207079315138994
+  },
+  {
+   "u0": 0.098,
+   "tE_days": 29.959720901980763,
+   "t0_HJD_TDB": 2461134.7195333946,
+   "chi2": 1378.1324099106582,
+   "delta_chi2": 0.030104137159241873,
+   "o_source_fraction": 0.6304788416815402,
+   "c_source_fraction": 0.6346659805174134,
+   "mean_source_fraction": 0.6325724110994768
+  },
+  {
+   "u0": 0.1,
+   "tE_days": 29.61177455336764,
+   "t0_HJD_TDB": 2461134.7264557304,
+   "chi2": 1378.1970030711254,
+   "delta_chi2": 0.09469729762645329,
+   "o_source_fraction": 0.6429990615841878,
+   "c_source_fraction": 0.6458785858874146,
+   "mean_source_fraction": 0.6444388237358012
+  }
+ ]
+}
