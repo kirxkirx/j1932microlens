@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parent
 GAIA = ROOT / "gaia_epoch_images"
 sys.path.insert(0, str(GAIA / "scripts"))
 from gimg import load_image  # noqa: E402  (reader of the Gaia DR4 EPOCH_IMAGE table)
+from parse_astrom import load as load_astrometry  # noqa: E402  (reader of the EPOCH_ASTROMETRY table)
 
 SOURCE_ID = "6771631226280730240"
 TARGET = SkyCoord(293.18203794792 * u.deg, -22.65921630953 * u.deg)   # Gaia DR3 position used throughout
@@ -188,6 +189,24 @@ show("CCD windows fitted per transit (most frequent number)", max(set(counts), k
      note=f"8 on {counts.count(8)} transits, 7 on {counts.count(7)}")
 if set(counts) != {7, 8}:
     failures.append("windows per transit are not seven or eight")
+# The windows of one transit: the time from the first to the last of them, and the scan direction.
+# In the per-CCD arrays element 0 is the sky mapper and element 1 is AF1, whose window is shorter;
+# the windows described in the paper and fitted here are those of AF2 to AF9.
+astrometry = {a["transit_id"]: a for a in load_astrometry(str(GAIA / "downloads/target/EPOCH_ASTROMETRY.csv"))}
+spans, angle_ranges = [], []
+for image in images:
+    strips = [c for c in range(2, 10) if c < len(image["ns_al"]) and image["ns_al"][c] > 0]
+    times = astrometry[image["transit_id"]]["t_ns"]
+    spans.append((times[strips[-1]] - times[strips[0]]) / 1e9)
+    angles = [image["psi"][c] for c in strips if np.isfinite(image["psi"][c])]
+    if angles:
+        angle_ranges.append(max(angles) - min(angles))
+show("time from the first to the last window of a transit (longest)", max(spans), 34, 0.5, ".1f", "s",
+     note=f"{min(spans):.1f} s on the transits with seven windows in DR4")
+print(f"  largest change of the scan direction within a transit: {max(angle_ranges):.4f} deg"
+      "   [paper: the same scan direction]")
+if max(angle_ranges) > 0.01:
+    failures.append("scan direction changes within a transit")
 ecliptic = TARGET.transform_to(BarycentricTrueEcliptic())
 show("ecliptic latitude", ecliptic.lat.deg, -1, 0.5, ".2f", "deg")
 psi = np.array([float(r["psi"]) for r in photometry]) % 180
