@@ -245,6 +245,8 @@ control_position = SkyCoord(float(first["ra0"]) * u.deg, float(first["dec0"]) * 
 show("distance of the control pair from J1932", TARGET.separation(control_position).deg, 98, 0.5, ".1f", "deg")
 show("reference stars of the control pair", len(list((GAIA / "downloads/control_pair_reference_stars").glob("EPOCH_IMAGE_*.csv"))),
      16, 0, "d")
+control_catalog = read_csv(GAIA / "downloads/control_pair/gaia_source_389636619892245248.csv")[0]
+show("Gaia DR4 G of the control pair", float(control_catalog["phot_g_mean_mag"]), 15.26, 0.005, ".3f", "mag")
 catalog = read_csv(ROOT / "gaia_microlensing_catalogs/tap/j_dr4_gs.csv")[0]
 G_TOTAL = float(catalog["phot_g_mean_mag"])
 show("Gaia DR4 G of the unresolved source", G_TOTAL, 15.49, 0.005, ".3f", "mag")
@@ -393,6 +395,15 @@ cslope = (draw[:, 0] * draw[:, 2] + draw[:, 1] * draw[:, 3]) / crho
 show("    control pair, separation", float(np.median(crho)), 137, 0.5, ".1f", "mas", note=f"{cn} transits")
 show("    control pair, change of the separation", float(np.median(cslope)), 0.0, 0.05, ".2f", "mas/yr")
 show("       uncertainty", float(cslope.std()), 0.2, 0.05, ".2f", "mas/yr")
+# Section 2.3: the separation of the control pair lies within the interval covered by the two stars of J1932.
+control_separation = float(np.median(crho))
+_epochs = np.linspace(2015.3042, 2019.7879, 4485)
+_rho = np.hypot(best[0] + best[2] * (_epochs - T0_GAIA), best[1] + best[3] * (_epochs - T0_GAIA))
+print(f"    control pair, {control_separation:.1f} mas, against {_rho[0]:.1f} to {_rho[-1]:.1f} mas for J1932, "
+      f"which had this separation in {_epochs[np.argmin(np.abs(_rho - control_separation))]:.1f}"
+      "   [paper: within the interval covered by J1932 in 2015-2019]")
+if not _rho.min() < control_separation < _rho.max():
+    failures.append("separation of the control pair is outside the interval covered by J1932")
 
 adopted = {transit_ids[i] for i in range(len(transit_ids)) if abs(s[i]) > 40}       # the 41 transits of the fit
 
