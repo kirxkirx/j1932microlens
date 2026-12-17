@@ -153,6 +153,19 @@ show("position angle of the constrained direction", pa_parallax, 81, 0.5, ".1f",
 nights = {math.floor(float(r["mjd_utc"])) for r in read_csv(ROOT / "model/fitted_photometry.csv")}
 show("nights with measurements in the fit, resampled in the bootstrap", len(nights), 157, 0, "d")
 show("resampled data sets", fit_file["bootstrap"]["successful"], 300, 0, "d")
+# The 1% error floor of the ATLAS fluxes: their quoted errors near the peak, and how much the crossing
+# time changes with no floor and with a 3% floor (model/sensitivity_checks.json, check_model_sensitivity.py).
+_fitted = read_csv(ROOT / "model/fitted_photometry.csv")
+_near_peak = [float(r["quoted_error"]) / float(r["flux"]) for r in _fitted
+              if r["dataset"].startswith("ATLAS") and abs(float(r["mjd_utc"]) - fit["t0_MJD_UTC"]) < 5]
+show("quoted errors of the ATLAS fluxes within 5 d of the peak (median)", 100 * float(np.median(_near_peak)), 0.3, 0.05,
+     ".2f", "%", note=f"{len(_near_peak)} measurements")
+_choices = json.loads((ROOT / "model/sensitivity_checks.json").read_text())["reduction_choices"]
+_shift = [_choices[name]["tE_days"] - fit["tE_days"] for name in ("ATLAS_floor_0", "ATLAS_floor_3percent")]
+print(f"  change of t_E with no ATLAS error floor and with a 3% floor: {_shift[0]:+.2f} and {_shift[1]:+.2f} d"
+      "   [paper: less than 0.5 d]")
+if max(abs(x) for x in _shift) >= 0.5:
+    failures.append("change of t_E with the ATLAS error floor")
 # The five ZTF r-band alert magnitudes are drawn in Figure 1 and are not fitted (fit_microlensing.py).
 ztf = json.loads((ROOT / "model/model_plot_metadata.json").read_text())["ZTF_check"]
 ztf_residuals = sorted(abs(x) for x in ztf["observed_minus_predicted_mag"])
