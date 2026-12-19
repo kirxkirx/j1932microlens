@@ -4,9 +4,9 @@ Input data and analysis code for the paper "TCP J19324367-2239307: A Bright Micr
 Galactic Plane with Its Lens Resolved by Gaia before the Event" (Sokolovsky et al., in preparation).
 
 J1932 is a gravitational microlensing event discovered on 2026 April 5 by the New Milky Way survey at Texas
-Tech University (NMW-TexasTech). The paper models its lightcurve and shows that Gaia DR4 epoch images taken in
-2015-2019 resolve a second star approaching the source, on a course that reaches it at the time of the event:
-the lens.
+Tech University (NMW-TexasTech). The paper models its lightcurve and finds the lens in Gaia DR4 epoch images
+taken in 2015-2019: a second star next to the source, approaching it on a course that reaches it at the time of
+the event.
 
 This repository holds the input data as we used them and the code that produces the numbers and figures of the
 paper. The manuscript itself is not included yet. The repository follows the manuscript and will change until
