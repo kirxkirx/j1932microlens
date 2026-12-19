@@ -24,7 +24,8 @@ Observed with the Goodman spectrograph on the 4.1-m SOAR telescope on 2026 April
 | `0095.tr.fits` | 6 s acquisition image |
 | `0095_tr_cutout.fits`, `0095_tr_cutout_platesolved.fits` | cutout of the acquisition image around J1932, without and with an astrometric solution |
 
-Figure 2 of the paper is included as drawn: `figures/J1932_spectrum.pdf`.
+`plot_spectrum.py` redraws Figure 2 of the paper from `tcpj1932.fits` (`figures/J1932_spectrum_redrawn.pdf`);
+`figures/J1932_spectrum.pdf` is the figure as first drawn.
 
 ## Gaia DR4 epoch data: `gaia_epoch_images/downloads/`
 

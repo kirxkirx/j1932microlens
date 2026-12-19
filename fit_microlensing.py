@@ -18,6 +18,8 @@ os.environ.setdefault("MPLCONFIGDIR", "/tmp/microlens-matplotlib")
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgba
+from matplotlib.lines import Line2D
 from matplotlib.ticker import MultipleLocator
 import numpy as np
 import astropy.units as units
@@ -28,7 +30,7 @@ from astropy.utils import iers
 import MulensModel as mm
 from scipy.optimize import least_squares
 
-from plot_lightcurve import (JD_AXIS_LABEL, NMW_LABEL, PUBLICATION_STYLE,
+from plot_lightcurve import (JD_AXIS_LABEL, PUBLICATION_STYLE,
                             fractional_utc_to_mjd, mjd_to_plot_jd)
 
 iers.conf.auto_download = False
@@ -45,8 +47,30 @@ COLORS = {"ASAS-SN g": "#2864b4", "ATLAS o": "#d77b14",
 ZTF_ALERTS = ROOT / "archival_photometry/dl/alerce_detections/body"
 ZTF_RELEASE = ROOT / "archival_photometry/dl/ztf_dr24/body"
 ZTF_SOURCE_FRACTION = 0.64
-ZTF_COLOR = "0.1"
-ZTF_LABEL = "ZTF r (not fitted)"
+
+# Figure 1 of the paper (model_lightcurve.*) in the style of Figures 3 and 4 (gaia_epoch_images/scripts/
+# make_fig_gaia_pair.py, gaia_microlensing_catalogs/plot_gaia_comparison_dr3dr4.py), drawn at its printed
+# size (width=0.86\textwidth) so that its 8.5-pt lettering matches Figure 3.  COLORS and PUBLICATION_STYLE
+# remain those of the diagnostic plots model_flux_residuals.* and bootstrap_degeneracy.*.
+LC_FIGSIZE = (6.1, 3.4)
+LC_STYLE = {"font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans", "pdf.fonttype": 42,
+            "font.size": 8.5, "axes.labelsize": "medium", "xtick.labelsize": "medium",
+            "ytick.labelsize": "medium", "axes.linewidth": 0.7, "xtick.minor.visible": False,
+            "ytick.minor.visible": False}
+INK, SLATE, RUST = "#191919", "#354f67", "#af421e"     # the colours of Figures 3 and 4
+# Legend label and marker of each series, in legend order; its model curve has the colour of its points.
+LC_SERIES = {
+    "ASAS-SN g": ("ASAS-SN $g$", dict(marker="o", ms=2.7, color=SLATE, mec="white", mew=0.35)),
+    "ATLAS c": ("ATLAS $c$", dict(marker="o", ms=2.7, color="#2f9e8f", mec="white", mew=0.35)),
+    "ATLAS o": ("ATLAS $o$", dict(marker="o", ms=2.7, color=RUST, mec="white", mew=0.35)),
+    "NMW": ("NMW-TexasTech\n(unfiltered, $V$ zero-point)",
+            dict(marker="D", ms=3.0, color="#b38a24", mec="#7a5f1a", mew=0.6)),
+    "ZTF": ("ZTF $r$ (not fitted)", dict(marker="s", ms=3.8, color=INK, mec="white", mew=0.5)),
+}
+LC_CURVE, LC_ZTF_CURVE = dict(ls="-", lw=1.2), dict(ls="--", lw=1.0)
+# The dashes of the ZTF legend handle (15.2 pt long) are shifted so that one lies whole under the square.
+LC_ZTF_HANDLE = dict(LC_ZTF_CURVE, ls=(4.85, (3.7, 1.6)))
+LC_BAR_ALPHA = 0.7      # survey error bars; the long NMW-TexasTech bars are opaque, as in Figure 3
 
 
 @dataclass
@@ -410,54 +434,66 @@ def save_plots(output, data, result, p, samples):
         "observed_minus_predicted_mag": (ztf_mag - ztf_model).tolist(),
     }
     # The figure of the paper shows the ZTF points; the version without them is kept as well.
-    for with_ztf, stem in ((True, "model_lightcurve"), (False, "model_lightcurve_without_ZTF")):
-        fig, ax = plt.subplots(figsize=(12, 6.8))
-        for band in COLORS:
-            reference = result["datasets"][references[band]]
-            zero = 16. if band == "NMW" else 16.4
-            label_used = False
-            for d in [d for d in data if d.band == band]:
-                fit = result["datasets"][d.name]
-                if min(fit["source_flux"], reference["source_flux"]) <= 0:
-                    raise ValueError(f"Cannot place {d.name} on a reference camera with nonpositive source flux")
-                scale = reference["source_flux"] / fit["source_flux"]
-                offset = reference["blend_flux"] - scale * fit["blend_flux"]
-                flux = scale*d.flux + offset
-                valid = (d.flux > 0) & (d.flux/d.quoted_error >= 3) & (flux > 0)
-                mag = zero-2.5*np.log10(flux[valid])
-                error = 2.5/np.log(10)*scale*d.error[valid]/flux[valid]
-                ax.errorbar(mjd_to_plot_jd(d.mjd[valid]), mag, error, fmt=".", ms=5.5,
-                            color=COLORS[band], alpha=.65, elinewidth=.75,
-                            label=(NMW_LABEL if band == "NMW" else band) if not label_used else None)
-                label_used = True
-                metadata["datasets"][d.name] = {
-                    "reference_dataset": references[band], "scale": float(scale),
-                    "offset": float(offset), "native_flux_unit": fit["flux_unit"],
-                    "native_source_flux": fit["source_flux"], "native_blend_flux": fit["blend_flux"],
-                    "reference_source_flux": reference["source_flux"],
-                    "reference_blend_flux": reference["blend_flux"],
-                    "retained_fit_measurements": len(d.flux),
-                    "passes_magnitude_display_selection": int(valid.sum()),
-                }
-            mf = reference["source_flux"]*magnification + reference["blend_flux"]
-            ax.plot(grid_x, zero-2.5*np.log10(mf), color=COLORS[band], lw=1.7)
-        if with_ztf:
-            ax.plot(grid_x, ztf_prediction(magnification, ztf_baseline), color=ZTF_COLOR, lw=1.1,
-                    linestyle=(0, (4, 2.5)), zorder=5)
-            ax.errorbar(mjd_to_plot_jd(ztf_mjd), ztf_mag, ztf_error, fmt="s", ms=6.5, color=ZTF_COLOR,
-                        markeredgecolor="white", markeredgewidth=.8, elinewidth=.9, zorder=6, label=ZTF_LABEL)
-        center = float(mjd_to_plot_jd(hjd_to_utc_mjd(result["t0_HJD_TDB"])))
-        ax.set_xlim(center-100, center+100)
-        ax.set_ylim(17.2, 12.7)
-        ax.set_xlabel(JD_AXIS_LABEL)
-        ax.set_ylabel("Magnitude")
-        ax.ticklabel_format(axis="x", style="plain", useOffset=False)
-        ax.axvline(center, color="0.5", linestyle="--", lw=.8)
-        ax.legend(loc="upper left", fontsize=16, markerscale=1.25)
-        fig.tight_layout()
-        for suffix in ("png", "pdf"):
-            fig.savefig(output/f"{stem}.{suffix}", dpi=180)
-        plt.close(fig)
+    # Drawing order: error bars, survey points, model curves (which the ~550 ASAS-SN points in the window
+    # would otherwise hide), NMW-TexasTech points, ZTF prediction and points.
+    with plt.rc_context(LC_STYLE):
+        for with_ztf, stem in ((True, "model_lightcurve"), (False, "model_lightcurve_without_ZTF")):
+            fig, ax = plt.subplots(figsize=LC_FIGSIZE)
+            for band in COLORS:                 # this order fixes the key order of model_plot_metadata.json
+                style = LC_SERIES[band][1]
+                reference = result["datasets"][references[band]]
+                zero = 16. if band == "NMW" else 16.4
+                for d in [d for d in data if d.band == band]:
+                    fit = result["datasets"][d.name]
+                    if min(fit["source_flux"], reference["source_flux"]) <= 0:
+                        raise ValueError(f"Cannot place {d.name} on a reference camera with nonpositive source flux")
+                    scale = reference["source_flux"] / fit["source_flux"]
+                    offset = reference["blend_flux"] - scale * fit["blend_flux"]
+                    flux = scale*d.flux + offset
+                    valid = (d.flux > 0) & (d.flux/d.quoted_error >= 3) & (flux > 0)
+                    mag = zero-2.5*np.log10(flux[valid])
+                    error = 2.5/np.log(10)*scale*d.error[valid]/flux[valid]
+                    nmw = band == "NMW"
+                    ax.errorbar(mjd_to_plot_jd(d.mjd[valid]), mag, error, ls="none", **style,
+                                ecolor=to_rgba(style["color"], 1 if nmw else LC_BAR_ALPHA),
+                                elinewidth=.6 if nmw else .5, zorder=3.5 if nmw else 3)
+                    metadata["datasets"][d.name] = {
+                        "reference_dataset": references[band], "scale": float(scale),
+                        "offset": float(offset), "native_flux_unit": fit["flux_unit"],
+                        "native_source_flux": fit["source_flux"], "native_blend_flux": fit["blend_flux"],
+                        "reference_source_flux": reference["source_flux"],
+                        "reference_blend_flux": reference["blend_flux"],
+                        "retained_fit_measurements": len(d.flux),
+                        "passes_magnitude_display_selection": int(valid.sum()),
+                    }
+                mf = reference["source_flux"]*magnification + reference["blend_flux"]
+                ax.plot(grid_x, zero-2.5*np.log10(mf), color=style["color"], **LC_CURVE, zorder=3.2)
+            if with_ztf:
+                ax.plot(grid_x, ztf_prediction(magnification, ztf_baseline), color=INK, **LC_ZTF_CURVE, zorder=4)
+                ax.errorbar(mjd_to_plot_jd(ztf_mjd), ztf_mag, ztf_error, ls="none", **LC_SERIES["ZTF"][1],
+                            elinewidth=.6, zorder=5)
+            for points in ax.containers:
+                points[2][0].set_zorder(2)      # the error bars of all series lie below all points and curves
+            center = float(mjd_to_plot_jd(hjd_to_utc_mjd(result["t0_HJD_TDB"])))
+            ax.axvline(center, color="0.55", ls=":", lw=1, zorder=1)
+            ax.set_xlim(center-100, center+100)
+            ax.set_ylim(17.2, 12.7)
+            ax.xaxis.set_major_locator(MultipleLocator(25))
+            ax.yaxis.set_major_locator(MultipleLocator(.5))
+            ax.ticklabel_format(axis="x", style="plain", useOffset=False)
+            ax.tick_params(which="both", direction="in", top=True, right=True)
+            ax.set_xlabel(JD_AXIS_LABEL)
+            ax.set_ylabel("Magnitude")
+            # Each legend entry shows the points of the series on its curve.
+            keys = [key for key in LC_SERIES if with_ztf or key != "ZTF"]
+            ax.legend([Line2D([], [], **(LC_ZTF_HANDLE if key == "ZTF" else LC_CURVE), **LC_SERIES[key][1])
+                       for key in keys], [LC_SERIES[key][0] for key in keys], loc="upper left",
+                      frameon=False, fontsize=7.6, handlelength=2.0, handletextpad=0.5, labelspacing=0.35,
+                      borderaxespad=0.6)
+            fig.tight_layout(pad=0.3)
+            for suffix in ("png", "pdf"):
+                fig.savefig(output/f"{stem}.{suffix}", dpi=300)
+            plt.close(fig)
     (output/"model_plot_metadata.json").write_text(json.dumps(metadata, indent=2)+"\n")
     if len(samples):
         fig, ax = plt.subplots(figsize=(8, 6.5))

@@ -21,7 +21,7 @@ Python 3.14 with the packages in `requirements.txt` (MulensModel, NumPy, SciPy, 
     ./run_all.sh
 
 `run_all.sh` takes about 15 minutes. It refits the lightcurve, repeats the two-star fits of the Gaia windows,
-rebuilds the catalog comparison and the survey exposure, redraws Figures 1, 3 and 4, and ends with
+rebuilds the catalog comparison and the survey exposure, redraws Figures 1 to 4, and ends with
 `derived_quantities.py`. That script prints the numbers quoted in the paper next to the values it computed,
 reports any disagreement, and lists the statements that hold only approximately or under a condition. The
 quoted values are typed into the script; it does not read the manuscript. `./run_all.sh slow` also repeats the Gaia control runs (about one hour),
@@ -39,9 +39,9 @@ pins the package versions of the stored outputs.
 
 | Paper | Code | Input | Output |
 |---|---|---|---|
-| Lightcurve fit, Section 3.1, Figure 1 | `fit_microlensing.py`, `plot_lightcurve.py` | `lightcurves/`; for the ZTF points of Figure 1, which are drawn and not fitted, `archival_photometry/dl/alerce_detections/` and `ztf_dr24/` | `model/fit_results.json`, `model/model_lightcurve.pdf`; `model/model_lightcurve_without_ZTF.pdf` is the figure as it was before the ZTF points were added |
+| Lightcurve fit, Section 3.1, Figure 1 | `fit_microlensing.py`, `plot_lightcurve.py` | `lightcurves/`; for the ZTF points of Figure 1, which are drawn and not fitted, `archival_photometry/dl/alerce_detections/` and `ztf_dr24/` | `model/fit_results.json`, `model/model_lightcurve.pdf`; `model/model_lightcurve_without_ZTF.pdf` is the same figure without the ZTF points |
 | Blend and parallax, Section 3.1 | `check_blending.py`, `check_parallax_diagnostics.py`, `check_model_sensitivity.py` | `lightcurves/`, `blending_inputs/` | `model/blending_diagnostics.*`, `model/parallax_diagnostics.*`, `model/sensitivity_checks.json` |
-| Spectrum, Section 3.2, Figure 2 | `classify_soar_spectrum.py` | `image_and_spectrum/tcpj1932.fits` | `model/spectral_classification/`; the figure itself is `figures/J1932_spectrum.pdf` |
+| Spectrum, Section 3.2, Figure 2 | `classify_soar_spectrum.py`, `plot_spectrum.py` | `image_and_spectrum/tcpj1932.fits` | `model/spectral_classification/`, `figures/J1932_spectrum_redrawn.pdf`; `figures/J1932_spectrum.pdf` is the figure as first drawn |
 | Gaia epoch images, Sections 2.3 and 3.3, Figure 3 | `gaia_epoch_images/scripts/` | `gaia_epoch_images/downloads/` | `gaia_epoch_images/out/`, `figures/Gaia_epoch_images.pdf` |
 | Gaia microlensing catalogs, Section 4.1, Figure 4 | `gaia_microlensing_catalogs/build_comparison.py`, `plot_gaia_comparison_dr3dr4.py` | `gaia_microlensing_catalogs/` | `union_events.csv`, `figures/Gaia_comparison.pdf` |
 | Brightest events, Sections 1 and 4.1 | none (literature) | `literature/bright_microlensing_events.md` | |
@@ -64,7 +64,7 @@ analysis of the Gaia epoch images step by step.
   were calibrated with a faulty flat-field frame. They are available at the address given in the discovery
   report, http://www.cbat.eps.harvard.edu/unconf/followups/J19324367-2239307.html.
 - **The reduction of the SOAR data.** The spectrum and the acquisition image were reduced by hand with IRAF.
-  They are given in reduced form in `image_and_spectrum/`, and Figure 2 is given as drawn (`figures/J1932_spectrum.pdf`).
+  They are given in reduced form in `image_and_spectrum/`, from which `plot_spectrum.py` redraws Figure 2.
 - **The survey logs.** `survey_rate/` holds an extract of the logs frozen on 2026 December 6: every pair of
   images in the logs, which start on 2025 December 23, with its time, field and detection limit, and the
   measured outlines of the fields. The two scripts that made the extract (`build_visit_table.py`,

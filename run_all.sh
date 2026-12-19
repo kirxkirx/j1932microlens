@@ -96,6 +96,7 @@ $PY archival_photometry/scripts/verify_asas_excursions.py
 step "9. Figures"
 cp model/model_lightcurve.pdf figures/model_lightcurve.pdf
 cp model/model_lightcurve_without_ZTF.pdf figures/model_lightcurve_without_ZTF.pdf
+$PY plot_spectrum.py               # Figure 2 redrawn: figures/J1932_spectrum_redrawn.pdf
 ls -l figures
 
 step "10. Numbers quoted in the paper"
